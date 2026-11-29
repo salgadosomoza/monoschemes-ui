@@ -1,6 +1,7 @@
+import { desktopViewport, mobileViewport } from './recipe';
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Button, CardImage, Icon, Stat, Tag, Text } from '../src/components';
+import { AppHeader, Button, CardImage, Container, Grid, Icon, Stat, Tag, Text } from '../../src/components';
 
 const meta = {
   title: 'Patterns/Listing card',
@@ -18,7 +19,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-function ListingCardExample() {
+function ListingCardExample({ title = 'Casa Olivar', town = 'Santa Maria del Camí', price = '1,250,000 €' } = {}) {
   const [saved, setSaved] = useState(false);
 
   return (
@@ -40,9 +41,9 @@ function ListingCardExample() {
             onClick={() => setSaved((value) => !value)}
           />
         </div>
-        <Text as="h3" style="subtitle-1">Casa Olivar</Text>
-        <Text style="body-2" tone="secondary">Santa Maria del Camí, Mallorca</Text>
-        <Text style="h6">1,250,000 €</Text>
+        <Text as="h3" style="subtitle-1">{title}</Text>
+        <Text style="body-2" tone="secondary">{town}, Mallorca</Text>
+        <Text style="h6">{price}</Text>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, color: 'var(--color-text-secondary)' }}>
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><Icon name="bed" size={16} /> <Text style="caption" as="span">3 bedrooms</Text></span>
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><Icon name="bath" size={16} /> <Text style="caption" as="span">2 bathrooms</Text></span>
@@ -59,3 +60,21 @@ export const Default: Story = { render: () => <ListingCardExample /> };
 export const WithStats: Story = {
   render: () => <div style={{ display: 'flex', gap: 16 }}><Stat label="Bedrooms" value="3" /><Stat label="Bathrooms" value="2" /><Stat label="Area" value="240" unit="m²" /></div>,
 };
+
+function ListingResults() {
+  return <>
+    <AppHeader logo={{ type: 'text', label: 'Studio' }} />
+    <Container style={{ display: 'grid', gap: 'var(--spacing-md)', paddingBlock: 'var(--spacing-lg)' }}>
+      <Text as="h1" style="h4">Homes in Mallorca</Text>
+      <Grid minItemWidth="320px">
+        <ListingCardExample />
+        <ListingCardExample title="Villa Tramuntana" town="Valldemossa" price="980,000 €" />
+        <ListingCardExample title="Casa Marés" town="Santanyí" price="875,000 €" />
+      </Grid>
+    </Container>
+  </>;
+}
+
+export const Desktop: Story = { render: () => <ListingResults />, parameters: { layout: 'fullscreen' }, globals: desktopViewport };
+export const Mobile: Story = { ...Desktop, globals: mobileViewport };
+export const Dark: Story = { ...Desktop, globals: { ...desktopViewport, theme: 'dark' } };

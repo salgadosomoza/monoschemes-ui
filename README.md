@@ -77,7 +77,7 @@ npm run lint
 
 ```bash
 npm run build:storybook
-npx wrangler deploy --config storybook.wrangler.toml --dry-run
+npx wrangler deploy --config wrangler.toml --dry-run
 ```
 
 El build copia `llms.txt` a la raíz de `storybook-static`.
