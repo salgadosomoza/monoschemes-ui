@@ -1,3 +1,4 @@
+import { useLabels, type Labels } from '../../localization/MonoSchemesProvider';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Button } from '../Button';
 import { Icon } from '../Icon';
@@ -5,6 +6,7 @@ import { Icon } from '../Icon';
 export type ApprovalState = 'pending' | 'allowed' | 'denied';
 
 export interface ApprovalRequestProps {
+  labels?: Partial<Labels['approvalRequest']>;
   title: string;
   description: string;
   preview?: ReactNode;
@@ -15,7 +17,8 @@ export interface ApprovalRequestProps {
   className?: string;
 }
 
-export function ApprovalRequest({ title, description, preview, state, onAllow, onDeny, onEdit, className }: ApprovalRequestProps) {
+export function ApprovalRequest({ labels, title, description, preview, state, onAllow, onDeny, onEdit, className }: ApprovalRequestProps) {
+  const copy = useLabels('approvalRequest', labels);
   const [internalState, setInternalState] = useState<ApprovalState>('pending');
   const currentState = state ?? internalState;
   const allowRef = useRef<HTMLButtonElement>(null);
@@ -36,7 +39,7 @@ export function ApprovalRequest({ title, description, preview, state, onAllow, o
     return (
       <div className={['approval-request', 'approval-request--resolved', className].filter(Boolean).join(' ')} data-state={currentState}>
         <Icon name={allowed ? 'circle-check' : 'x'} size={16} />
-        <span>{allowed ? `You allowed: ${title}` : `You denied: ${title}`}</span>
+        <span>{allowed ? copy.allowed(title) : copy.denied(title)}</span>
       </div>
     );
   }
@@ -50,9 +53,9 @@ export function ApprovalRequest({ title, description, preview, state, onAllow, o
       <p className="approval-request__description">{description}</p>
       {preview !== undefined && <div className="approval-request__preview">{preview}</div>}
       <div className="approval-request__actions">
-        <Button ref={allowRef} variant="primary" size="md" label="Allow" onClick={() => resolve('allowed', onAllow)} />
-        <Button variant="secondary" size="md" label="Deny" onClick={() => resolve('denied', onDeny)} />
-        <Button variant="tertiary" size="md" label="Edit first" onClick={onEdit} />
+        <Button ref={allowRef} variant="primary" size="md" label={copy.allow} onClick={() => resolve('allowed', onAllow)} />
+        <Button variant="secondary" size="md" label={copy.deny} onClick={() => resolve('denied', onDeny)} />
+        <Button variant="tertiary" size="md" label={copy.edit} onClick={onEdit} />
       </div>
     </section>
   );

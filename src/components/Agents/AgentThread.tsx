@@ -1,3 +1,4 @@
+import { useLabels, type Labels } from '../../localization/MonoSchemesProvider';
 import { useLayoutEffect, useRef, type ReactNode } from 'react';
 import { Button } from '../Button';
 import { AgentMark } from './AgentMark';
@@ -5,6 +6,7 @@ import { AgentMark } from './AgentMark';
 export type AgentThreadLayout = 'dedicated' | 'panel';
 
 export interface AgentThreadProps {
+  labels?: Partial<Labels['agentThread']>;
   children: ReactNode;
   layout?: AgentThreadLayout;
   title?: string;
@@ -13,7 +15,8 @@ export interface AgentThreadProps {
   className?: string;
 }
 
-export function AgentThread({ children, layout = 'dedicated', title = 'Assistant', open = true, onClose, className }: AgentThreadProps) {
+export function AgentThread({ labels, children, layout = 'dedicated', title, open = true, onClose, className }: AgentThreadProps) {
+  const copy = useLabels('agentThread', labels);
   const logRef = useRef<HTMLDivElement>(null);
   const wasAtBottom = useRef(true);
 
@@ -25,17 +28,17 @@ export function AgentThread({ children, layout = 'dedicated', title = 'Assistant
   if (layout === 'panel' && !open) return null;
 
   return (
-    <section className={['agent-thread', `agent-thread--${layout}`, className].filter(Boolean).join(' ')} aria-label={title}>
+    <section className={['agent-thread', `agent-thread--${layout}`, className].filter(Boolean).join(' ')} aria-label={title ?? copy.title}>
       <header className="agent-thread__header">
         <AgentMark size="sm" />
-        <strong>{title}</strong>
-        {layout === 'panel' && onClose && <Button variant="tertiary" size="sm" iconOnly label="Close assistant" iconLeft="x" onClick={onClose} />}
+        <strong>{title ?? copy.title}</strong>
+        {layout === 'panel' && onClose && <Button variant="tertiary" size="sm" iconOnly label={copy.close} iconLeft="x" onClick={onClose} />}
       </header>
       <div
         ref={logRef}
         className="agent-thread__log"
         role="log"
-        aria-label="Conversation"
+        aria-label={copy.conversation}
         aria-relevant="additions"
         onScroll={(event) => {
           const element = event.currentTarget;

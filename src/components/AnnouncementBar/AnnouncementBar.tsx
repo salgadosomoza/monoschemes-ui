@@ -1,3 +1,4 @@
+import { warnLegacyLabels } from '../../localization/warnLegacyLabels';
 import { useLabels, type Labels } from '../../localization/MonoSchemesProvider';
 import { Icon } from '../Icon';
 import './AnnouncementBar.css';
@@ -5,6 +6,7 @@ import './AnnouncementBar.css';
 export interface AnnouncementBarProps {
   labels?: Partial<Labels['announcementBar']>;
   message: string;
+  /** @deprecated Use labels instead. */
   linkLabel?: string;
   href?: string;
   onLinkClick?: () => void;
@@ -41,6 +43,7 @@ export function AnnouncementBar({
   onClose,
 }: AnnouncementBarProps) {
   const copy = useLabels('announcementBar', labels);
+  warnLegacyLabels('AnnouncementBar', { linkLabel });
   return (
     <div className="announcement-bar" role="region" aria-label={copy.announcement}>
       <div className="announcement-bar__content">

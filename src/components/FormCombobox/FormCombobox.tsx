@@ -1,3 +1,4 @@
+import { useLabels, type Labels } from '../../localization/MonoSchemesProvider';
 import { useId, useMemo, useRef, useState } from 'react';
 import type { ChangeEvent, FocusEvent, KeyboardEvent } from 'react';
 import { Icon } from '../Icon';
@@ -11,6 +12,7 @@ export interface FormComboboxOption {
 }
 
 export interface FormComboboxProps {
+  labels?: Partial<Labels['formCombobox']>;
   options: FormComboboxOption[];
   value?: string | null;
   defaultValue?: string | null;
@@ -64,11 +66,12 @@ function HighlightMatch({ label, query }: { label: string; query: string }) {
 }
 
 export function FormCombobox({
+  labels,
   options,
   value: controlledValue,
   defaultValue = null,
   onChange,
-  placeholder = 'Search',
+  placeholder: placeholderOverride,
   query,
   onQueryChange,
   loading = false,
@@ -83,6 +86,8 @@ export function FormCombobox({
   required = false,
   'aria-label': ariaLabel,
 }: FormComboboxProps) {
+  const copy = useLabels('formCombobox', labels);
+  const placeholder = placeholderOverride ?? copy.search;
   const generatedId = useId();
   const id = providedId ?? generatedId;
   const listId = `${id}-listbox`;
@@ -231,7 +236,7 @@ export function FormCombobox({
             );
           })}
           {loading && (
-            <li className="form-combobox__status" role="presentation"><Spinner size="small" showLabel={false} aria-hidden="true" />Loading…</li>
+            <li className="form-combobox__status" role="presentation"><Spinner size="small" showLabel={false} aria-hidden="true" />{copy.loading}</li>
           )}
           {filteredOptions.length === 0 && !loading && (
             <li className="form-combobox__status" role="presentation">{emptyText(searchText)}</li>

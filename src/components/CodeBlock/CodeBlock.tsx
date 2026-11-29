@@ -1,15 +1,18 @@
+import { useLabels, type Labels } from '../../localization/MonoSchemesProvider';
 import { useEffect, useRef, useState } from 'react';
 import { Button } from '../Button';
 import './CodeBlock.css';
 
 export interface CodeBlockProps {
+  labels?: Partial<Labels['codeBlock']>;
   filename?: string;
   code: string;
   language?: string;
   showCopy?: boolean;
 }
 
-export function CodeBlock({ filename, code, language, showCopy = true }: CodeBlockProps) {
+export function CodeBlock({ labels, filename, code, language, showCopy = true }: CodeBlockProps) {
+  const copy = useLabels('codeBlock', labels);
   const [feedback, setFeedback] = useState<'copied' | 'error' | null>(null);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -30,7 +33,7 @@ export function CodeBlock({ filename, code, language, showCopy = true }: CodeBlo
   }
 
   return (
-    <section className="code-block" aria-label={filename ? `Code example: ${filename}` : 'Code example'}>
+    <section className="code-block" aria-label={filename ? `${copy.example}: ${filename}` : copy.example}>
       {(filename || showCopy) && (
         <header className="code-block__header">
           <span className="code-block__filename">{filename}</span>
@@ -38,7 +41,7 @@ export function CodeBlock({ filename, code, language, showCopy = true }: CodeBlo
             <Button
               variant="tertiary"
               size="sm"
-              label={feedback === 'copied' ? 'Copied' : feedback === 'error' ? 'Copy failed' : 'Copy'}
+              label={feedback === 'copied' ? copy.copied : feedback === 'error' ? copy.failed : copy.copy}
               iconLeft={feedback === 'copied' ? 'check' : 'copy'}
               onClick={copyCode}
             />
@@ -47,7 +50,7 @@ export function CodeBlock({ filename, code, language, showCopy = true }: CodeBlo
       )}
       <pre className="code-block__pre"><code className={language ? `language-${language}` : undefined}>{code}</code></pre>
       <span className="code-block__status" role="status" aria-live="polite">
-        {feedback === 'copied' ? 'Copied to clipboard' : feedback === 'error' ? 'Unable to copy code' : ''}
+        {feedback === 'copied' ? copy.copiedStatus : feedback === 'error' ? copy.failedStatus : ''}
       </span>
     </section>
   );

@@ -1,9 +1,11 @@
+import { useLabels, type Labels } from '../../localization/MonoSchemesProvider';
 import { Button } from '../Button';
 import { Tooltip } from '../Tooltip';
 
 export type MessageRole = 'agent' | 'user';
 
 export interface MessageActionsProps {
+  labels?: Partial<Labels['messageActions']>;
   role?: MessageRole;
   onCopy?: () => void;
   onRetry?: () => void;
@@ -13,17 +15,18 @@ export interface MessageActionsProps {
   className?: string;
 }
 
-export function MessageActions({ role = 'agent', onCopy, onRetry, onGoodResponse, onBadResponse, onEdit, className }: MessageActionsProps) {
+export function MessageActions({ labels, role = 'agent', onCopy, onRetry, onGoodResponse, onBadResponse, onEdit, className }: MessageActionsProps) {
+  const copy = useLabels('messageActions', labels);
   const actions = role === 'agent'
     ? [
-      { name: 'copy', label: 'Copy response', onClick: onCopy },
-      { name: 'refresh', label: 'Retry response', onClick: onRetry },
-      { name: 'thumb-up', label: 'Good response', onClick: onGoodResponse },
-      { name: 'thumb-down', label: 'Bad response', onClick: onBadResponse },
+      { name: 'copy', label: copy.copyAnswer, onClick: onCopy },
+      { name: 'refresh', label: copy.retry, onClick: onRetry },
+      { name: 'thumb-up', label: copy.good, onClick: onGoodResponse },
+      { name: 'thumb-down', label: copy.bad, onClick: onBadResponse },
     ] as const
     : [
-      { name: 'pencil', label: 'Edit message', onClick: onEdit },
-      { name: 'copy', label: 'Copy message', onClick: onCopy },
+      { name: 'pencil', label: copy.edit, onClick: onEdit },
+      { name: 'copy', label: copy.copyMessage, onClick: onCopy },
     ] as const;
 
   const availableActions = actions.filter((action) => action.onClick);

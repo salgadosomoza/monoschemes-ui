@@ -1,3 +1,4 @@
+import { warnLegacyLabels } from '../../localization/warnLegacyLabels';
 import { useLabels, type Labels } from '../../localization/MonoSchemesProvider';
 import { useState } from 'react';
 import { Button } from '../Button';
@@ -29,10 +30,13 @@ export interface TagGroupProps {
   /** Localized visible label for the collapsed control. */
   moreLabel?: (hiddenCount: number) => string;
   /** Localized visible label for the expanded control. */
+  /** @deprecated Use labels instead. */
   lessLabel?: string;
   /** Localized accessible name for the collapsed control. */
+  /** @deprecated Use labels instead. */
   moreAriaLabel?: (hiddenCount: number) => string;
   /** Localized accessible name for the expanded control. */
+  /** @deprecated Use labels instead. */
   lessAriaLabel?: string;
 }
 
@@ -52,6 +56,7 @@ export function TagGroup({ labels,
   lessAriaLabel,
 }: TagGroupProps) {
   const copy = useLabels('tagGroup', labels);
+  warnLegacyLabels('TagGroup', { lessLabel, moreAriaLabel, lessAriaLabel });
   const [internalExpanded, setInternalExpanded] = useState(defaultExpanded);
   const isControlled = expanded !== undefined;
   const isExpanded = isControlled ? expanded : internalExpanded;

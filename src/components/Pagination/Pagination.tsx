@@ -1,3 +1,4 @@
+import { warnLegacyLabels } from '../../localization/warnLegacyLabels';
 import { useLabels, type Labels } from '../../localization/MonoSchemesProvider';
 import { Button } from '../Button';
 import './Pagination.css';
@@ -42,6 +43,7 @@ export interface PaginationProps {
   nextLabel?: string;
   'aria-label'?: string;
   pagesAriaLabel?: string;
+  /** @deprecated Use labels instead. */
   pageAriaLabel?: string;
   currentPageAriaLabel?: string;
 }
@@ -85,6 +87,7 @@ export function Pagination({ labels,
   currentPageAriaLabel,
 }: PaginationProps) {
   const copy = useLabels('pagination', labels);
+  warnLegacyLabels('Pagination', { pageAriaLabel });
   const safePageCount = Math.max(1, Math.floor(pageCount));
   const currentPage = Math.min(Math.max(1, Math.floor(page)), safePageCount);
   const safeSiblingCount = Math.max(0, Math.floor(siblingCount));
