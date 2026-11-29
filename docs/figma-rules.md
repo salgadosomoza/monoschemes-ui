@@ -31,3 +31,7 @@ resuelven explícitamente.
 
 Antes de propagar un cambio visual, comprueba el nodo, las variantes, los bindings de variables y los
 modos. Revisa después la representación en Storybook y el uso de tokens en React.
+
+## Pictogramas y formas de control
+
+Usa Tabler para pictogramas. Un pictograma puede cambiar sin cambiar la identidad del componente. El cuerpo del Checkbox, Radio y Toggle, el marcador del Stepper, los bordes de campos y los anillos de foco son parte del control y se dibujan con formas y tokens.

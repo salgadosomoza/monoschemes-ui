@@ -391,11 +391,12 @@
           "values": [
             "inactive",
             "active",
-            "indeterminated",
-            "disabled"
+            "indeterminate"
           ],
           "default": "inactive"
-        }
+        },
+        "error": { "type": "boolean", "default": false },
+        "disabled": { "type": "boolean", "default": false }
       }
     },
     "Form/Date": {
@@ -486,11 +487,12 @@
           "type": "variant",
           "values": [
             "inactive",
-            "active",
-            "disabled"
+            "active"
           ],
           "default": "inactive"
-        }
+        },
+        "error": { "type": "boolean", "default": false },
+        "disabled": { "type": "boolean", "default": false }
       }
     },
     "Form/Search": {
@@ -650,11 +652,12 @@
           "type": "variant",
           "values": [
             "inactive",
-            "active",
-            "disabled"
+            "active"
           ],
           "default": "inactive"
-        }
+        },
+        "error": { "type": "boolean", "default": false },
+        "disabled": { "type": "boolean", "default": false }
       }
     },
     "Container": {
