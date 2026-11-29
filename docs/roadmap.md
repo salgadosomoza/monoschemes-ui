@@ -50,6 +50,8 @@ Referencias: [Roadmap FigJam](https://www.figma.com/board/5e0OseT7Eu8XjlEtpJofVx
 
 | Hecho | Footer adaptable (#80) | Espaciado 16/24/64 por breakpoint y fila inferior que envuelve. | Mantener las historias de ambas variantes a 375 px. |
 
+| Hecho | Formas de Checkbox, Radio y Toggle (#86) | Formas propias, error accesible, estados alineados y comprobación en colores forzados. | Migrar el alias deprecado a `indeterminate`. |
+
 ## Diseño y sistema de componentes
 
 ### Hecho

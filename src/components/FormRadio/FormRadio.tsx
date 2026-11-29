@@ -1,6 +1,5 @@
 import { useId, useState, createContext, useContext } from 'react';
-import './FormRadio.css';
-import { Icon } from '../Icon';
+import '../../styles/selection-controls.css';
 
 export type FormRadioType = 'label' | 'icon';
 export type FormRadioStatus = 'inactive' | 'active';
@@ -58,6 +57,7 @@ export interface FormRadioProps {
   onChange?: (value: string) => void;
   /** Renders the radio in a disabled state. */
   disabled?: boolean;
+  error?: boolean;
 }
 
 export function FormRadio({
@@ -67,6 +67,7 @@ export function FormRadio({
   value = '',
   onChange,
   disabled = false,
+  error = false,
 }: FormRadioProps) {
   const id = useId();
   const group = useContext(RadioGroupContext);
@@ -92,24 +93,27 @@ export function FormRadio({
 
   return (
     <label
-      className="form-radio"
+      className="form-radio form-selection"
       data-type={type}
       data-status={status}
+      data-disabled={disabled || undefined}
+      data-error={error || undefined}
       htmlFor={id}
     >
       <input
         id={id}
         type="radio"
-        className="form-radio-input"
+        className="form-radio-input form-selection__input"
         aria-label={type === 'icon' ? label : undefined}
         checked={active}
         value={value}
         disabled={disabled}
+        aria-invalid={error || undefined}
         onChange={handleChange}
       />
-      <Icon className="form-radio-icon" name={active ? 'circle-dot-filled' : 'circle'} size={24} />
+      <span className="form-radio-icon form-selection__shape" aria-hidden="true" />
       {type === 'label' && (
-        <span className="form-radio-label">{label}</span>
+        <span className="form-radio-label form-selection__label">{label}</span>
       )}
     </label>
   );

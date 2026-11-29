@@ -3,7 +3,7 @@ import { FormCheckbox } from './FormCheckbox';
 import type { FormCheckboxType, FormCheckboxStatus } from './FormCheckbox';
 
 const TYPES: FormCheckboxType[] = ['label', 'icon'];
-const STATUSES: FormCheckboxStatus[] = ['inactive', 'active', 'indeterminated'];
+const STATUSES: FormCheckboxStatus[] = ['inactive', 'active', 'indeterminate'];
 
 const meta = {
   title: 'Forms/Checkbox',
@@ -59,12 +59,12 @@ export const IconActive: Story = {
 };
 
 export const LabelIndeterminated: Story = {
-  args: { type: 'label', status: 'indeterminated', label: 'Label' },
+  args: { type: 'label', status: 'indeterminate', label: 'Label' },
   parameters: figma('24-121'),
 };
 
 export const IconIndeterminated: Story = {
-  args: { type: 'icon', status: 'indeterminated', label: 'Indeterminate checkbox' },
+  args: { type: 'icon', status: 'indeterminate', label: 'Indeterminate checkbox' },
   parameters: figma('24-120'),
 };
 
@@ -95,5 +95,30 @@ export const AllCombinations: Story = {
         ))}
       </tbody>
     </table>
+  ),
+};
+
+export const Matrix: Story = {
+  parameters: {
+    design: { type: 'figma', url: 'https://www.figma.com/design/XZ8yMM8VJihEwmyFaW6sCB/MonoSchemes-kit?node-id=24-126' },
+    pseudo: {
+      hover: ['.matrix-hover .form-selection'],
+      focusVisible: ['.matrix-focus .form-selection__input'],
+    },
+  },
+  render: () => (
+    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--gap-lg)' }}>
+      {(['light', 'dark'] as const).map(theme => (
+        <section key={theme} data-theme={theme} aria-label={theme} style={{ display: 'grid', gap: 'var(--gap-sm)', padding: 'var(--spacing-md)', background: 'var(--color-bg-page)' }}>
+          {(['inactive', 'active', 'indeterminate'] as const).flatMap(status =>
+            (['default', 'hover', 'focus', 'error', 'disabled'] as const).map(state => (
+              <div key={`${status}-${state}`} className={`matrix-${state}`}>
+                <FormCheckbox label={`${status} · ${state}`} status={status} error={state === 'error'} disabled={state === 'disabled'} />
+              </div>
+            )),
+          )}
+        </section>
+      ))}
+    </div>
   ),
 };

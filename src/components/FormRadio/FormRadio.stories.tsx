@@ -87,3 +87,28 @@ export const Group: Story = {
     </RadioGroup>
   ),
 };
+
+export const Matrix: Story = {
+  parameters: {
+    design: { type: 'figma', url: 'https://www.figma.com/design/XZ8yMM8VJihEwmyFaW6sCB/MonoSchemes-kit?node-id=75-119' },
+    pseudo: {
+      hover: ['.matrix-hover .form-selection'],
+      focusVisible: ['.matrix-focus .form-selection__input'],
+    },
+  },
+  render: () => (
+    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--gap-lg)' }}>
+      {(['light', 'dark'] as const).map(theme => (
+        <section key={theme} data-theme={theme} aria-label={theme} style={{ display: 'grid', gap: 'var(--gap-sm)', padding: 'var(--spacing-md)', background: 'var(--color-bg-page)' }}>
+          {(['inactive', 'active'] as const).flatMap(status =>
+            (['default', 'hover', 'focus', 'error', 'disabled'] as const).map(state => (
+              <div key={`${status}-${state}`} className={`matrix-${state}`}>
+                <FormRadio label={`${status} · ${state}`} status={status} error={state === 'error'} disabled={state === 'disabled'} />
+              </div>
+            )),
+          )}
+        </section>
+      ))}
+    </div>
+  ),
+};
