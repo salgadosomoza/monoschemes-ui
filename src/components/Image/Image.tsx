@@ -1,3 +1,4 @@
+import { useLabels, type Labels } from '../../localization/MonoSchemesProvider';
 import './Image.css';
 import { Icon } from '../Icon';
 
@@ -11,6 +12,7 @@ export type ImageRatio =
 export type ImageType = ImageRatio;
 
 export interface ImageProps {
+  labels?: Partial<Labels['image']>;
   /** Aspect ratio of the image frame. */
   ratio?: ImageRatio;
   /** @deprecated Use ratio instead. */
@@ -35,6 +37,7 @@ declare const process: { env: { NODE_ENV?: string } } | undefined;
 let warnedAboutTypeAlias = false;
 
 export function Image({
+  labels,
   ratio,
   type,
   src,
@@ -42,6 +45,7 @@ export function Image({
   showIcon = true,
   width = '360px',
 }: ImageProps) {
+  const copy = useLabels('image', labels);
   if (type !== undefined && !warnedAboutTypeAlias && (
     import.meta.env?.DEV ||
     (typeof process !== 'undefined' && process.env.NODE_ENV === 'development')
@@ -71,7 +75,7 @@ export function Image({
       data-ratio={aspectRatio}
       style={{ width }}
       role="img"
-      aria-label={alt || 'Image placeholder'}
+      aria-label={alt || copy.placeholder}
     >
       {showIcon && <PhotoIcon />}
     </div>

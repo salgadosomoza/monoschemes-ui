@@ -1,3 +1,4 @@
+import { useLabels, type Labels } from '../../localization/MonoSchemesProvider';
 import { Children, Fragment, isValidElement, type ReactNode } from 'react';
 import { Button } from '../Button';
 import { MapCanvas } from './MapCanvas';
@@ -6,6 +7,7 @@ import './Map.css';
 export type MapRatio = '16:9' | '4:3' | '1:1' | '21:9';
 
 export interface MapProps {
+  labels?: Partial<Labels['map']>;
   /** The map supplied by the chosen provider. */
   children?: ReactNode;
   /** Shape of the map viewport. */
@@ -31,14 +33,16 @@ declare const process: { env: { NODE_ENV?: string } } | undefined;
 let warnedAboutEmptyMap = false;
 
 export function Map({
+  labels,
   children,
   ratio = '16:9',
   showControls = true,
   onZoomIn,
   onZoomOut,
-  attribution = 'Map data © provider',
+  attribution = undefined,
   label,
 }: MapProps) {
+  const copy = useLabels('map', labels);
   if (!warnedAboutEmptyMap && (
     import.meta.env?.DEV ||
     (typeof process !== 'undefined' && process.env.NODE_ENV === 'development')
@@ -48,16 +52,17 @@ export function Map({
     console.warn('Map without a marker or provider canvas');
   }
 
+  const providerAttribution = attribution === undefined ? copy.attribution : attribution;
   return (
     <section className="map" data-ratio={ratio} role="region" aria-label={label}>
       <div className="map__canvas">{children ?? <MapCanvas />}</div>
       {showControls && (
-        <div className="map__controls" aria-label="Map controls">
-          <Button variant="secondary" size="md" iconOnly iconLeft="plus" label="Zoom in" disabled={!onZoomIn} onClick={onZoomIn} />
-          <Button variant="secondary" size="md" iconOnly iconLeft="minus" label="Zoom out" disabled={!onZoomOut} onClick={onZoomOut} />
+        <div className="map__controls" aria-label={copy.controls}>
+          <Button variant="secondary" size="md" iconOnly iconLeft="plus" label={copy.zoomIn} disabled={!onZoomIn} onClick={onZoomIn} />
+          <Button variant="secondary" size="md" iconOnly iconLeft="minus" label={copy.zoomOut} disabled={!onZoomOut} onClick={onZoomOut} />
         </div>
       )}
-      {attribution !== null && attribution !== undefined && <div className="map__attribution">{attribution}</div>}
+      {providerAttribution !== null && <div className="map__attribution">{providerAttribution}</div>}
     </section>
   );
 }

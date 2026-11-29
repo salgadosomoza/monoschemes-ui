@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.8.0 — 2026-11-29
+
+- Add semantic Text tones, compact Logo and Stat sizes, a responsive AppHeader and a compact mobile Stepper.
+- Add links to FeatureCard, a Map location example and a development notice for missing map content.
+- Let form fields fill the available width, preserve the original compact Rating score, and format ratings with the selected locale.
+- Add MonoSchemesProvider with English and Spanish labels for supported components and ThemeSwitcher with first-paint theme support.
+- Use responsive Footer padding and wrap the legal and metadata row.
+
 ## 0.7.0 — 2026-11-28
 
 - Add Container, responsive Grid and GridItem. The default grid uses 4, 8, and 12 columns; the old Grid type presets are deprecated.

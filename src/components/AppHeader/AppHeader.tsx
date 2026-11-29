@@ -1,3 +1,4 @@
+import { useLabels, type Labels } from '../../localization/MonoSchemesProvider';
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import type { MouseEvent, ReactNode } from 'react';
 import { Logo } from '../Logo';
@@ -19,6 +20,7 @@ export interface AppHeaderLogoProps {
 }
 
 export interface AppHeaderProps {
+  labels?: Partial<Labels['appHeader']>;
   /** Logo component settings; supports swapping between a text or image mark. */
   logo?: AppHeaderLogoProps;
   /** Shows or hides the logo. Defaults to true. */
@@ -51,6 +53,7 @@ export interface AppHeaderProps {
 }
 
 export function AppHeader({
+  labels,
   logo = { type: 'image' },
   hasLogo = true,
   hasSiteTitle = true,
@@ -69,6 +72,7 @@ export function AppHeader({
   defaultMegaMenuOpen = false,
   onMegaMenuOpenChange,
 }: AppHeaderProps) {
+  const copy = useLabels('appHeader', labels);
   const containerRef = useRef<HTMLDivElement>(null);
   const navRef = useRef<HTMLDivElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
@@ -235,7 +239,7 @@ export function AppHeader({
               {hasActions && actions !== undefined ? actions : hasActions ? (
                 <>
                   <Avatar type="initials" size="sm" initials="WM" />
-                  <Button className="app-header-desktop-menu" variant="tertiary" size="sm" iconOnly iconLeft="menu-2" label="Open menu" />
+                  <Button className="app-header-desktop-menu" variant="tertiary" size="sm" iconOnly iconLeft="menu-2" label={copy.openMenu} />
                 </>
               ) : null}
               {hasNav && (
@@ -246,7 +250,7 @@ export function AppHeader({
                   size="sm"
                   iconOnly
                   iconLeft={isMenuOpen ? 'x' : 'menu-2'}
-                  label={isMenuOpen ? 'Close menu' : 'Open menu'}
+                  label={isMenuOpen ? copy.closeMenu : copy.openMenu}
                   aria-expanded={isMenuOpen}
                   aria-controls={navId}
                   onClick={() => setMenuOpen(!isMenuOpen)}

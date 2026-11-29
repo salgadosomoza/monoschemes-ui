@@ -1,3 +1,4 @@
+import { useLabels, type Labels } from '../../localization/MonoSchemesProvider';
 import { Children, type ReactNode } from 'react';
 import { Text } from '../Text';
 import './SideNav.css';
@@ -12,6 +13,7 @@ export interface SideNavItemProps {
 }
 
 export interface SideNavProps {
+  labels?: Partial<Labels['sideNav']>;
   heading?: string;
   showHeading?: boolean;
   children: ReactNode;
@@ -47,10 +49,11 @@ export function SideNavItem({
   );
 }
 
-export function SideNav({ heading = 'Section', showHeading = true, children }: SideNavProps) {
+export function SideNav({ labels, heading = 'Section', showHeading = true, children }: SideNavProps) {
+  const copy = useLabels('sideNav', labels);
   const items = Children.toArray(children);
   return (
-    <nav className="side-nav" aria-label={heading || 'Side navigation'}>
+    <nav className="side-nav" aria-label={heading || copy.side}>
       {showHeading && <Text className="side-nav__heading" style="h6" as="h2">{heading}</Text>}
       <ul className="side-nav__items">
         {items.map((item, index) => <li className="side-nav__list-item" key={index}>{item}</li>)}

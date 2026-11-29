@@ -1,3 +1,4 @@
+import { useLabels, type Labels } from '../../localization/MonoSchemesProvider';
 import { useEffect, useId, useRef, useState } from 'react';
 import { Button } from '../Button';
 import { FormToggle } from '../FormToggle';
@@ -5,7 +6,10 @@ import { Link } from '../Link';
 import { Text } from '../Text';
 import './CookieConsent.css';
 
+type CookieLabels = Partial<Labels['cookieConsent']>;
+
 interface CookieActions {
+  labels?: CookieLabels;
   onAcceptAll: () => void;
   onRejectAll: () => void;
 }
@@ -13,31 +17,34 @@ interface CookieActions {
 export interface CookieBannerProps extends CookieActions {
   layout?: 'bar' | 'card';
   title?: string;
-  message: string;
+  message?: string;
   policyHref?: string;
   onOpenPreferences: () => void;
 }
 
 export function CookieBanner({
   layout = 'bar',
-  title = 'We use cookies',
+  title: titleOverride,
+  labels,
   message,
   policyHref,
   onOpenPreferences,
   onAcceptAll,
   onRejectAll,
 }: CookieBannerProps) {
+  const copy = useLabels('cookieConsent', labels);
+  const title = titleOverride ?? copy.title;
   return (
     <aside className="cookie-banner" data-layout={layout} role="region" aria-label={title}>
       <div className="cookie-banner__copy">
         <Text as="h2" style="h6">{title}</Text>
-        <Text as="p" style="body-2" tone="secondary">{message}</Text>
-        {policyHref && <Link size="small" href={policyHref} label="Cookie policy" />}
+        <Text as="p" style="body-2" tone="secondary">{message ?? copy.message}</Text>
+        {policyHref && <Link size="small" href={policyHref} label={copy.policy} />}
       </div>
       <div className="cookie-banner__actions">
-        <Button className="cookie-banner__customize" variant="link" label="Customize" onClick={onOpenPreferences} />
-        <Button variant="secondary" label="Reject all" onClick={onRejectAll} />
-        <Button variant="secondary" label="Accept all" onClick={onAcceptAll} />
+        <Button className="cookie-banner__customize" variant="link" label={copy.customize} onClick={onOpenPreferences} />
+        <Button variant="secondary" label={copy.rejectAll} onClick={onRejectAll} />
+        <Button variant="secondary" label={copy.acceptAll} onClick={onAcceptAll} />
       </div>
     </aside>
   );
@@ -51,11 +58,13 @@ export interface CookieCategory {
 }
 
 export interface CookiePreferenceCategoryProps extends Omit<CookieCategory, 'id'> {
+  labels?: CookieLabels;
   checked?: boolean;
   onChange?: (checked: boolean) => void;
 }
 
-export function CookiePreferenceCategory({ name, description, required, checked, onChange }: CookiePreferenceCategoryProps) {
+export function CookiePreferenceCategory({ name, description, required, checked, onChange, labels }: CookiePreferenceCategoryProps) {
+  const copy = useLabels('cookieConsent', labels);
   const descriptionId = useId();
   return (
     <li className="cookie-category">
@@ -66,7 +75,7 @@ export function CookiePreferenceCategory({ name, description, required, checked,
         </div>
       </div>
       {required
-        ? <Text style="caption" tone="muted">Always on</Text>
+        ? <Text style="caption" tone="muted">{copy.alwaysOn}</Text>
         : <FormToggle type="icon" label={name} aria-describedby={descriptionId} status={checked === undefined ? undefined : checked ? 'active' : 'inactive'} onChange={onChange} />}
     </li>
   );
@@ -120,7 +129,8 @@ export function CookiePreferences(props: CookiePreferencesProps) {
 }
 
 function PreferencesPanel({
-  title = 'Cookie preferences',
+  title: titleOverride,
+  labels,
   description,
   categories,
   value = [],
@@ -130,6 +140,8 @@ function PreferencesPanel({
   onAcceptAll,
   onRejectAll,
 }: CookiePreferencesContent & { onClose?: () => void }) {
+  const copy = useLabels('cookieConsent', labels);
+  const title = titleOverride ?? copy.preferences;
   const headingId = useId();
   const descriptionId = useId();
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -165,28 +177,29 @@ function PreferencesPanel({
           <div id={headingId}><Text as="h2" style="h5">{title}</Text></div>
           <div id={descriptionId}><Text as="p" style="body-2" tone="secondary">{description}</Text></div>
         </div>
-        {onClose && <Button variant="tertiary" label="Close preferences" iconOnly iconLeft="x" onClick={onClose} />}
+        {onClose && <Button variant="tertiary" label={copy.close} iconOnly iconLeft="x" onClick={onClose} />}
       </header>
       <ul className="cookie-preferences__categories">
         {categories.map(({ id, ...category }) => (
           <CookiePreferenceCategory
             key={id}
             {...category}
+            labels={labels}
             checked={selected.includes(id)}
             onChange={checked => change(id, checked)}
           />
         ))}
       </ul>
       <footer className="cookie-preferences__actions">
-        <Button variant="secondary" label="Reject all" onClick={() => {
+        <Button variant="secondary" label={copy.rejectAll} onClick={() => {
           setDraft({ valueKey, selected: categories.filter(category => category.required).map(category => category.id) });
           onRejectAll();
         }} />
-        <Button variant="secondary" label="Accept all" onClick={() => {
+        <Button variant="secondary" label={copy.acceptAll} onClick={() => {
           setDraft({ valueKey, selected: categories.map(category => category.id) });
           onAcceptAll();
         }} />
-        <Button label="Save preferences" onClick={() => onSave(categories
+        <Button label={copy.save} onClick={() => onSave(categories
           .filter(category => category.required || selected.includes(category.id))
           .map(category => category.id))} />
       </footer>

@@ -1,9 +1,11 @@
+import { useLabels, type Labels } from '../../localization/MonoSchemesProvider';
 import type { ReactNode } from 'react';
 import { Divider } from '../Divider';
 import { Text } from '../Text';
 import './Footer.css';
 
 export interface FooterProps {
+  labels?: Partial<Labels['footer']>;
   variant?: 'default' | 'minimal';
   brandName?: string;
   brandDescription?: string;
@@ -15,6 +17,7 @@ export interface FooterProps {
 }
 
 export function Footer({
+  labels,
   variant = 'default',
   brandName = 'Brand',
   brandDescription = 'One-line description of the product.',
@@ -24,8 +27,9 @@ export function Footer({
   meta,
   className,
 }: FooterProps) {
+  const copy = useLabels('footer', labels);
   return (
-    <footer className={['footer', className].filter(Boolean).join(' ')} data-variant={variant} aria-label="Site footer">
+    <footer className={['footer', className].filter(Boolean).join(' ')} data-variant={variant} aria-label={copy.footer}>
       {variant === 'default' && <div className="footer__top">
         {showBrand && (
           <div className="footer__brand">

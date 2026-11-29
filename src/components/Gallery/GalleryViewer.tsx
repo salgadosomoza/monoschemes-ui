@@ -1,3 +1,4 @@
+import { useLabels, type Labels } from '../../localization/MonoSchemesProvider';
 import { useEffect, useId, useRef } from 'react';
 import type { KeyboardEvent } from 'react';
 import { createPortal } from 'react-dom';
@@ -6,6 +7,7 @@ import type { GalleryImage } from './types';
 import './Gallery.css';
 
 export interface GalleryViewerProps {
+  labels?: Partial<Labels['galleryViewer']>;
   images: GalleryImage[];
   index: number;
   onIndexChange: (index: number) => void;
@@ -16,7 +18,8 @@ export interface GalleryViewerProps {
 
 const focusableSelector = 'button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])';
 
-export function GalleryViewer({ images, index, onIndexChange, onClose, showThumbnails = true }: GalleryViewerProps) {
+export function GalleryViewer({ labels, images, index, onIndexChange, onClose, showThumbnails = true }: GalleryViewerProps) {
+  const copy = useLabels('galleryViewer', labels);
   const captionId = useId();
   const dialogRef = useRef<HTMLDivElement>(null);
   const returnFocusRef = useRef<HTMLElement | null>(null);
@@ -77,14 +80,14 @@ export function GalleryViewer({ images, index, onIndexChange, onClose, showThumb
 
   return createPortal(
     <div className="gallery-viewer-portal" data-theme="dark">
-      <div className="gallery-viewer" role="dialog" aria-modal="true" aria-label="Photo gallery" aria-describedby={current.caption ? captionId : undefined} tabIndex={-1} ref={dialogRef} onKeyDown={onKeyDown}>
+      <div className="gallery-viewer" role="dialog" aria-modal="true" aria-label={copy.dialog} aria-describedby={current.caption ? captionId : undefined} tabIndex={-1} ref={dialogRef} onKeyDown={onKeyDown}>
         <header className="gallery-viewer__topbar">
               <p className="gallery-viewer__counter" aria-live="polite">{index + 1} / {images.length}</p>
-          <Button className="gallery-viewer__close" variant="tertiary" size="md" iconOnly iconLeft="x" label="Close gallery" onClick={onClose} />
+          <Button className="gallery-viewer__close" variant="tertiary" size="md" iconOnly iconLeft="x" label={copy.close} onClick={onClose} />
         </header>
 
         <div className="gallery-viewer__stage">
-          <Button variant="secondary" size="md" iconOnly iconLeft="chevron-left" label="Previous photo" onClick={() => goTo(index - 1)} />
+          <Button variant="secondary" size="md" iconOnly iconLeft="chevron-left" label={copy.previous} onClick={() => goTo(index - 1)} />
           <div
             className="gallery-viewer__image-frame"
             onTouchStart={(event) => { touchStartX.current = event.changedTouches[0]?.clientX ?? null; }}
@@ -97,19 +100,19 @@ export function GalleryViewer({ images, index, onIndexChange, onClose, showThumb
           >
             <img key={`${index}-${current.src}`} className="gallery-viewer__image" src={current.src} alt={current.alt} />
           </div>
-          <Button variant="secondary" size="md" iconOnly iconLeft="chevron-right" label="Next photo" onClick={() => goTo(index + 1)} />
+          <Button variant="secondary" size="md" iconOnly iconLeft="chevron-right" label={copy.next} onClick={() => goTo(index + 1)} />
         </div>
 
         <footer className="gallery-viewer__footer">
           {current.caption && <p className="gallery-viewer__caption" id={captionId}>{current.caption}</p>}
           {showThumbnails && (
-            <div className="gallery-viewer__thumbnails" role="group" aria-label="Choose a photo">
+            <div className="gallery-viewer__thumbnails" role="group" aria-label={copy.thumbnails}>
               {images.map((image, thumbnailIndex) => (
                 <button
                   key={`${image.src}-${thumbnailIndex}`}
                   type="button"
                   className="gallery-viewer__thumbnail"
-                  aria-label={`Show photo ${thumbnailIndex + 1}: ${image.alt}`}
+                  aria-label={copy.showPhoto(thumbnailIndex + 1, image.alt)}
                   aria-current={thumbnailIndex === index ? 'true' : undefined}
                   data-current={thumbnailIndex === index || undefined}
                   onClick={() => goTo(thumbnailIndex)}

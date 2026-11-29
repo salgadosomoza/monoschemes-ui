@@ -1,6 +1,7 @@
 import { Text } from '../Text';
 import { RatingStar } from './RatingStar';
 import './Rating.css';
+import { useLabels, useLocale, type RatingLabels } from '../../localization/MonoSchemesProvider';
 
 export type RatingType = 'stars' | 'compact';
 export type RatingSize = 'md' | 'sm';
@@ -14,6 +15,7 @@ export interface RatingProps {
   size?: RatingSize;
   showValue?: boolean;
   showCount?: boolean;
+  labels?: Partial<RatingLabels>;
 }
 
 function clampRating(value: number) {
@@ -31,13 +33,14 @@ function getStarValue(rating: number, index: number) {
   return 'empty' as const;
 }
 
-export function Rating({ value, count, type = 'stars', size = 'md', showValue = true, showCount = true }: RatingProps) {
+export function Rating({ value, count, type = 'stars', size = 'md', showValue = true, showCount = true, labels }: RatingProps) {
   const rating = normalizeRating(value);
-  const displayValue = (type === 'compact' ? clampRating(value) : rating).toFixed(1);
-  const countText = count?.toLocaleString('en-US');
-  const accessibleName = count === undefined
-    ? `${displayValue} out of 5`
-    : `${displayValue} out of 5, ${countText} reviews`;
+  const locale = useLocale();
+  const copy = useLabels('rating', labels);
+  const score = type === 'compact' ? clampRating(value) : rating;
+  const displayValue = new Intl.NumberFormat(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(score);
+  const countText = count === undefined ? undefined : new Intl.NumberFormat(locale).format(count);
+  const accessibleName = copy.summary(displayValue, countText);
 
   return (
     <div className="rating" data-type={type} data-size={size} role="img" aria-label={accessibleName}>
@@ -47,9 +50,9 @@ export function Rating({ value, count, type = 'stars', size = 'md', showValue = 
         ))}
       </span>
       {showValue && <Text className="rating__value" style={size === 'md' ? 'subtitle-2' : 'caption'} as="span">{displayValue}</Text>}
-      {showCount && count !== undefined && (
+      {showCount && countText !== undefined && (
         <Text className="rating__count" style={size === 'md' ? 'body-2' : 'caption'} tone="muted" as="span">
-          {type === 'compact' ? `· ${countText} reviews` : `(${countText})`}
+          {type === 'compact' ? `· ${copy.count(countText)}` : `(${countText})`}
         </Text>
       )}
     </div>

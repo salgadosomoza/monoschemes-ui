@@ -1,3 +1,4 @@
+import { useLabels, type Labels } from '../../../localization/MonoSchemesProvider';
 import type { ReactNode } from 'react';
 import { useEffect, useRef } from 'react';
 import { Icon } from '../../Icon';
@@ -5,6 +6,7 @@ import './Modal.css';
 import { usePresence } from '../../../utils/usePresence';
 
 export interface ModalProps {
+  labels?: Partial<Labels['modal']>;
   isOpen: boolean;
   onClose: () => void;
   title?: string;
@@ -17,6 +19,7 @@ export interface ModalProps {
 }
 
 export function Modal({
+  labels,
   isOpen,
   onClose,
   title,
@@ -25,6 +28,7 @@ export function Modal({
   footer,
   closeOnOverlayClick = true,
 }: ModalProps) {
+  const copy = useLabels('modal', labels);
   const dialogRef = useRef<HTMLDivElement>(null);
   const presence = usePresence(isOpen, 120);
   useEffect(() => { dialogRef.current?.toggleAttribute('inert', !isOpen); }, [isOpen, presence.mounted]);
@@ -73,7 +77,7 @@ export function Modal({
           <button
             type="button"
             className="modal-close"
-            aria-label="Close modal"
+            aria-label={copy.close}
             onClick={onClose}
           >
             <Icon name="x" size={24} />

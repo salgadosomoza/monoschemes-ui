@@ -1,3 +1,4 @@
+import { MonoSchemesProvider } from '../../localization/MonoSchemesProvider';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { Rating } from './Rating';
@@ -17,6 +18,12 @@ describe('Rating', () => {
   it('shows the actual score in compact mode', () => {
     render(<Rating value={4.8} type="compact" />);
     expect(screen.getByText('4.8')).toBeTruthy();
+  });
+
+  it('formats compact scores and counts in the provider locale', () => {
+    render(<MonoSchemesProvider locale="es"><Rating value={4.8} count={128} type="compact" /></MonoSchemesProvider>);
+    expect(screen.getByText('4,8')).toBeTruthy();
+    expect(screen.getByRole('img', { name: '4,8 de 5, 128 opiniones' })).toBeTruthy();
   });
 
   it('clamps values and renders the compact format', () => {

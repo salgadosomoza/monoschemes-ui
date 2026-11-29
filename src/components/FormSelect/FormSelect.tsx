@@ -1,3 +1,4 @@
+import { useLabels, type Labels } from '../../localization/MonoSchemesProvider';
 import { useId, useRef, useState, useEffect } from 'react';
 import './FormSelect.css';
 import { Icon } from '../Icon';
@@ -9,6 +10,7 @@ export interface FormSelectOption {
 }
 
 export interface FormSelectProps {
+  labels?: Partial<Labels['formSelect']>;
   /** List of options. */
   options?: FormSelectOption[];
   /** Controlled selected value. */
@@ -32,6 +34,7 @@ export interface FormSelectProps {
 }
 
 export function FormSelect({
+  labels,
   options = [],
   value: controlledValue,
   placeholder = 'Select',
@@ -43,6 +46,7 @@ export function FormSelect({
   error = false,
   helperText,
 }: FormSelectProps) {
+  const copy = useLabels('formSelect', labels);
   const generatedId = useId();
   const id = providedId ?? generatedId;
   const isControlled = controlledValue !== undefined;
@@ -131,7 +135,7 @@ export function FormSelect({
             </li>
           ))}
           {options.length === 0 && (
-            <li className="form-select-option form-select-option--empty">No options</li>
+            <li className="form-select-option form-select-option--empty">{copy.noOptions}</li>
           )}
         </ul>
       )}

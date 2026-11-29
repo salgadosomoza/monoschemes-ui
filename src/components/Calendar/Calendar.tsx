@@ -1,10 +1,11 @@
+import { useLabels, useLocale, type Labels } from '../../localization/MonoSchemesProvider';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { KeyboardEvent } from 'react';
 import { Icon } from '../Icon';
 import './Calendar.css';
 
 export interface DateRange { start: Date | null; end: Date | null }
-interface CalendarBaseProps { locale?: string; month?: Date; defaultMonth?: Date; defaultFocusDate?: Date; onMonthChange?: (month: Date) => void; minDate?: Date; maxDate?: Date; autoFocus?: boolean; className?: string }
+interface CalendarBaseProps { labels?: Partial<Labels['calendar']>; locale?: string; month?: Date; defaultMonth?: Date; defaultFocusDate?: Date; onMonthChange?: (month: Date) => void; minDate?: Date; maxDate?: Date; autoFocus?: boolean; className?: string }
 export interface SingleCalendarProps extends CalendarBaseProps { type?: 'date'; value?: Date | null; defaultValue?: Date | null; onChange?: (value: Date | null) => void }
 export interface RangeCalendarProps extends CalendarBaseProps { type: 'date-range'; value?: DateRange; defaultValue?: DateRange; onChange?: (value: DateRange) => void }
 export type CalendarProps = SingleCalendarProps | RangeCalendarProps;
@@ -30,7 +31,10 @@ function monthLabel(date: Date, locale: string) { return new Intl.DateTimeFormat
 function weekdayLabels(locale: string) { const formatter=new Intl.DateTimeFormat(locale,{weekday:'narrow'}); return Array.from({length:7},(_,i)=>formatter.format(new Date(2024,0,1+i))); }
 
 export function Calendar(props: CalendarProps) {
-  const {locale='en',className,onMonthChange}=props;
+  const {locale: localeOverride,className,onMonthChange}=props;
+  const providerLocale = useLocale();
+  const locale = localeOverride ?? providerLocale;
+  const copy = useLabels('calendar',props.labels);
   const rangeMode=props.type==='date-range';
   const controlledMonth=props.month;
   const [internalMonth,setInternalMonth]=useState(()=>startOfMonth(props.defaultMonth ?? props.month ?? new Date()));
@@ -120,9 +124,9 @@ export function Calendar(props: CalendarProps) {
   }
   return <div className={['calendar',rangeMode?'calendar--range':'',className].filter(Boolean).join(' ')} data-type={rangeMode?'date-range':'date'}>
     <div className="calendar__header">
-      <button type="button" className="calendar__nav" aria-label="Previous month" onClick={()=>changeMonth(addMonths(visibleMonth,-1))}><Icon name="chevron-left" size={24}/></button>
+      <button type="button" className="calendar__nav" aria-label={copy.previousMonth} onClick={()=>changeMonth(addMonths(visibleMonth,-1))}><Icon name="chevron-left" size={24}/></button>
       {!rangeMode&&<span className="calendar__header-title">{monthLabel(visibleMonth,locale)}</span>}
-      <button type="button" className="calendar__nav" aria-label="Next month" onClick={()=>changeMonth(addMonths(visibleMonth,1))}><Icon name="chevron-right" size={24}/></button>
+      <button type="button" className="calendar__nav" aria-label={copy.nextMonth} onClick={()=>changeMonth(addMonths(visibleMonth,1))}><Icon name="chevron-right" size={24}/></button>
     </div>
     <div className="calendar__months">{months.map(renderMonth)}</div>
   </div>;

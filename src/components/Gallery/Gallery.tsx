@@ -1,3 +1,4 @@
+import { useLabels, type Labels } from '../../localization/MonoSchemesProvider';
 import { useRef, useState } from 'react';
 import { Button } from '../Button';
 import { Tag } from '../Tag';
@@ -8,6 +9,7 @@ import './Gallery.css';
 export type GalleryLayout = 'featured' | 'grid';
 
 export interface GalleryProps {
+  labels?: Partial<Labels['gallery']>;
   /** Images in display order. Each image needs meaningful alternative text. */
   images: GalleryImage[];
   /** Desktop layout; screens below 768 px use the mobile presentation automatically. */
@@ -16,11 +18,8 @@ export interface GalleryProps {
   showAll?: boolean;
 }
 
-function openLabel(image: GalleryImage, index: number, total: number) {
-  return `Open photo ${index + 1} of ${total}: ${image.alt}`;
-}
-
-export function Gallery({ images, layout = 'featured', showAll = true }: GalleryProps) {
+export function Gallery({ labels, images, layout = 'featured', showAll = true }: GalleryProps) {
+  const copy = useLabels('gallery', labels);
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const [mobileIndex, setMobileIndex] = useState(0);
   const visibleImages = images.slice(0, 3);
@@ -47,7 +46,7 @@ export function Gallery({ images, layout = 'featured', showAll = true }: Gallery
               className="gallery__photo"
               type="button"
               key={`${image.src}-${index}`}
-              aria-label={openLabel(image, index, images.length)}
+              aria-label={copy.openPhoto(index + 1, images.length, image.alt)}
               onClick={() => openViewer(index)}
               data-position={index === 0 ? 'featured' : 'secondary'}
             >
@@ -55,7 +54,7 @@ export function Gallery({ images, layout = 'featured', showAll = true }: Gallery
             </button>
           ))}
           {showAll && images.length > 0 && (
-            <Button className="gallery__show-all" variant="secondary" size="sm" label={`View all ${images.length} photos`} onClick={() => openViewer(0)} />
+            <Button className="gallery__show-all" variant="secondary" size="sm" label={copy.viewAll(images.length)} onClick={() => openViewer(0)} />
           )}
         </div>
 
@@ -73,7 +72,7 @@ export function Gallery({ images, layout = 'featured', showAll = true }: Gallery
             <button
               className="gallery__photo gallery__photo--mobile"
               type="button"
-              aria-label={openLabel(currentMobileImage, mobileIndex, images.length)}
+              aria-label={copy.openPhoto(mobileIndex + 1, images.length, currentMobileImage.alt)}
               onClick={() => openViewer(mobileIndex)}
             >
               <img src={currentMobileImage.src} alt={currentMobileImage.alt} />

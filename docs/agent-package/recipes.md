@@ -309,3 +309,15 @@ Put the page title outside `Prose` in `Text h1`. Render semantic HTML or sanitiz
 Render `CookieBanner` near the start of the page markup while the site lacks a saved choice. Position the bar at the bottom of the page or the card at a bottom corner, and leave room to reach page content and focused elements. Keep Reject all and Accept all at the same visual weight. Customize opens `CookiePreferences` with the site's current selection.
 
 Put a persistent Cookie settings action in the Footer's `meta` slot. Connect it to the same preferences dialog. On the cookie policy page use `layout="inline"`, omit the banner, and include the list of cookies with their names, providers, categories, purposes and durations. Optional categories start off. The site owns consent storage and script activation and passes the active category IDs to `value` when preferences reopen. Apply and persist the result through `onAcceptAll`, `onRejectAll`, and `onSave`. Closing or pressing Escape leaves the choice unchanged.
+
+## Page theme
+
+Put `ThemeSwitcher` in the `AppHeader` actions slot. It applies the theme on the document, remembers the choice, and follows the system when selected. For a custom control, use `useTheme()`. Add `themeScript` to the document head during HTML generation so the first paint uses the same preference.
+
+```tsx
+<MonoSchemesProvider locale="es">
+  <AppHeader actions={<ThemeSwitcher />} />
+</MonoSchemesProvider>
+```
+
+Use `MonoSchemesProvider locale` for the built-in component texts and locale formatting. Override a label in the provider for the whole app or supply a component's `labels` prop for a single instance.

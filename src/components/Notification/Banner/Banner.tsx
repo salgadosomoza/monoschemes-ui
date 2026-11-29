@@ -1,3 +1,4 @@
+import { useLabels, type Labels } from '../../../localization/MonoSchemesProvider';
 import './Banner.css';
 import { Icon } from '../../Icon';
 
@@ -7,6 +8,7 @@ export interface BannerAction {
 }
 
 export interface BannerProps {
+  labels?: Partial<Labels['banner']>;
   message: string;
   position?: 'top' | 'bottom';
   isVisible?: boolean;
@@ -15,12 +17,14 @@ export interface BannerProps {
 }
 
 export function Banner({
+  labels,
   message,
   position = 'top',
   isVisible = false,
   onClose,
   action,
 }: BannerProps) {
+  const copy = useLabels('banner', labels);
   if (!isVisible) return null;
 
   return (
@@ -33,7 +37,7 @@ export function Banner({
           </button>
         )}
         {onClose && (
-          <button type="button" className="banner-close" aria-label="Close banner" onClick={onClose}>
+          <button type="button" className="banner-close" aria-label={copy.close} onClick={onClose}>
             <Icon name="x" size={24} />
           </button>
         )}

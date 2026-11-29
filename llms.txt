@@ -69,3 +69,5 @@
 Use the Experience entry recipe for single and grouped roles in CVs and portfolios. See the Featured section recipe for contrast and always-dark hero examples, and the Cookie preferences recipe for both dialog and policy-page layouts.
 
 Use Map with a named MapMarker for locations. Show the address below in Text and hide zoom controls unless the provider supplies callbacks.
+
+Use ThemeSwitcher in AppHeader actions or useTheme for a custom control. Include themeScript in the document head to apply the choice before the first paint. Use MonoSchemesProvider locale for translated component labels and locale-specific numbers.
