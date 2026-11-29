@@ -1388,12 +1388,14 @@
       "props": {
         "steps": { "type": "array", "items": { "label": "string", "description?": "string", "state?": "completed | current | upcoming | error", "href?": "string", "onClick?": "event" } },
         "current": { "type": "number" },
-        "orientation": { "type": "variant", "values": ["horizontal", "vertical"], "default": "horizontal" }
+        "orientation": { "type": "variant", "values": ["horizontal", "vertical"], "default": "horizontal" },
+        "compact": { "type": "boolean-or-auto", "default": "auto" }
       }
     },
     "Stepper/Step": {
       "figmaNode": "2505:281",
       "subcomponentOf": "Stepper",
+      "usage": ["Figma showText is controlled by the parent Stepper compact prop and the current step in React."],
       "props": {
         "label": { "type": "string" },
         "description": { "type": "string" },

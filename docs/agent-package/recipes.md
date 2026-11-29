@@ -127,7 +127,7 @@ Supply the provider view and its attribution through `projectMap` and `mapAttrib
 
 ## Multi-step form
 
-Set the form width in the surrounding layout. Form fields fill the available width. Render a `Stepper` from the current step and keep all form values in parent state so changing steps does not discard them. On failed submission, show an error `InlineNotification` above the fields, move focus to it, and give each invalid field a corrective `helperText`.
+Set the form width in the surrounding layout. Form fields fill the available width. On mobile, the horizontal `Stepper` keeps all markers visible and displays text for the active step. Render a `Stepper` from the current step and keep all form values in parent state so changing steps does not discard them. On failed submission, show an error `InlineNotification` above the fields, move focus to it, and give each invalid field a corrective `helperText`.
 
 ```tsx
 const [values, setValues] = useState({ name: '', email: '' });
