@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
+import { useLabels, type Labels } from '../../localization/MonoSchemesProvider';
 import { Button } from '../Button';
 import { Divider } from '../Divider';
 import { usePresence, readCssDuration } from '../../utils/usePresence';
@@ -9,6 +10,7 @@ export type DrawerSide = 'right' | 'left' | 'bottom';
 export type DrawerSize = 'sm' | 'md' | 'lg';
 
 export interface DrawerProps {
+  labels?: Partial<Labels['drawer']>;
   open?: boolean;
   defaultOpen?: boolean;
   onOpenChange?: (open: boolean) => void;
@@ -23,7 +25,8 @@ export interface DrawerProps {
 
 const focusableSelector = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
-export function Drawer({ open: controlledOpen, defaultOpen = false, onOpenChange, side = 'right', size = 'md', title, description, children, actions, closeLabel = 'Close' }: DrawerProps) {
+export function Drawer({ open: controlledOpen, defaultOpen = false, onOpenChange, side = 'right', size = 'md', title, description, children, actions, closeLabel, labels }: DrawerProps) {
+  const copy = useLabels('drawer', labels);
   const titleId = useId();
   const descriptionId = useId();
   const panelRef = useRef<HTMLElement>(null);
@@ -94,7 +97,7 @@ export function Drawer({ open: controlledOpen, defaultOpen = false, onOpenChange
             <h2 id={titleId} className="drawer__title">{title}</h2>
             {description && <p id={descriptionId} className="drawer__description">{description}</p>}
           </div>
-          <Button variant="tertiary" size="sm" iconOnly iconLeft="x" label={closeLabel} onClick={close} />
+          <Button variant="tertiary" size="sm" iconOnly iconLeft="x" label={closeLabel ?? copy.close} onClick={close} />
         </header>
         <Divider />
         <div className="drawer__body">{children}</div>

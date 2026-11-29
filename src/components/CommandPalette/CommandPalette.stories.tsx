@@ -1,3 +1,4 @@
+import { useLabels } from '../../localization/MonoSchemesProvider';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import { Button } from '../Button';
@@ -25,8 +26,9 @@ function Example({ mode = 'default' }: { mode?: 'default' | 'empty' | 'loading' 
   const [open, setOpen] = useState(true);
   const [query, setQuery] = useState(mode === 'empty' ? 'no-match' : '');
   const inverse = mode === 'inverse';
+  const copy = useLabels('commandPalette');
   return <div data-theme={inverse ? 'inverse' : undefined} style={{ minHeight: '80vh', padding: 32, background: 'var(--color-bg-page)' }}>
-    <SearchTrigger placeholder="Search commands" shortcut={platformShortcut} onClick={() => setOpen(true)} />
+    <SearchTrigger placeholder={copy.placeholder} shortcut={platformShortcut} onClick={() => setOpen(true)} />
     <div style={{ marginTop: 24 }}><Button label="Open palette" variant="secondary" onClick={() => setOpen(true)} /></div>
     {inverse && <p style={{ marginTop: 24, padding: 24 }}>The palette inherits the trigger theme.</p>}
     <CommandPalette open={open} onOpenChange={setOpen} query={query} onQueryChange={setQuery} loading={mode === 'loading'}>

@@ -60,8 +60,8 @@ export function AppHeader({
   hasTagline = true,
   hasNav = true,
   hasActions = true,
-  siteTitle = 'Site title',
-  tagline = 'Tagline',
+  siteTitle = '',
+  tagline = '',
   nav,
   actions,
   menuOpen: controlledMenuOpen,
@@ -212,8 +212,8 @@ export function AppHeader({
         <div className="app-header-top" data-has-nav={hasNav}>
           <div className="app-header-left">
             {hasLogo && <Logo type={logo.type} size={logo.size ?? (isCompact ? 'sm' : 'md')} label={logo.label} src={logo.src} alt={logo.alt} mark={logo.mark} />}
-            {hasSiteTitle && <span className="app-header-site-title">{siteTitle}</span>}
-            {hasTagline && <span className="app-header-tagline">{tagline}</span>}
+            {hasSiteTitle && siteTitle && <span className="app-header-site-title">{siteTitle}</span>}
+            {hasTagline && tagline && <span className="app-header-tagline">{tagline}</span>}
           </div>
 
           {hasNav && (

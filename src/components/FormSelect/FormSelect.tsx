@@ -37,7 +37,7 @@ export function FormSelect({
   labels,
   options = [],
   value: controlledValue,
-  placeholder = 'Select',
+  placeholder: placeholderOverride,
   onChange,
   disabled = false,
   label,
@@ -47,6 +47,7 @@ export function FormSelect({
   helperText,
 }: FormSelectProps) {
   const copy = useLabels('formSelect', labels);
+  const placeholder = placeholderOverride ?? copy.placeholder;
   const generatedId = useId();
   const id = providedId ?? generatedId;
   const isControlled = controlledValue !== undefined;

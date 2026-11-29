@@ -1,3 +1,4 @@
+import { useLabels, type Labels } from '../../localization/MonoSchemesProvider';
 import { useEffect, useId, useRef, useState } from 'react';
 import type { KeyboardEvent } from 'react';
 import './FormMultiSelect.css';
@@ -6,6 +7,7 @@ import { usePresence } from '../../utils/usePresence';
 
 export interface FormMultiSelectOption { value: string; label: string; disabled?: boolean }
 export interface FormMultiSelectProps {
+  labels?: Partial<Labels['formMultiSelect']>;
   options: FormMultiSelectOption[];
   value?: string[];
   defaultValue?: string[];
@@ -18,7 +20,9 @@ export interface FormMultiSelectProps {
   maxVisibleLabels?: number;
 }
 
-export function FormMultiSelect({ options, value: controlledValue, defaultValue = [], onChange, placeholder = 'Select', label, helperText, disabled = false, error = false, maxVisibleLabels = 2 }: FormMultiSelectProps) {
+export function FormMultiSelect({ labels, options, value: controlledValue, defaultValue = [], onChange, placeholder: placeholderOverride, label, helperText, disabled = false, error = false, maxVisibleLabels = 2 }: FormMultiSelectProps) {
+  const copy = useLabels('formMultiSelect', labels);
+  const placeholder = placeholderOverride ?? copy.placeholder;
   const id = useId();
   const listId = `${id}-listbox`;
   const helperId = `${id}-helper`;

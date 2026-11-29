@@ -1,3 +1,4 @@
+import { useLabels, type Labels } from '../../localization/MonoSchemesProvider';
 import './Button.css';
 import { forwardRef } from 'react';
 import type { CSSProperties } from 'react';
@@ -10,6 +11,7 @@ export type ButtonSize = 'sm' | 'md' | 'lg';
 export type ButtonIconPosition = 'none' | 'left' | 'right' | 'only';
 
 interface ButtonBaseProps {
+  labels?: Partial<Labels['action']>;
   variant?: ButtonVariant;
   size?: ButtonSize;
   disabled?: boolean;
@@ -42,7 +44,8 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
   disabled = false,
   type = 'button',
   loading = false,
-  label = 'Button',
+  label: labelOverride,
+  labels,
   iconLeft,
   iconRight,
   iconOnly = false,
@@ -57,6 +60,8 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
   'aria-controls': ariaControls,
   'aria-label': ariaLabel,
 }: ButtonProps, ref) {
+  const copy = useLabels('action', labels);
+  const label = labelOverride ?? copy.button;
   const resolvedIconOnly = iconOnly || iconPosition === 'only';
   const resolvedLeft = iconLeft ?? (iconPosition === 'left' ? iconName : undefined) ?? (iconPosition === 'only' ? iconName : undefined);
   const resolvedRight = iconRight ?? (iconPosition === 'right' ? iconName : undefined);

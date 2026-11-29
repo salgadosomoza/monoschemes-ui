@@ -1,8 +1,10 @@
+import { useLabels, type Labels } from '../../localization/MonoSchemesProvider';
 import { Icon } from '../Icon';
 import { Kbd } from '../Kbd';
 import './SearchTrigger.css';
 
 export interface SearchTriggerProps {
+  labels?: Partial<Labels['searchTrigger']>;
   size?: 'md' | 'lg';
   placeholder?: string;
   shortcut?: string;
@@ -11,12 +13,15 @@ export interface SearchTriggerProps {
 }
 
 export function SearchTrigger({
+  labels,
   size = 'md',
-  placeholder = 'Search',
+  placeholder: placeholderOverride,
   shortcut = '/',
   showShortcut = true,
   onClick,
 }: SearchTriggerProps) {
+  const copy = useLabels('searchTrigger', labels);
+  const placeholder = placeholderOverride ?? copy.placeholder;
   return (
     <button className="search-trigger" data-size={size} type="button" aria-label={placeholder} onClick={onClick}>
       <Icon className="search-trigger__icon" name="search" size={24} />

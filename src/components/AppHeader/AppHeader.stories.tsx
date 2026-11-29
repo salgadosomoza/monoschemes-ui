@@ -1,3 +1,4 @@
+import { useLabels } from '../../localization/MonoSchemesProvider';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { AppHeader } from '.';
 import { Avatar } from '../Avatar';
@@ -37,7 +38,11 @@ const nav = (
     <NavItem label="Contact" href="/contact" />
   </Nav>
 );
-const actions = <><Avatar type="initials" size="sm" initials="WM" /><Button variant="tertiary" size="sm" iconOnly iconLeft="menu-2" label="Open menu" /></>;
+function HeaderActions() {
+  const copy = useLabels('appHeader');
+  return <><Avatar type="initials" size="sm" initials="WM" /><Button variant="tertiary" size="sm" iconOnly iconLeft="menu-2" label={copy.openMenu} /></>;
+}
+const actions = <HeaderActions />;
 
 export const Desktop: Story = {
   render: () => (

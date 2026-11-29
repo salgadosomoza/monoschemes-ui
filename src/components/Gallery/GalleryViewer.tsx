@@ -1,4 +1,4 @@
-import { useLabels, type Labels } from '../../localization/MonoSchemesProvider';
+import { useLabels, useLocale, type Labels } from '../../localization/MonoSchemesProvider';
 import { useEffect, useId, useRef } from 'react';
 import type { KeyboardEvent } from 'react';
 import { createPortal } from 'react-dom';
@@ -20,6 +20,8 @@ const focusableSelector = 'button:not([disabled]), a[href], [tabindex]:not([tabi
 
 export function GalleryViewer({ labels, images, index, onIndexChange, onClose, showThumbnails = true }: GalleryViewerProps) {
   const copy = useLabels('galleryViewer', labels);
+  const locale = useLocale();
+  const format = new Intl.NumberFormat(locale);
   const captionId = useId();
   const dialogRef = useRef<HTMLDivElement>(null);
   const returnFocusRef = useRef<HTMLElement | null>(null);
@@ -82,7 +84,7 @@ export function GalleryViewer({ labels, images, index, onIndexChange, onClose, s
     <div className="gallery-viewer-portal" data-theme="dark">
       <div className="gallery-viewer" role="dialog" aria-modal="true" aria-label={copy.dialog} aria-describedby={current.caption ? captionId : undefined} tabIndex={-1} ref={dialogRef} onKeyDown={onKeyDown}>
         <header className="gallery-viewer__topbar">
-              <p className="gallery-viewer__counter" aria-live="polite">{index + 1} / {images.length}</p>
+              <p className="gallery-viewer__counter" aria-live="polite">{format.format(index + 1)} / {format.format(images.length)}</p>
           <Button className="gallery-viewer__close" variant="tertiary" size="md" iconOnly iconLeft="x" label={copy.close} onClick={onClose} />
         </header>
 
@@ -112,7 +114,7 @@ export function GalleryViewer({ labels, images, index, onIndexChange, onClose, s
                   key={`${image.src}-${thumbnailIndex}`}
                   type="button"
                   className="gallery-viewer__thumbnail"
-                  aria-label={copy.showPhoto(thumbnailIndex + 1, image.alt)}
+                  aria-label={copy.showPhoto(thumbnailIndex + 1, image.alt, locale)}
                   aria-current={thumbnailIndex === index ? 'true' : undefined}
                   data-current={thumbnailIndex === index || undefined}
                   onClick={() => goTo(thumbnailIndex)}

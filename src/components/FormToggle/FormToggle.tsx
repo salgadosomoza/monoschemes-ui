@@ -1,3 +1,4 @@
+import { useLabels, type Labels } from '../../localization/MonoSchemesProvider';
 import { useId, useState } from 'react';
 import '../../styles/selection-controls.css';
 
@@ -5,6 +6,7 @@ export type FormToggleType = 'label' | 'icon';
 export type FormToggleStatus = 'inactive' | 'active';
 
 export interface FormToggleProps {
+  labels?: Partial<Labels['selection']>;
   /** Shows a text label or icon slot alongside the control. */
   type?: FormToggleType;
   /** Controlled active state. */
@@ -19,15 +21,17 @@ export interface FormToggleProps {
   'aria-describedby'?: string;
 }
 
-export function FormToggle({
+export function FormToggle({ labels,
   type = 'label',
   status: controlledStatus,
-  label = 'Label',
+  label: labelOverride,
   onChange,
   disabled = false,
   error = false,
   'aria-describedby': describedBy,
 }: FormToggleProps) {
+  const copy = useLabels('selection', labels);
+  const label = labelOverride ?? copy.label;
   // No htmlFor on <label> — input is a child so implicit association applies.
   // Using htmlFor + child input causes double-firing in browsers.
   const id = useId();

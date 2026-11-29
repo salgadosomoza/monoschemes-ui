@@ -1,3 +1,4 @@
+import { useLabels, type Labels } from '../../localization/MonoSchemesProvider';
 import { useId } from 'react';
 import './FormInput.css';
 import { Icon } from '../Icon';
@@ -10,6 +11,7 @@ export type FormInputType =
   | 'leading-and-trailing-icon';
 
 export interface FormInputProps {
+  labels?: Partial<Labels['formInput']>;
   /** Layout variant of the input. */
   type?: FormInputType;
   /** Native input type; separate from the visual layout variant. */
@@ -43,13 +45,14 @@ function CloseIcon() {
 }
 
 export function FormInput({
+  labels,
   type = 'simple',
   inputType = 'text',
   name,
   autoComplete,
   id: providedId,
   required = false,
-  placeholder = 'Placeholder',
+  placeholder,
   value,
   onChange,
   disabled = false,
@@ -57,6 +60,7 @@ export function FormInput({
   label,
   helperText,
 }: FormInputProps) {
+  const copy = useLabels('formInput', labels);
   const generatedId = useId();
   const id = providedId ?? generatedId;
   const inputClass = ['form-input-field', error ? 'form-input-field--error' : ''].filter(Boolean).join(' ');
@@ -73,7 +77,7 @@ export function FormInput({
               name={name}
               autoComplete={autoComplete}
               required={required}
-              placeholder={placeholder}
+              placeholder={placeholder ?? copy.placeholder}
               value={value}
               disabled={disabled}
               onChange={(e) => onChange?.(e.target.value)}
@@ -88,7 +92,7 @@ export function FormInput({
             <div className="form-input-select-wrapper">
               <select
                 className="form-input-select"
-                aria-label={`${label ?? 'Input'} protocol`}
+                aria-label={`${label ?? copy.input} ${copy.protocol}`}
                 disabled={disabled}
               >
                 <option>http://</option>
@@ -103,7 +107,7 @@ export function FormInput({
               name={name}
               autoComplete={autoComplete}
               required={required}
-              placeholder={placeholder}
+              placeholder={placeholder ?? copy.placeholder}
               value={value}
               disabled={disabled}
               onChange={(e) => onChange?.(e.target.value)}
@@ -122,7 +126,7 @@ export function FormInput({
               name={name}
               autoComplete={autoComplete}
               required={required}
-              placeholder={placeholder}
+              placeholder={placeholder ?? copy.placeholder}
               value={value}
               disabled={disabled}
               onChange={(e) => onChange?.(e.target.value)}
@@ -141,7 +145,7 @@ export function FormInput({
               name={name}
               autoComplete={autoComplete}
               required={required}
-              placeholder={placeholder}
+              placeholder={placeholder ?? copy.placeholder}
               value={value}
               disabled={disabled}
               onChange={(e) => onChange?.(e.target.value)}
@@ -159,7 +163,7 @@ export function FormInput({
             name={name}
             autoComplete={autoComplete}
             required={required}
-            placeholder={placeholder}
+            placeholder={placeholder ?? copy.placeholder}
             value={value}
             disabled={disabled}
             onChange={(e) => onChange?.(e.target.value)}

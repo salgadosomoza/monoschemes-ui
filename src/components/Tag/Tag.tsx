@@ -18,7 +18,7 @@ export interface TagProps {
 export function Tag({
   type = 'default',
   size = 'md',
-  label = 'Tag name',
+  label = '',
   color,
 }: TagProps) {
   return (

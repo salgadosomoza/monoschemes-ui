@@ -1,3 +1,4 @@
+import { useLabels, type Labels } from '../../localization/MonoSchemesProvider';
 import { Text } from '../Text/Text';
 import { Icon, type IconName } from '../Icon';
 import './Logo.css';
@@ -6,6 +7,7 @@ export type LogoType = 'text' | 'image' | 'icon';
 export type LogoSize = 'sm' | 'md' | 'lg';
 
 export interface LogoProps {
+  labels?: Partial<Labels['logo']>;
   /** Determines the logo content: text label or image. */
   type?: LogoType;
   /** Display size; md preserves the current sizing. */
@@ -53,15 +55,19 @@ function LogoContent({ type, size, label, src, alt, mark }: Pick<LogoProps, 'typ
 }
 
 export function Logo({
+  labels,
   type = 'text',
   size = 'md',
-  label = 'Logo',
+  label: labelOverride,
   src,
   mark,
-  alt = 'Logo',
+  alt: altOverride,
   onClick,
   href,
 }: LogoProps) {
+  const copy = useLabels('logo', labels);
+  const label = labelOverride ?? copy.name;
+  const alt = altOverride ?? copy.name;
   const content = <LogoContent type={type} size={size} label={label} src={src} alt={alt} mark={mark} />;
 
   if (href) {

@@ -70,4 +70,4 @@ Use the Experience entry recipe for single and grouped roles in CVs and portfoli
 
 Use Map with a named MapMarker for locations. Show the address below in Text and hide zoom controls unless the provider supplies callbacks.
 
-Use ThemeSwitcher in AppHeader actions or useTheme for a custom control. Include themeScript in the document head to apply the choice before the first paint. Use MonoSchemesProvider locale for translated component labels and locale-specific numbers.
+Use ThemeSwitcher in AppHeader actions or useTheme for a custom control. Include themeScript in the document head to apply the choice before the first paint. Use MonoSchemesProvider locale for package-supplied labels, dates and numbers. App-provided copy is translated by the app. Component labels take priority over provider labels. Use Foundations / Languages to preview the Spanish pack.

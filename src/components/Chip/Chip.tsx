@@ -1,9 +1,11 @@
+import { useLabels, type Labels } from '../../localization/MonoSchemesProvider';
 import './Chip.css';
 import { Icon } from '../Icon';
 
 export type ChipType = 'default' | 'drag';
 
 export interface ChipProps {
+  labels?: Partial<Labels['chip']>;
   /** Determines the chip layout: default (label + close) or drag (handle + label + close). */
   type?: ChipType;
   /** Text label displayed inside the chip. */
@@ -21,14 +23,16 @@ export interface ChipProps {
 }
 
 export function Chip({
+  labels,
   type = 'default',
-  label = 'Chip name',
+  label = '',
   showClose = true,
   selected = false,
   onSelectedChange,
   onClose,
   draggable,
 }: ChipProps) {
+  const copy = useLabels('chip', labels);
   const isDraggable = draggable ?? type === 'drag';
 
   return (
@@ -55,7 +59,7 @@ export function Chip({
         <button
           className="chip-close"
           type="button"
-          aria-label={`Remove ${label}`}
+          aria-label={`${copy.remove} ${label}`}
           onClick={onClose}
         >
           <Icon name="x" size={16} />

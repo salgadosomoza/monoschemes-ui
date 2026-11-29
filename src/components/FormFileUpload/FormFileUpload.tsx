@@ -1,3 +1,4 @@
+import { useLabels, type Labels } from '../../localization/MonoSchemesProvider';
 import { useRef, useState, useId } from 'react';
 import './FormFileUpload.css';
 import { Icon } from '../Icon';
@@ -5,6 +6,7 @@ import { Icon } from '../Icon';
 export type FormFileUploadType = 'default' | 'drag-and-drop';
 
 export interface FormFileUploadProps {
+  labels?: Partial<Labels['formFileUpload']>;
   /** Layout variant. */
   type?: FormFileUploadType;
   /** File type filter (e.g. "image/*", ".pdf"). */
@@ -22,12 +24,15 @@ function UploadIcon() {
 }
 
 export function FormFileUpload({
+  labels,
   type = 'default',
   accept,
   multiple = false,
   onChange,
-  label = 'Choose file',
+  label: labelOverride,
 }: FormFileUploadProps) {
+  const copy = useLabels('formFileUpload', labels);
+  const label = labelOverride ?? copy.choose;
   const id = useId();
   const inputRef = useRef<HTMLInputElement>(null);
   const [isDragOver, setIsDragOver] = useState(false);
@@ -61,7 +66,7 @@ export function FormFileUpload({
         />
         <UploadIcon />
         <span className="form-file-dropzone-text">
-          <strong>Click to upload</strong> or drag and drop
+          <strong>{copy.upload}</strong> {copy.drop}
         </span>
       </label>
     );
