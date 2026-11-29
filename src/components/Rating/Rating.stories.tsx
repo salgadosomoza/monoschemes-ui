@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { MonoSchemesProvider } from '../../localization/MonoSchemesProvider';
 import { useState } from 'react';
 import { Text } from '../Text';
 import { Rating } from './Rating';
@@ -15,7 +16,7 @@ const meta = {
   parameters: {
     layout: 'centered',
     ...figma('2783-1399'),
-    docs: { description: { component: 'Use Rating to show an average score for a product, film, book, or place. Use stars for detail pages and compact for lists and cards. The displayed score rounds to the nearest half star.' } },
+    docs: { description: { component: 'Use Rating to show an average score for a product, film, book, or place. Use stars for detail pages and compact for lists and cards. The stars use half steps. Compact displays the original score to one decimal in the provider locale.' } },
   },
   tags: ['autodocs'],
   argTypes: {
@@ -78,3 +79,8 @@ export const InputDisabled: Story = { render: () => <InteractiveRating disabled 
 export const InputWithFieldError: Story = { render: () => <InteractiveRating fieldError /> };
 export const Dark: Story = { globals: { theme: 'dark' } };
 
+
+export const Localized: Story = {
+  args: { value: 4.8, count: 128, type: 'compact' },
+  render: args => <MonoSchemesProvider locale="es"><Rating {...args} /></MonoSchemesProvider>,
+};

@@ -1,3 +1,4 @@
+import { useLabels, type Labels } from '../../localization/MonoSchemesProvider';
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import type { ChangeEvent } from 'react';
 import './FormTime.css';
@@ -5,6 +6,7 @@ import { Icon } from '../Icon';
 import { usePresence } from '../../utils/usePresence';
 
 export interface FormTimeProps {
+  labels?: Partial<Labels['formTime']>;
   value?: string;
   onChange?: (value: string) => void;
   min?: string;
@@ -26,7 +28,8 @@ export interface FormTimeProps {
 const validTime = (value: string) => /^([01]\d|2[0-3]):[0-5]\d$/.test(value);
 const pad = (value: number) => String(value).padStart(2, '0');
 
-export function FormTime({ value: controlledValue, onChange, min, max, minuteStep = 5, open: controlledOpen, defaultOpen = false, onOpenChange, disabled = false, error = false, label, helperText, name, autoComplete = 'off', id: providedId, required = false }: FormTimeProps) {
+export function FormTime({ labels, value: controlledValue, onChange, min, max, minuteStep = 5, open: controlledOpen, defaultOpen = false, onOpenChange, disabled = false, error = false, label, helperText, name, autoComplete = 'off', id: providedId, required = false }: FormTimeProps) {
+  const copy = useLabels('formTime', labels);
   const safeMinuteStep = Number.isFinite(minuteStep) && minuteStep > 0 ? minuteStep : 5;
   const generatedId = useId();
   const id = providedId ?? generatedId;
@@ -137,7 +140,7 @@ export function FormTime({ value: controlledValue, onChange, min, max, minuteSte
     const active = type === 'hour' ? activeHour : activeMinute;
     const ref = type === 'hour' ? hourListRef : minuteListRef;
     const activeId = `${panelId}-${type}-${active}`;
-    return <div ref={ref} className="form-time__list" role="listbox" aria-label={type === 'hour' ? 'Hours' : 'Minutes'} tabIndex={0} aria-activedescendant={activeId} onKeyDown={(event) => { if (['ArrowDown', 'ArrowUp', 'ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) event.preventDefault(); move(type, event.key); }}>
+    return <div ref={ref} className="form-time__list" role="listbox" aria-label={type === 'hour' ? copy.hours : copy.minutes} tabIndex={0} aria-activedescendant={activeId} onKeyDown={(event) => { if (['ArrowDown', 'ArrowUp', 'ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) event.preventDefault(); move(type, event.key); }}>
       {values.map((item) => {
         const allowed = type === 'hour' ? hourAllowed(item) : timeAllowed(hour, item);
         return <div id={`${panelId}-${type}-${item}`} key={item} className="form-time__option" role="option" aria-selected={selected === item} aria-disabled={!allowed || undefined} data-selected={selected === item || undefined} data-active={active === item || undefined} onMouseEnter={() => type === 'hour' ? setActiveHour(item) : setActiveMinute(item)} onClick={() => { if (!allowed) return; if (type === 'hour') { setHour(item); setActiveHour(item); minuteListRef.current?.focus(); } else commitMinute(item); }}>{pad(item)}</div>;
@@ -150,9 +153,9 @@ export function FormTime({ value: controlledValue, onChange, min, max, minuteSte
     {label && <label className="form-time__label" htmlFor={id}>{label}</label>}
     <div className="form-time__field" data-open={isOpen || undefined}>
       <input ref={inputRef} id={id} name={name} required={required} className="form-time__input" type="text" inputMode="numeric" autoComplete={autoComplete} placeholder="-- : --" value={display} disabled={disabled} aria-invalid={hasError || undefined} aria-describedby={helperText ? helperId : undefined} onChange={handleInputChange} />
-      <button className="form-time__trigger" type="button" aria-label="Choose time" aria-haspopup="dialog" aria-expanded={isOpen} aria-controls={panelId} disabled={disabled} onClick={() => setOpen(!isOpen)}><Icon name="clock" size={20} /></button>
+      <button className="form-time__trigger" type="button" aria-label={copy.chooseTime} aria-haspopup="dialog" aria-expanded={isOpen} aria-controls={panelId} disabled={disabled} onClick={() => setOpen(!isOpen)}><Icon name="clock" size={20} /></button>
     </div>
-    {presence.mounted && <div ref={(node) => node?.toggleAttribute('inert', !isOpen)} id={panelId} data-time-panel className="form-time__panel" data-state={presence.state} onTransitionEnd={presence.onTransitionEnd} role="dialog" aria-label="Choose time" aria-hidden={!isOpen || undefined}>
+    {presence.mounted && <div ref={(node) => node?.toggleAttribute('inert', !isOpen)} id={panelId} data-time-panel className="form-time__panel" data-state={presence.state} onTransitionEnd={presence.onTransitionEnd} role="dialog" aria-label={copy.chooseTime} aria-hidden={!isOpen || undefined}>
       {renderList('hour', Array.from({ length: 24 }, (_, i) => i))}
       <div className="form-time__divider" aria-hidden="true" />
       {renderList('minute', minuteValues)}

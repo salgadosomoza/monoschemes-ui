@@ -101,3 +101,20 @@ export const Minimal: Story = {
     />
   ),
 };
+
+export const Mobile: Story = {
+  args: { columns: null, legal: '© 2026 MonoSchemes. All rights reserved.' },
+  globals: { viewport: { value: '375-812', isRotated: false } },
+  render: (args) => (
+    <>
+      {(['default', 'minimal'] as const).map(variant => (
+        <Footer
+          {...args}
+          key={variant}
+          variant={variant}
+          meta={<><Link size="small" label="Privacy policy" href="#privacy" /><Link size="small" label="Accessibility" href="#accessibility" /><Link size="small" label="Cookie settings" href="#cookies" /></>}
+        />
+      ))}
+    </>
+  ),
+};

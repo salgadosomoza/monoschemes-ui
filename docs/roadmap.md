@@ -48,6 +48,8 @@ Referencias: [Roadmap FigJam](https://www.figma.com/board/5e0OseT7Eu8XjlEtpJofVx
 | En curso | Ajustes de R5 (#70–#78) | Logo compacto, tonos de Text, campos fluidos, nota de Rating, Map, FeatureCard, Stat y Stepper compacto implementados en la primera entrega. | Continuar con localización, selector de tema y adopción en la plantilla. |
 | Hecho | Backlog de diseño desde las pruebas con agentes (#27) | Las prioridades quedaron ordenadas aquí y divididas en tareas diseñadas independientes. | Activar cada punto solo cuando exista un diseño verificable. |
 
+| Hecho | Footer adaptable (#80) | Espaciado 16/24/64 por breakpoint y fila inferior que envuelve. | Mantener las historias de ambas variantes a 375 px. |
+
 ## Diseño y sistema de componentes
 
 ### Hecho

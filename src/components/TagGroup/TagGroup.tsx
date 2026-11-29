@@ -1,3 +1,4 @@
+import { useLabels, type Labels } from '../../localization/MonoSchemesProvider';
 import { useState } from 'react';
 import { Button } from '../Button';
 import { Tag, type TagSize, type TagType } from '../Tag';
@@ -8,6 +9,7 @@ export interface TagGroupItem {
 }
 
 export interface TagGroupProps {
+  labels?: Partial<Labels['tagGroup']>;
   /** Labels displayed as tags. */
   tags: TagGroupItem[];
   /** Accessible name for the tag list. */
@@ -35,9 +37,9 @@ export interface TagGroupProps {
 }
 
 /** A wrapping list of tags with an accessible control for revealing overflow. */
-export function TagGroup({
+export function TagGroup({ labels,
   tags,
-  'aria-label': ariaLabel = 'Tags',
+  'aria-label': ariaLabel,
   maxVisible = 4,
   type = 'default',
   size = 'md',
@@ -45,10 +47,11 @@ export function TagGroup({
   expanded,
   onExpandedChange,
   moreLabel = (count) => `+${count}`,
-  lessLabel = 'Show less',
-  moreAriaLabel = (count) => `Show ${count} more tags`,
-  lessAriaLabel = 'Show fewer tags',
+  lessLabel,
+  moreAriaLabel,
+  lessAriaLabel,
 }: TagGroupProps) {
+  const copy = useLabels('tagGroup', labels);
   const [internalExpanded, setInternalExpanded] = useState(defaultExpanded);
   const isControlled = expanded !== undefined;
   const isExpanded = isControlled ? expanded : internalExpanded;
@@ -63,7 +66,7 @@ export function TagGroup({
   };
 
   return (
-    <ul className="tag-group" aria-label={ariaLabel}>
+    <ul className="tag-group" aria-label={ariaLabel ?? copy.list}>
       {visibleTags.map((tag, index) => (
         <li className="tag-group__item" key={`${tag.label}-${index}`}>
           <Tag label={tag.label} type={type} size={size} />
@@ -74,8 +77,8 @@ export function TagGroup({
           <Button
             variant="link"
             size="sm"
-            label={isExpanded ? lessLabel : moreLabel(hiddenCount)}
-            aria-label={isExpanded ? lessAriaLabel : moreAriaLabel(hiddenCount)}
+            label={isExpanded ? labels?.less ?? lessLabel ?? copy.less : moreLabel(hiddenCount)}
+            aria-label={isExpanded ? labels?.lessAria ?? lessAriaLabel ?? copy.lessAria : (labels?.more ?? moreAriaLabel ?? copy.more)(hiddenCount)}
             aria-expanded={isExpanded}
             onClick={toggleExpanded}
           />

@@ -1,3 +1,4 @@
+import { useLabels, type Labels } from '../../localization/MonoSchemesProvider';
 import type { ReactNode } from 'react';
 import { Avatar, type AvatarProps } from '../Avatar';
 import { Button } from '../Button';
@@ -11,6 +12,7 @@ export interface MediaCardActionConfig {
 export type MediaCardAction = ReactNode | MediaCardActionConfig;
 
 export interface MediaCardProps {
+  labels?: Partial<Labels['mediaCard']>;
   title: string;
   meta: string;
   avatar?: AvatarProps;
@@ -25,7 +27,7 @@ function isActionConfig(action: MediaCardAction | undefined): action is MediaCar
   return typeof action === 'object' && action !== null && 'label' in action && typeof action.label === 'string';
 }
 
-function renderAction(action: MediaCardAction | undefined) {
+function renderAction(action: MediaCardAction | undefined, defaultLabel: string) {
   if (isActionConfig(action)) {
     return <Button variant="link" size="sm" label={action.label} onClick={action.onClick} />;
   }
@@ -33,13 +35,14 @@ function renderAction(action: MediaCardAction | undefined) {
     return <Button variant="link" size="sm" label={action} />;
   }
   if (action === undefined || action === null) {
-    return <Button variant="link" size="sm" label="Use this voice" />;
+    return <Button variant="link" size="sm" label={defaultLabel} />;
   }
   return action;
 }
 
 export function MediaCard({
   title,
+  labels,
   meta,
   avatar = { type: 'icon', shape: 'round', size: 'lg' },
   action,
@@ -48,6 +51,7 @@ export function MediaCard({
   interactive = false,
   onSelect,
 }: MediaCardProps) {
+  const copy = useLabels('mediaCard', labels);
   const canSelect = interactive || onSelect !== undefined;
 
   return (
@@ -74,7 +78,7 @@ export function MediaCard({
           <span className="media-card__meta">{meta}</span>
         </div>
       )}
-      {showAction && <div className="media-card__action">{renderAction(action)}</div>}
+      {showAction && <div className="media-card__action">{renderAction(action, copy.useVoice)}</div>}
     </article>
   );
 }

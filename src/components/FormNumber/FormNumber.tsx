@@ -1,9 +1,11 @@
+import { useLabels, type Labels } from '../../localization/MonoSchemesProvider';
 import { useId, useState } from 'react';
 import type { ChangeEvent, KeyboardEvent } from 'react';
 import './FormNumber.css';
 import { Icon } from '../Icon';
 
 export interface FormNumberProps {
+  labels?: Partial<Labels['formNumber']>;
   value?: number | null;
   defaultValue?: number | null;
   onChange?: (value: number | null) => void;
@@ -26,7 +28,8 @@ function alignToStep(value: number, step: number, base: number) {
   return Number((base + Math.round((value - base) / step) * step).toFixed(places));
 }
 
-export function FormNumber({ value: controlledValue, defaultValue = null, onChange, min, max, step = 1, disabled = false, error = false, label, helperText, placeholder, name, autoComplete, id: providedId, required = false }: FormNumberProps) {
+export function FormNumber({ labels, value: controlledValue, defaultValue = null, onChange, min, max, step = 1, disabled = false, error = false, label, helperText, placeholder, name, autoComplete, id: providedId, required = false }: FormNumberProps) {
+  const copy = useLabels('formNumber', labels);
   const generatedId = useId();
   const id = providedId ?? generatedId;
   const helperId = `${id}-helper`;
@@ -85,8 +88,8 @@ export function FormNumber({ value: controlledValue, defaultValue = null, onChan
       <div className="form-number__field">
         <input id={id} name={name} autoComplete={autoComplete} required={required} className="form-number__input" type="text" inputMode="decimal" role="spinbutton" placeholder={placeholder} value={draft ?? (value ?? '')} disabled={disabled} aria-valuenow={value ?? undefined} aria-valuemin={min} aria-valuemax={max} aria-invalid={error || undefined} aria-describedby={helperText ? helperId : undefined} onChange={handleChange} onBlur={handleBlur} onKeyDown={handleKeyDown} />
         <div className="form-number__controls">
-          <button type="button" aria-label="Decrease" tabIndex={-1} disabled={disabled || !!atMin} onClick={() => stepValue(-1)}><Icon name="minus" size={24} /></button>
-          <button type="button" aria-label="Increase" tabIndex={-1} disabled={disabled || !!atMax} onClick={() => stepValue(1)}><Icon name="plus" size={24} /></button>
+          <button type="button" aria-label={copy.decrease} tabIndex={-1} disabled={disabled || !!atMin} onClick={() => stepValue(-1)}><Icon name="minus" size={24} /></button>
+          <button type="button" aria-label={copy.increase} tabIndex={-1} disabled={disabled || !!atMax} onClick={() => stepValue(1)}><Icon name="plus" size={24} /></button>
         </div>
       </div>
       {helperText && <span className="form-number__helper" id={helperId}>{helperText}</span>}

@@ -1,3 +1,4 @@
+import { useLabels, type Labels } from '../../localization/MonoSchemesProvider';
 import { useId, useState } from 'react';
 import type { KeyboardEvent } from 'react';
 import { Text } from '../Text';
@@ -15,7 +16,7 @@ export interface RatingInputProps {
   /** Shared native radio name for form submission. */
   name?: string;
   /** Accessible label shown for each score. */
-  labels?: string[];
+  labels?: string[] | Partial<Labels['ratingInput']>;
   showLabel?: boolean;
   disabled?: boolean;
   /** Accessible name for the radio group. */
@@ -36,20 +37,21 @@ export function RatingInput({
   defaultValue = 0,
   onChange,
   name,
-  labels = DEFAULT_LABELS,
+  labels,
   showLabel = true,
   disabled = false,
-  'aria-label': ariaLabel = 'Rating',
+  'aria-label': ariaLabel,
   'aria-describedby': ariaDescribedBy,
   'aria-invalid': ariaInvalid,
 }: RatingInputProps) {
+  const copy = useLabels('ratingInput', Array.isArray(labels) ? { levels: labels } : labels);
   const autoName = useId().replace(/:/g, '');
   const [internalValue, setInternalValue] = useState(() => clampValue(defaultValue));
   const [hoveredValue, setHoveredValue] = useState<number | null>(null);
   const controlled = value !== undefined;
   const selected = controlled ? clampValue(value) : internalValue;
   const preview = hoveredValue ?? selected;
-  const optionLabels = DEFAULT_LABELS.map((label, index) => labels[index] ?? label);
+  const optionLabels = DEFAULT_LABELS.map((label, index) => copy.levels[index] ?? label);
 
   const select = (next: number) => {
     if (disabled) return;
@@ -78,7 +80,7 @@ export function RatingInput({
     <div
       className="rating-input"
       role="radiogroup"
-      aria-label={ariaLabel}
+      aria-label={ariaLabel ?? copy.label}
       aria-describedby={ariaDescribedBy}
       aria-invalid={ariaInvalid || undefined}
       data-disabled={disabled || undefined}
@@ -105,7 +107,7 @@ export function RatingInput({
                 checked={checked}
                 disabled={disabled}
                 tabIndex={selected === 0 ? (score === 1 ? 0 : -1) : (checked ? 0 : -1)}
-                aria-label={`${score} ${score === 1 ? 'star' : 'stars'}, ${optionLabel}`}
+                aria-label={copy.score(score, optionLabel)}
                 onChange={() => select(score)}
               />
               <span className="rating-input__visual" aria-hidden="true">

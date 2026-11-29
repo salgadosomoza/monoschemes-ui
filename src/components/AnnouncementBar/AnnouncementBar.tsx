@@ -1,7 +1,9 @@
+import { useLabels, type Labels } from '../../localization/MonoSchemesProvider';
 import { Icon } from '../Icon';
 import './AnnouncementBar.css';
 
 export interface AnnouncementBarProps {
+  labels?: Partial<Labels['announcementBar']>;
   message: string;
   linkLabel?: string;
   href?: string;
@@ -29,25 +31,27 @@ function AnnouncementLink({ label, href, onClick }: { label: string; href?: stri
 }
 
 export function AnnouncementBar({
+  labels,
   message,
-  linkLabel = 'Learn more',
+  linkLabel,
   href,
   onLinkClick,
   showLink = true,
   showClose = true,
   onClose,
 }: AnnouncementBarProps) {
+  const copy = useLabels('announcementBar', labels);
   return (
-    <div className="announcement-bar" role="region" aria-label="Announcement">
+    <div className="announcement-bar" role="region" aria-label={copy.announcement}>
       <div className="announcement-bar__content">
         <span className="announcement-bar__message">{message}</span>
-        {showLink && <AnnouncementLink label={linkLabel} href={href} onClick={onLinkClick} />}
+        {showLink && <AnnouncementLink label={labels?.learnMore ?? linkLabel ?? copy.learnMore} href={href} onClick={onLinkClick} />}
       </div>
       {showClose && (
         <button
           className="announcement-bar__close"
           type="button"
-          aria-label="Dismiss announcement"
+          aria-label={copy.dismiss}
           onClick={onClose}
         >
           <Icon name="x" size={20} />

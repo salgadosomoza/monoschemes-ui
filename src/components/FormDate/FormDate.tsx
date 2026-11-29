@@ -1,3 +1,4 @@
+import { useLabels, useLocale, type Labels } from '../../localization/MonoSchemesProvider';
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import type { ChangeEvent, KeyboardEvent } from 'react';
 import { Calendar } from '../Calendar';
@@ -6,6 +7,7 @@ import './FormDate.css';
 import { usePresence } from '../../utils/usePresence';
 
 export interface FormDateProps {
+  labels?: Partial<Labels['formDate']>;
   /** Controlled value and onChange format: DD/MM/YYYY. */
   value?: string;
   onChange?: (value: string) => void;
@@ -43,7 +45,10 @@ function parseIsoDate(value?: string): Date | null {
 const formatDisplayDate = (date: Date) => `${String(date.getDate()).padStart(2, '0')}/${String(date.getMonth() + 1).padStart(2, '0')}/${date.getFullYear()}`;
 const compareDate = (a: Date, b: Date) => new Date(a.getFullYear(), a.getMonth(), a.getDate()).getTime() - new Date(b.getFullYear(), b.getMonth(), b.getDate()).getTime();
 
-export function FormDate({ value: controlledValue, onChange, min, max, disabled = false, label, open: controlledOpen, defaultOpen = false, onOpenChange, locale = 'en', error = false, name, autoComplete = 'off', id: providedId, required = false }: FormDateProps) {
+export function FormDate({ labels, value: controlledValue, onChange, min, max, disabled = false, label, open: controlledOpen, defaultOpen = false, onOpenChange, locale: localeOverride, error = false, name, autoComplete = 'off', id: providedId, required = false }: FormDateProps) {
+  const copy = useLabels('formDate', labels);
+  const providerLocale = useLocale();
+  const locale = localeOverride ?? providerLocale;
   const generatedId = useId();
   const id = providedId ?? generatedId;
   const dialogId = useId();
@@ -134,9 +139,9 @@ export function FormDate({ value: controlledValue, onChange, min, max, disabled 
     {label && <label className="form-date-label" htmlFor={id}>{label}</label>}
     <div className="form-date-inner">
     <input ref={inputRef} id={id} name={name} required={required} type="text" inputMode="numeric" autoComplete={autoComplete} className="form-date-input" placeholder="-- / -- / ----" value={inputValue} disabled={disabled} aria-invalid={hasError || undefined} aria-haspopup="dialog" aria-expanded={isOpen} aria-controls={isOpen ? dialogId : undefined} onClick={() => openCalendar(false)} onChange={handleInputChange} onKeyDown={handleInputKeyDown} />
-      <button type="button" className="form-date-icon-btn" aria-label="Choose date" aria-haspopup="dialog" aria-expanded={isOpen} aria-controls={isOpen ? dialogId : undefined} disabled={disabled} onClick={() => openCalendar(true)}><Icon className="form-date-icon" name="calendar" size={20} /></button>
+      <button type="button" className="form-date-icon-btn" aria-label={copy.chooseDate} aria-haspopup="dialog" aria-expanded={isOpen} aria-controls={isOpen ? dialogId : undefined} disabled={disabled} onClick={() => openCalendar(true)}><Icon className="form-date-icon" name="calendar" size={20} /></button>
     </div>
-    {presence.mounted && <div ref={popoverRef} id={dialogId} className="form-date-popover" data-state={presence.state} aria-hidden={!isOpen || undefined} onTransitionEnd={presence.onTransitionEnd} role="dialog" aria-label={label || 'Choose date'} data-placement={placement}>
+    {presence.mounted && <div ref={popoverRef} id={dialogId} className="form-date-popover" data-state={presence.state} aria-hidden={!isOpen || undefined} onTransitionEnd={presence.onTransitionEnd} role="dialog" aria-label={label || copy.chooseDate} data-placement={placement}>
       <Calendar type="date" value={calendarDate} defaultMonth={date ?? today()} defaultFocusDate={date ?? today()} locale={locale} minDate={minDate ?? undefined} maxDate={maxDate ?? undefined} autoFocus={focusCalendarOnOpen} onChange={(selected) => {
         if (!selected) return;
         commitValue(formatDisplayDate(selected));

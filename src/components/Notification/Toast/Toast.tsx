@@ -1,3 +1,4 @@
+import { useLabels, type Labels } from '../../../localization/MonoSchemesProvider';
 import { useEffect, useState, useCallback, useRef } from 'react';
 import { Icon, type IconName } from '../../Icon';
 import './Toast.css';
@@ -12,6 +13,7 @@ const toastIcons: Partial<Record<ToastType, IconName>> = {
 };
 
 export interface ToastProps {
+  labels?: Partial<Labels['toast']>;
   message: string;
   type?: ToastType;
   duration?: number;
@@ -20,12 +22,14 @@ export interface ToastProps {
 }
 
 export function Toast({
+  labels,
   message,
   type = 'default',
   duration = 3000,
   isVisible = false,
   onClose,
 }: ToastProps) {
+  const copy = useLabels('toast', labels);
   const [visible, setVisible] = useState(isVisible);
 
   useEffect(() => {
@@ -64,7 +68,7 @@ export function Toast({
       <button
         type="button"
         className="toast-close"
-        aria-label="Close notification"
+        aria-label={copy.close}
         onClick={() => {
           setVisible(false);
           onClose?.();

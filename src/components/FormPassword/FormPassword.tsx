@@ -1,8 +1,10 @@
+import { useLabels, type Labels } from '../../localization/MonoSchemesProvider';
 import { useId, useState } from 'react';
 import './FormPassword.css';
 import { Icon } from '../Icon';
 
 export interface FormPasswordProps {
+  labels?: Partial<Labels['formPassword']>;
   label?: string;
   placeholder?: string;
   value?: string;
@@ -22,8 +24,9 @@ export interface FormPasswordProps {
 }
 
 export function FormPassword({
+  labels,
   label,
-  placeholder = 'Password',
+  placeholder,
   value,
   onChange,
   disabled = false,
@@ -36,9 +39,10 @@ export function FormPassword({
   name,
   id: providedId,
   required = false,
-  showLabel = 'Show password',
-  hideLabel = 'Hide password',
+  showLabel,
+  hideLabel,
 }: FormPasswordProps) {
+  const copy = useLabels('formPassword', labels);
   const generatedId = useId();
   const id = providedId ?? generatedId;
   const [internalVisible, setInternalVisible] = useState(defaultVisible);
@@ -58,7 +62,7 @@ export function FormPassword({
           id={id}
           className="form-password__input"
           type={visible ? 'text' : 'password'}
-          placeholder={placeholder}
+          placeholder={placeholder ?? copy.placeholder}
           value={value}
           autoComplete={autoComplete}
           name={name}
@@ -71,7 +75,7 @@ export function FormPassword({
         <button
           className="form-password__toggle"
           type="button"
-          aria-label={visible ? hideLabel : showLabel}
+          aria-label={visible ? labels?.hide ?? hideLabel ?? copy.hide : labels?.show ?? showLabel ?? copy.show}
           aria-pressed={visible}
           aria-controls={id}
           disabled={disabled}

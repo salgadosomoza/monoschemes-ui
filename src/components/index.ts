@@ -71,3 +71,4 @@ export * from './Tooltip';
 export * from './Container';
 export * from './Prose';
 export * from './CookieConsent';
+export * from './ThemeSwitcher';

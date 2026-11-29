@@ -1,3 +1,4 @@
+import { useLabels, type Labels } from '../../localization/MonoSchemesProvider';
 import { Button } from '../Button';
 import './Pagination.css';
 
@@ -30,6 +31,7 @@ export function PaginationItem({ label = '1', state = 'default', onClick, ariaLa
 }
 
 export interface PaginationProps {
+  labels?: Partial<Labels['pagination']>;
   page: number;
   pageCount: number;
   onPageChange: (page: number) => void;
@@ -68,38 +70,39 @@ function getPageItems(page: number, pageCount: number, siblingCount: number): Ar
   return [1, 'ellipsis-left', ...pageRange(firstSibling, lastSibling), 'ellipsis-right', pageCount];
 }
 
-export function Pagination({
+export function Pagination({ labels,
   page,
   pageCount,
   onPageChange,
   siblingCount = 1,
   showPrev = true,
   showNext = true,
-  prevLabel = 'Prev',
-  nextLabel = 'Next',
-  'aria-label': ariaLabel = 'Pagination',
-  pagesAriaLabel = 'Pages',
-  pageAriaLabel = 'Go to page {page}',
-  currentPageAriaLabel = 'Page {page}, current page',
+  prevLabel,
+  nextLabel,
+  'aria-label': ariaLabel,
+  pagesAriaLabel,
+  pageAriaLabel,
+  currentPageAriaLabel,
 }: PaginationProps) {
+  const copy = useLabels('pagination', labels);
   const safePageCount = Math.max(1, Math.floor(pageCount));
   const currentPage = Math.min(Math.max(1, Math.floor(page)), safePageCount);
   const safeSiblingCount = Math.max(0, Math.floor(siblingCount));
   const items = getPageItems(currentPage, safePageCount, safeSiblingCount);
 
   return (
-    <nav className="pagination" aria-label={ariaLabel}>
+    <nav className="pagination" aria-label={ariaLabel ?? copy.nav}>
       {showPrev ? (
         <Button
           variant="secondary"
           size="md"
           iconLeft="chevron-left"
-          label={prevLabel}
+          label={prevLabel ?? copy.previous}
           disabled={currentPage === 1}
           onClick={() => onPageChange(currentPage - 1)}
         />
       ) : <span className="pagination__spacer" aria-hidden="true" />}
-      <div className="pagination-pages" role="group" aria-label={pagesAriaLabel}>
+      <div className="pagination-pages" role="group" aria-label={pagesAriaLabel ?? copy.pages}>
         {items.map((item, index) => item === 'ellipsis-left' || item === 'ellipsis-right'
           ? <PaginationItem key={item} state="ellipsis" />
           : (
@@ -107,7 +110,9 @@ export function Pagination({
               key={String(item) + '-' + index}
               label={String(item)}
               state={item === currentPage ? 'current' : 'default'}
-              ariaLabel={(item === currentPage ? currentPageAriaLabel : pageAriaLabel).replace('{page}', String(item))}
+              ariaLabel={item === currentPage
+                ? labels?.current?.(item) ?? currentPageAriaLabel?.replace('{page}', String(item)) ?? copy.current(item)
+                : labels?.page?.(item) ?? pageAriaLabel?.replace('{page}', String(item)) ?? copy.page(item)}
               onClick={() => onPageChange(item)}
             />
           ))}
@@ -117,7 +122,7 @@ export function Pagination({
           variant="secondary"
           size="md"
           iconRight="chevron-right"
-          label={nextLabel}
+          label={nextLabel ?? copy.next}
           disabled={currentPage === safePageCount}
           onClick={() => onPageChange(currentPage + 1)}
         />
