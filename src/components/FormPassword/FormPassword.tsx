@@ -1,3 +1,4 @@
+import { warnLegacyLabels } from '../../localization/warnLegacyLabels';
 import { useLabels, type Labels } from '../../localization/MonoSchemesProvider';
 import { useId, useState } from 'react';
 import './FormPassword.css';
@@ -19,7 +20,9 @@ export interface FormPasswordProps {
   name?: string;
   id?: string;
   required?: boolean;
+  /** @deprecated Use labels instead. */
   showLabel?: string;
+  /** @deprecated Use labels instead. */
   hideLabel?: string;
 }
 
@@ -43,6 +46,7 @@ export function FormPassword({
   hideLabel,
 }: FormPasswordProps) {
   const copy = useLabels('formPassword', labels);
+  warnLegacyLabels('FormPassword', { showLabel, hideLabel });
   const generatedId = useId();
   const id = providedId ?? generatedId;
   const [internalVisible, setInternalVisible] = useState(defaultVisible);

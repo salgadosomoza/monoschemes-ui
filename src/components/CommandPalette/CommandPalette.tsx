@@ -1,3 +1,4 @@
+import { warnLegacyLabels } from '../../localization/warnLegacyLabels';
 import { useLabels, type Labels } from '../../localization/MonoSchemesProvider';
 import { Children, isValidElement, useCallback, useEffect, useId, useMemo, useRef, useState, type ReactElement, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
@@ -23,10 +24,12 @@ export interface CommandPaletteProps {
   defaultOpen?: boolean;
   onOpenChange?: (open: boolean) => void;
   shortcut?: string | null;
+  /** @deprecated Use labels instead. */
   placeholder?: string;
   query?: string;
   onQueryChange?: (query: string) => void;
   loading?: boolean;
+  /** @deprecated Use labels instead. */
   emptyTitle?: string;
   children: ReactNode;
 }
@@ -43,6 +46,7 @@ function getShortcutKey(shortcut: string) {
 
 export function CommandPalette({ labels, open: controlledOpen, defaultOpen = false, onOpenChange, shortcut = 'mod+k', placeholder: placeholderOverride, query: controlledQuery, onQueryChange, loading = false, emptyTitle: emptyTitleOverride, children }: CommandPaletteProps) {
   const copy = useLabels('commandPalette', labels);
+  warnLegacyLabels('CommandPalette', { placeholder: placeholderOverride, emptyTitle: emptyTitleOverride });
   const placeholder = labels?.placeholder ?? placeholderOverride ?? copy.placeholder;
   const emptyTitle = labels?.empty ?? emptyTitleOverride ?? copy.empty;
   const id = useId();
@@ -177,9 +181,9 @@ export function CommandPalette({ labels, open: controlledOpen, defaultOpen = fal
                 </div>;
               })}
             </div>
-          )) : <div className="command-palette__empty"><Icon name="search" size={32} aria-hidden="true" /><strong>{emptyTitle}</strong><span>Try a different search.</span></div>}
+          )) : <div className="command-palette__empty"><Icon name="search" size={32} aria-hidden="true" /><strong>{emptyTitle}</strong><span>{copy.trySearch}</span></div>}
         </div>
-        <div className="command-palette__footer"><span><Kbd size="sm">↑</Kbd> <Kbd size="sm">↓</Kbd> navigate</span><span><Kbd size="sm">↵</Kbd> open</span><span><Kbd size="sm">esc</Kbd> close</span></div>
+        <div className="command-palette__footer"><span><Kbd size="sm">↑</Kbd> <Kbd size="sm">↓</Kbd> {copy.navigate}</span><span><Kbd size="sm">↵</Kbd> {copy.open}</span><span><Kbd size="sm">esc</Kbd> {copy.close}</span></div>
         <div className="command-palette__announcer" aria-live="polite" aria-atomic="true">{loading ? copy.loading : groups.length ? copy.results(enabledItems.length) : copy.empty}</div>
       </div>
     </div>

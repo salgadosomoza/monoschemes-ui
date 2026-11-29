@@ -31,7 +31,7 @@ export interface Labels {
   formPassword: { placeholder: string; show: string; hide: string };
   formDate: { chooseDate: string };
   calendar: { previousMonth: string; nextMonth: string };
-  commandPalette: { placeholder: string; cancel: string; commands: string; dialog: string; loading: string; empty: string; results: (count: number) => string };
+  commandPalette: { placeholder: string; cancel: string; commands: string; dialog: string; loading: string; empty: string; trySearch: string; navigate: string; open: string; close: string; results: (count: number) => string };
   gallery: { viewAll: (count: number) => string; openPhoto: (index: number, total: number, alt: string) => string };
   cookieConsent: { title: string; message: string; policy: string; customize: string; rejectAll: string; acceptAll: string; alwaysOn: string; preferences: string; close: string; save: string };
   image: { placeholder: string };
@@ -76,7 +76,7 @@ export const labels: Record<'en' | 'es', Labels> = {
     formPassword: { placeholder: "Password", show: "Show password", hide: "Hide password" },
     formDate: { chooseDate: "Choose date" },
     calendar: { previousMonth: "Previous month", nextMonth: "Next month" },
-    commandPalette: { placeholder: "Search commands", cancel: "Cancel", commands: "Commands", dialog: "Command palette", loading: "Loading results", empty: "No results", results: count => `${count} results` },
+    commandPalette: { placeholder: "Search commands", cancel: "Cancel", commands: "Commands", dialog: "Command palette", loading: "Loading results", empty: "No results", trySearch: "Try a different search.", navigate: "navigate", open: "open", close: "close", results: count => `${count} results` },
     gallery: { viewAll: count => `View all ${count} photos`, openPhoto: (index, total, alt) => `Open photo ${index} of ${total}: ${alt}` },
     cookieConsent: { title: "We use cookies", message: "Choose which cookies to allow.", policy: "Cookie policy", customize: "Customize", rejectAll: "Reject all", acceptAll: "Accept all", alwaysOn: "Always on", preferences: "Cookie preferences", close: "Close preferences", save: "Save preferences" },
     image: { placeholder: "Image placeholder" },
@@ -120,7 +120,7 @@ export const labels: Record<'en' | 'es', Labels> = {
     formPassword: { placeholder: "Contraseña", show: "Mostrar contraseña", hide: "Ocultar contraseña" },
     formDate: { chooseDate: "Elegir fecha" },
     calendar: { previousMonth: "Mes anterior", nextMonth: "Mes siguiente" },
-    commandPalette: { placeholder: "Buscar comandos", cancel: "Cancelar", commands: "Comandos", dialog: "Paleta de comandos", loading: "Cargando resultados", empty: "Sin resultados", results: count => `${count} resultados` },
+    commandPalette: { placeholder: "Buscar comandos", cancel: "Cancelar", commands: "Comandos", dialog: "Paleta de comandos", loading: "Cargando resultados", empty: "Sin resultados", trySearch: "Prueba otra búsqueda.", navigate: "navegar", open: "abrir", close: "cerrar", results: count => `${count} resultados` },
     gallery: { viewAll: count => `Ver las ${count} fotos`, openPhoto: (index, total, alt) => `Abrir foto ${index} de ${total}: ${alt}` },
     cookieConsent: { title: "Usamos cookies", message: "Elige qué cookies quieres permitir.", policy: "Política de cookies", customize: "Personalizar", rejectAll: "Rechazar todo", acceptAll: "Aceptar todo", alwaysOn: "Siempre activas", preferences: "Preferencias de cookies", close: "Cerrar preferencias", save: "Guardar preferencias" },
     image: { placeholder: "Imagen de ejemplo" },
