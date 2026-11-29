@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
+import { Text } from '../Text';
 import { Map } from './Map';
 import { MapMarker } from './MapMarker';
 import './Map.stories.css';
@@ -27,7 +28,7 @@ const meta = {
   title: 'Data display/Map',
   component: Map,
   args: { label: 'Map of the property location' },
-  parameters: { layout: 'padded', ...figma('2778-1290'), docs: { description: { component: 'Map is a provider-independent frame. Supply Google Maps, Apple Maps, OpenStreetMap, or another provider in the children slot; keep the address visible as text outside the map.' } } },
+  parameters: { layout: 'padded', ...figma('2778-1290'), docs: { description: { component: 'Map is a provider-independent frame. Supply Google Maps, Apple Maps, OpenStreetMap, or another provider in the children slot; For a location, include a MapMarker with an accessibleName and show the address below. Set showControls to false when no provider supplies onZoomIn and onZoomOut.' } } },
   tags: ['autodocs'],
   argTypes: { children: { control: false }, onZoomIn: { control: false }, onZoomOut: { control: false }, attribution: { control: false } },
 } satisfies Meta<typeof Map>;
@@ -48,3 +49,15 @@ export const StaticProviderExample: Story = {
   parameters: { ...figma('2778-1095') },
 };
 export const Dark: Story = { globals: { theme: 'dark' }, args: { children: <StaticProvider />, attribution: 'Map data © OpenStreetMap contributors', onZoomIn: () => undefined, onZoomOut: () => undefined } };
+
+export const ExampleLocation: Story = {
+  name: 'Example · Location',
+  render: (args) => (
+    <div style={{ width: 'min(100%, 320px)' }}>
+      <Map {...args} ratio="4:3" showControls={false} attribution={null}>
+        <StaticProvider />
+      </Map>
+      <Text as="p" style="body-2" tone="secondary">24 Hill Street, Barcelona</Text>
+    </div>
+  ),
+};

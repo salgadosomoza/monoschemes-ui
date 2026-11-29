@@ -122,3 +122,7 @@
 }
 
 .feature-card__icon { color: var(--color-text-primary); }
+
+a.feature-card { box-sizing: border-box; text-decoration: none; }
+a.feature-card:hover { background: var(--color-bg-hover); }
+a.feature-card:focus-visible { outline: 2px solid var(--color-border-focused); outline-offset: 2px; }

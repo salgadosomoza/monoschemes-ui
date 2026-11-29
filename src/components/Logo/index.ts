@@ -1,2 +1,2 @@
 export { Logo } from './Logo';
-export type { LogoProps, LogoType } from './Logo';
+export type { LogoProps, LogoSize, LogoType } from './Logo';

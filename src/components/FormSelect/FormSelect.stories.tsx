@@ -4,6 +4,7 @@ import { FormSelect } from './FormSelect';
 const meta = {
   title: 'Forms/Select',
   component: FormSelect,
+  decorators: [(Story) => <div style={{ width: 232, maxWidth: '100%' }}><Story /></div>],
   parameters: { layout: 'centered' },
   tags: ['autodocs'],
   argTypes: {

@@ -7,6 +7,7 @@ const figma = (nodeId: string) => ({ design: { type: 'figma', url: `${FIGMA_BASE
 const meta = {
   title: 'Forms/Combobox',
   component: FormCombobox,
+  decorators: [(Story) => <div style={{ width: 232, maxWidth: '100%' }}><Story /></div>],
   parameters: {
     layout: 'centered',
     docs: { description: { component: 'A searchable single-select field. It accepts only values from its options; use FormMultiSelect for multiple values. Filtering matches the start of any word, ignoring case and accents.' } },

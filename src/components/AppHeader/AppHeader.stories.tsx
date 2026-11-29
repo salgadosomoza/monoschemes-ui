@@ -141,3 +141,19 @@ export const Mobile: Story = {
     ...figma('154-835'),
   },
 };
+
+export const LogoSizes: Story = {
+  parameters: figma('2420-1013'),
+  render: () => (
+    <div style={{ display: 'grid', gap: 'var(--gap-sm)' }}>
+      {(['light', 'dark'] as const).map(theme => (
+        <div key={theme} data-theme={theme}>
+          {(['text', 'image', 'icon'] as const).map(type => (
+            <AppHeader key={type} logo={{ type, label: 'MonoSchemes' }} nav={nav} />
+          ))}
+          <AppHeader logo={{ type: 'image', size: 'lg' }} nav={nav} />
+        </div>
+      ))}
+    </div>
+  ),
+};

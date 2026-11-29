@@ -749,7 +749,7 @@
           "default": "text"
         },
         "mark": { "type": "enum", "reference": "Icon.name", "default": "search" },
-        "size": { "type": "variant", "values": ["md", "lg"], "default": "md" }
+        "size": { "type": "variant", "values": ["sm", "md", "lg"], "default": "md" }
       }
     },
     "Map": {
@@ -908,6 +908,8 @@
           "deprecatedValues": ["display"],
           "default": "body-1"
         },
+        "tone": { "type": "variant", "values": ["default", "strong", "secondary", "muted", "error"], "default": "default" },
+        "color": { "type": "string", "deprecated": true },
         "align": { "type": "enum", "values": ["left", "center", "right"], "default": "left" },
         "fullWidth": { "type": "boolean", "default": false }
       }
@@ -1282,6 +1284,7 @@
         "label": { "type": "string" },
         "value": { "type": "string" },
         "unit": { "type": "string" },
+        "size": { "type": "variant", "values": ["md", "sm"], "default": "md" },
         "tone": { "type": "variant", "values": ["default", "muted"], "default": "default" }
       },
       "useFor": "Key figures, KPIs, metrics, property facts such as area, bedrooms and bathrooms, and prices."

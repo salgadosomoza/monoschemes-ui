@@ -5,6 +5,7 @@ import { FormSearch } from './FormSearch';
 const meta = {
   title: 'Forms/Search',
   component: FormSearch,
+  decorators: [(Story) => <div style={{ width: 232, maxWidth: '100%' }}><Story /></div>],
   parameters: { layout: 'centered' },
   tags: ['autodocs'],
   argTypes: {

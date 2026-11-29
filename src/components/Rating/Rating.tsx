@@ -16,9 +16,12 @@ export interface RatingProps {
   showCount?: boolean;
 }
 
+function clampRating(value: number) {
+  return Number.isFinite(value) ? Math.min(5, Math.max(0, value)) : 0;
+}
+
 export function normalizeRating(value: number) {
-  if (!Number.isFinite(value)) return 0;
-  return Math.round(Math.min(5, Math.max(0, value)) * 2) / 2;
+  return Math.round(clampRating(value) * 2) / 2;
 }
 
 function getStarValue(rating: number, index: number) {
@@ -30,7 +33,7 @@ function getStarValue(rating: number, index: number) {
 
 export function Rating({ value, count, type = 'stars', size = 'md', showValue = true, showCount = true }: RatingProps) {
   const rating = normalizeRating(value);
-  const displayValue = rating.toFixed(1);
+  const displayValue = (type === 'compact' ? clampRating(value) : rating).toFixed(1);
   const countText = count?.toLocaleString('en-US');
   const accessibleName = count === undefined
     ? `${displayValue} out of 5`
@@ -45,7 +48,7 @@ export function Rating({ value, count, type = 'stars', size = 'md', showValue = 
       </span>
       {showValue && <Text className="rating__value" style={size === 'md' ? 'subtitle-2' : 'caption'} as="span">{displayValue}</Text>}
       {showCount && count !== undefined && (
-        <Text className="rating__count" style={size === 'md' ? 'body-2' : 'caption'} color="var(--color-text-muted)" as="span">
+        <Text className="rating__count" style={size === 'md' ? 'body-2' : 'caption'} tone="muted" as="span">
           {type === 'compact' ? `· ${countText} reviews` : `(${countText})`}
         </Text>
       )}

@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { Children, Fragment, isValidElement, type ReactNode } from 'react';
 import { Button } from '../Button';
 import { MapCanvas } from './MapCanvas';
 import './Map.css';
@@ -20,6 +20,16 @@ export interface MapProps {
   label: string;
 }
 
+function hasMapContent(children: ReactNode): boolean {
+  return Children.toArray(children).some(child => {
+    if (!isValidElement<{ children?: ReactNode }>(child) || child.type === MapCanvas) return false;
+    return child.type === Fragment ? hasMapContent(child.props.children) : true;
+  });
+}
+
+declare const process: { env: { NODE_ENV?: string } } | undefined;
+let warnedAboutEmptyMap = false;
+
 export function Map({
   children,
   ratio = '16:9',
@@ -29,6 +39,15 @@ export function Map({
   attribution = 'Map data © provider',
   label,
 }: MapProps) {
+  if (!warnedAboutEmptyMap && (
+    import.meta.env?.DEV ||
+    (typeof process !== 'undefined' && process.env.NODE_ENV === 'development')
+  ) && !hasMapContent(children)) {
+    warnedAboutEmptyMap = true;
+    // eslint-disable-next-line no-console
+    console.warn('Map without a marker or provider canvas');
+  }
+
   return (
     <section className="map" data-ratio={ratio} role="region" aria-label={label}>
       <div className="map__canvas">{children ?? <MapCanvas />}</div>

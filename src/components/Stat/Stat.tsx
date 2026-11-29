@@ -1,6 +1,7 @@
 import { Text } from '../Text/Text';
 import './Stat.css';
 
+export type StatSize = 'md' | 'sm';
 export type StatTone = 'default' | 'muted';
 
 export interface StatProps {
@@ -8,17 +9,18 @@ export interface StatProps {
   value: string;
   unit?: string;
   tone?: StatTone;
+  size?: StatSize;
 }
 
-export function Stat({ label, value, unit, tone = 'default' }: StatProps) {
-  const color = tone === 'muted' ? 'var(--color-text-muted)' : 'var(--color-text-strong)';
+export function Stat({ label, value, unit, tone = 'default', size = 'md' }: StatProps) {
+  const textTone = tone === 'muted' ? 'muted' : 'strong';
 
   return (
-    <div className="stat" data-tone={tone}>
-      <Text className="stat__label" style="caption" color={color}>{label}</Text>
+    <div className="stat" data-tone={tone} data-size={size}>
+      <Text className="stat__label" style="caption" tone={textTone}>{label}</Text>
       <div className="stat__value-row">
-        <Text className="stat__value" style="h3" color={color}>{value}</Text>
-        {unit ? <Text className="stat__unit" style="caption" color="var(--color-text-muted)">{unit}</Text> : null}
+        <Text className="stat__value" style={size === 'sm' ? 'h4' : 'h3'} tone={textTone}>{value}</Text>
+        {unit ? <Text className="stat__unit" style="caption" tone="muted">{unit}</Text> : null}
       </div>
     </div>
   );

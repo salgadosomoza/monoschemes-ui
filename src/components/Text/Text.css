@@ -12,6 +12,11 @@
   margin: 0;
 }
 
+.text[data-tone="strong"] { color: var(--color-text-strong); }
+.text[data-tone="secondary"] { color: var(--color-text-secondary); }
+.text[data-tone="muted"] { color: var(--color-text-muted); }
+.text[data-tone="error"] { color: var(--color-text-error); }
+
 .text[data-align="left"] { text-align: left; }
 .text[data-align="center"] { text-align: center; }
 .text[data-align="right"] { text-align: right; }

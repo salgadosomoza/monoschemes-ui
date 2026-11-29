@@ -38,7 +38,7 @@
 | `CookieBanner`, `CookiePreferences` | Nonmodal banner and dialog or inline preferences with consumer callbacks. |
 | `Prose` | Styles for rendered article HTML in a 680 px reading column. |
 | `Image` | An image or placeholder with `ratio` (default `16:9`). |
-| `Text` | Heading styles h1/h2 are 64/72 px and 56/64 px (size/line height). Display styles 1–3 scale to 112, 80, and 64 px below 768 px. |
+| `Text` | Use `tone` for semantic text colors. Heading styles h1/h2 are 64/72 px and 56/64 px (size/line height). Display styles 1–3 scale to 112, 80, and 64 px below 768 px. |
 | `Gallery` | A property or product gallery with featured/grid layouts and a full-screen photo viewer. |
 | `Map` | A provider-independent map frame with semantic labeling, attribution and optional zoom callbacks. |
 | `Rating` | A read-only zero-to-five score with half stars and an optional count; use compact in lists. |
@@ -67,3 +67,5 @@
 - [Claude Code skill](https://github.com/salgadosomoza/monoschemes-ui/blob/main/skills/monoschemes-ui/SKILL.md)
 
 Use the Experience entry recipe for single and grouped roles in CVs and portfolios. See the Featured section recipe for contrast and always-dark hero examples, and the Cookie preferences recipe for both dialog and policy-page layouts.
+
+Use Map with a named MapMarker for locations. Show the address below in Text and hide zoom controls unless the provider supplies callbacks.

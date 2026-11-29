@@ -24,10 +24,7 @@ const meta = {
       options: STYLES,
       description: 'Typography style — maps to Figma style variants.',
     },
-    color: {
-      control: 'color',
-      description: 'CSS color override.',
-    },
+    tone: { control: 'select', options: ['default', 'strong', 'secondary', 'muted', 'error'] },
     align: { control: 'select', options: ['left', 'center', 'right'] },
     fullWidth: { control: 'boolean' },
     as: {
@@ -185,6 +182,18 @@ export const NarrowColumn: Story = {
       <Text style="body-2">
         Fit-content text should wrap inside this 200px column without overflowing its container.
       </Text>
+    </div>
+  ),
+};
+
+export const Tones: Story = {
+  args: { children: 'Booking confirmed' },
+  parameters: figma('2980-451'),
+  render: () => (
+    <div style={{ display: 'grid', gap: 'var(--gap-md)' }}>
+      {(['default', 'strong', 'secondary', 'muted', 'error'] as const).map(tone => (
+        <Text key={tone} tone={tone}>{tone === 'error' ? 'Booking could not be confirmed' : `Booking confirmed · ${tone}`}</Text>
+      ))}
     </div>
   ),
 };

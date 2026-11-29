@@ -69,7 +69,7 @@ function FeaturedBand({ theme, title, message }: { theme?: 'inverse' | 'dark'; t
   return (
     <section data-theme={theme} style={{ padding: 'var(--spacing-2xl)', background: 'var(--color-bg-page)' }}>
       <Text style="h3" as="h2">{title}</Text>
-      <Text as="p" style="body-2" color="var(--color-text-secondary)">{message}</Text>
+      <Text as="p" style="body-2" tone="secondary">{message}</Text>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--gap-md)', marginTop: 'var(--spacing-md)' }}>
         <Button label={theme === 'dark' ? 'Play video' : 'Get started'} />
         <Button variant="secondary" label="Learn more" />

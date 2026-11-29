@@ -14,6 +14,11 @@ describe('Rating', () => {
     expect(container.querySelectorAll('.rating-star[data-value="half"]')).toHaveLength(1);
   });
 
+  it('shows the actual score in compact mode', () => {
+    render(<Rating value={4.8} type="compact" />);
+    expect(screen.getByText('4.8')).toBeTruthy();
+  });
+
   it('clamps values and renders the compact format', () => {
     render(<Rating value={7} count={1250} type="compact" size="sm" />);
     expect(screen.getByRole('img', { name: '5.0 out of 5, 1,250 reviews' })).toBeTruthy();

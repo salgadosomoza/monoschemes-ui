@@ -31,7 +31,7 @@ export function CookieBanner({
     <aside className="cookie-banner" data-layout={layout} role="region" aria-label={title}>
       <div className="cookie-banner__copy">
         <Text as="h2" style="h6">{title}</Text>
-        <Text as="p" style="body-2" color="var(--color-text-secondary)">{message}</Text>
+        <Text as="p" style="body-2" tone="secondary">{message}</Text>
         {policyHref && <Link size="small" href={policyHref} label="Cookie policy" />}
       </div>
       <div className="cookie-banner__actions">
@@ -62,11 +62,11 @@ export function CookiePreferenceCategory({ name, description, required, checked,
       <div className="cookie-category__copy">
         <Text style="subtitle-2">{name}</Text>
         <div id={descriptionId}>
-          <Text as="p" style="body-2" color="var(--color-text-secondary)">{description}</Text>
+          <Text as="p" style="body-2" tone="secondary">{description}</Text>
         </div>
       </div>
       {required
-        ? <Text style="caption" color="var(--color-text-muted)">Always on</Text>
+        ? <Text style="caption" tone="muted">Always on</Text>
         : <FormToggle type="icon" label={name} aria-describedby={descriptionId} status={checked === undefined ? undefined : checked ? 'active' : 'inactive'} onChange={onChange} />}
     </li>
   );
@@ -163,7 +163,7 @@ function PreferencesPanel({
       <header className="cookie-preferences__header">
         <div className="cookie-preferences__intro">
           <div id={headingId}><Text as="h2" style="h5">{title}</Text></div>
-          <div id={descriptionId}><Text as="p" style="body-2" color="var(--color-text-secondary)">{description}</Text></div>
+          <div id={descriptionId}><Text as="p" style="body-2" tone="secondary">{description}</Text></div>
         </div>
         {onClose && <Button variant="tertiary" label="Close preferences" iconOnly iconLeft="x" onClick={onClose} />}
       </header>

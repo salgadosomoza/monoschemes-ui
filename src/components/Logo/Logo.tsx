@@ -3,14 +3,14 @@ import { Icon, type IconName } from '../Icon';
 import './Logo.css';
 
 export type LogoType = 'text' | 'image' | 'icon';
-export type LogoSize = 'md' | 'lg';
+export type LogoSize = 'sm' | 'md' | 'lg';
 
 export interface LogoProps {
   /** Determines the logo content: text label or image. */
   type?: LogoType;
   /** Display size; md preserves the current sizing. */
   size?: LogoSize;
-  /** Text label displayed when type="text". Uses h6 at md and h3 at lg. */
+  /** Text label displayed when type="text". Uses subtitle-1 at sm, h6 at md, and h3 at lg. */
   label?: string;
   /** Image URL when type="image". Falls back to a placeholder when omitted. */
   src?: string;
@@ -40,13 +40,13 @@ function LogoContent({ type, size, label, src, alt, mark }: Pick<LogoProps, 'typ
   if (type === 'icon') {
     return (
       <span className="logo-icon" aria-hidden="true">
-        <Icon name={mark ?? 'search'} size={size === 'lg' ? 48 : 24} />
+        <Icon name={mark ?? 'search'} size={size === 'lg' ? 48 : size === 'sm' ? 16 : 24} />
       </span>
     );
   }
 
   return (
-    <Text style={size === 'lg' ? 'h3' : 'h6'} as="span">
+    <Text style={size === 'lg' ? 'h3' : size === 'sm' ? 'subtitle-1' : 'h6'} as="span">
       {label}
     </Text>
   );
