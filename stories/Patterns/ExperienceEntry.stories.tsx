@@ -1,5 +1,6 @@
+import { desktopViewport, mobileViewport } from './recipe';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Divider, Link, Tag, Text } from '../src/components';
+import { Divider, Link, Tag, Text } from '../../src/components';
 import './ExperienceEntry.css';
 
 function Dates({ start, from, end, to }: { start: string; from: string; end?: string; to: string }) {
@@ -83,7 +84,7 @@ const meta = {
   component: ExperienceEntryExample,
   tags: ['autodocs'],
   parameters: {
-    design: { type: 'figma', url: 'https://www.figma.com/design/XZ8yMM8VJihEwmyFaW6sCB/MonoSchemes-kit?node-id=2921-1697' },
+    design: { type: 'figma', url: 'https://www.figma.com/design/XZ8yMM8VJihEwmyFaW6sCB/MonoSchemes-kit?node-id=2921-1693' },
   },
 } satisfies Meta<typeof ExperienceEntryExample>;
 export default meta;
@@ -91,3 +92,6 @@ type Story = StoryObj<typeof meta>;
 
 export const Experience: Story = {};
 export const Dark: Story = { globals: { theme: 'dark' } };
+
+export const Desktop: Story = { ...Experience, globals: desktopViewport };
+export const Mobile: Story = { ...Experience, globals: mobileViewport };
