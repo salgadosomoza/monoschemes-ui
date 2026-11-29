@@ -13,7 +13,7 @@ Use this project as a starting point for a product prototype, not as a productio
 - Import `@monoschemes/ui/style.css` once in `src/main.tsx`.
 - Compose with exported MonoSchemes components. Use application CSS for page layout and responsive behavior.
 - Use semantic CSS variables for layout colors. Do not add hex/RGB colors, component-local color palettes, or another component library.
-- Set the page theme on `<html>` to `light` or `dark`. Use `data-theme="inverse"` for a section that must contrast with either page theme; inverse zones cannot be nested.
+- Use `ThemeSwitcher` to apply the page theme. The Vite config injects `themeScript` before the first paint. Use `data-theme="inverse"` for a section that must contrast with either page theme; inverse zones cannot be nested.
 - Keep corners square. `--radius-full` is reserved for round Avatar, Radio, and the Slider thumb.
 - Load Inter and JetBrains Mono from the provided Google Fonts links or `@fontsource`; the library does not bundle fonts.
 - Preserve labels, keyboard behavior, semantic elements, and visible focus styles.
