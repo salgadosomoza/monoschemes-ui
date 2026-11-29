@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.9.0 — 2026-11-29
+
+- Draw Checkbox, Radio and Toggle with their own straight shapes instead of icons. Radio uses a square dot. Add hover, focus-visible, error and disabled states, an `error` prop with `aria-invalid`, and forced-colors support.
+- Rename the Checkbox status `indeterminated` to `indeterminate`. The old value still works for this minor version and logs a deprecation warning.
+- Complete the Spanish label pack: selection controls, Table, Combobox, actions, Agents conversations and their accessible names. Counters and pagination use `Intl` formatting for the active locale.
+- Remove placeholder example content from the defaults of Tag, Chip, Nav, Accordion and AppHeader. Content passed by the app is unchanged.
+- Storybook: ten Patterns recipes with desktop and mobile views, a global locale switcher, sitemap, robots.txt and Search Console verification.
+
 ## 0.8.0 — 2026-11-29
 
 - Add semantic Text tones, compact Logo and Stat sizes, a responsive AppHeader and a compact mobile Stepper.

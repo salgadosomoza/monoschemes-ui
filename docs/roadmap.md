@@ -54,6 +54,8 @@ Referencias: [Roadmap FigJam](https://www.figma.com/board/5e0OseT7Eu8XjlEtpJofVx
 
 | Hecho | Formas de Checkbox, Radio y Toggle (#86) | Formas propias, error accesible, estados alineados y comprobación en colores forzados. | Migrar el alias deprecado a `indeterminate`. |
 
+| En curso | Publicación 0.9.0 | Incluye los controles de selección (#89), la localización completa (#85, #90) y las historias de Patterns (#83). Preparada por Claude a petición de Carlos mientras Codex no tiene créditos. | Comprobar que el workflow publica 0.9.0 como `latest` y actualizar la plantilla Vite a ^0.9.0. |
+
 ## Diseño y sistema de componentes
 
 ### Hecho
