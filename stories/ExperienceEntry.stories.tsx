@@ -2,12 +2,10 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Divider, Link, Tag, Text } from '../src/components';
 import './ExperienceEntry.css';
 
-const secondary = 'var(--color-text-secondary)';
-
 function Dates({ start, from, end, to }: { start: string; from: string; end?: string; to: string }) {
   return (
     <div className="experience-recipe__dates">
-      <Text style="caption" color={secondary}>
+      <Text style="caption" tone="secondary">
         <time dateTime={start}>{from}</time> – {end ? <time dateTime={end}>{to}</time> : to}
       </Text>
     </div>
@@ -23,7 +21,7 @@ function ExperienceEntryExample() {
           <article className="experience-recipe__entry">
             <header className="experience-recipe__header">
               <Text as="h3" style="h5">Product designer · Design systems</Text>
-              <Text style="body-2" color={secondary}>Northwind Studio · Barcelona, Spain</Text>
+              <Text style="body-2" tone="secondary">Northwind Studio · Barcelona, Spain</Text>
               <Dates start="2023-09" from="Sep 2023" to="Present" />
             </header>
             <Text as="p" style="body-2" className="experience-recipe__description">
@@ -40,7 +38,7 @@ function ExperienceEntryExample() {
           <article className="experience-recipe__entry">
             <header className="experience-recipe__header">
               <Text as="h3" style="h5">Brightline</Text>
-              <Text style="body-2" color={secondary}>Remote</Text>
+              <Text style="body-2" tone="secondary">Remote</Text>
               <Dates start="2019-03" from="Mar 2019" end="2023-08" to="Aug 2023 · 4 yrs 6 mos" />
             </header>
             <div className="experience-recipe__group">
@@ -69,7 +67,7 @@ function ExperienceEntryExample() {
           <article className="experience-recipe__entry">
             <header className="experience-recipe__header">
               <Text as="h3" style="h5">UI designer</Text>
-              <Text style="body-2" color={secondary}>Atlas Labs · Madrid, Spain</Text>
+              <Text style="body-2" tone="secondary">Atlas Labs · Madrid, Spain</Text>
               <Dates start="2017-06" from="Jun 2017" end="2019-02" to="Feb 2019" />
             </header>
             <Text as="p" style="body-2">Designed interfaces for B2B web apps and a marketing site.</Text>

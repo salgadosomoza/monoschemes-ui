@@ -116,7 +116,7 @@ export function RatingInput({
         })}
       </div>
       {showLabel && (
-        <Text className="rating-input__label" style="body-2" color="var(--color-text-secondary)" as="span">
+        <Text className="rating-input__label" style="body-2" tone="secondary" as="span">
           {optionLabels.map((label, index) => (
             <span key={index} aria-hidden={index + 1 !== preview || undefined}>{label}</span>
           ))}

@@ -41,7 +41,7 @@ function ListingCardExample() {
           />
         </div>
         <Text as="h3" style="subtitle-1">Casa Olivar</Text>
-        <Text style="body-2" color="var(--color-text-secondary)">Santa Maria del Camí, Mallorca</Text>
+        <Text style="body-2" tone="secondary">Santa Maria del Camí, Mallorca</Text>
         <Text style="h6">1,250,000 €</Text>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, color: 'var(--color-text-secondary)' }}>
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><Icon name="bed" size={16} /> <Text style="caption" as="span">3 bedrooms</Text></span>

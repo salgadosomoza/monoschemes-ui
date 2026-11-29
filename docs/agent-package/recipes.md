@@ -71,7 +71,7 @@ Do not hard-code a dark zone for the hero: `data-theme="dark"` does not invert w
 
 ## Detail page
 
-Use the last `Breadcrumb` item as the current page (without an `href`). Put the status `Tag` above the `Text` h3, with actions aligned to the right. Follow with a row of `Stat` values, a `Divider`, and a two-column body. Keep the key/value data semantic with `<dl>`, `<dt>`, and `<dd>`; put recent activity and, when the record has a physical address, a Location block in a 320 px sidebar. Use a full-width 4:3 `Map` without zoom controls and keep the address visible below it.
+Use the last `Breadcrumb` item as the current page (without an `href`). Put the status `Tag` above the `Text` h3, with actions aligned to the right. On mobile, use `Stat size="sm"` for the Detail metrics. Follow with a row of `Stat` values, a `Divider`, and a two-column body. Keep the key/value data semantic with `<dl>`, `<dt>`, and `<dd>`; put recent activity and, when the record has a physical address, a Location block in a 320 px sidebar. Use a full-width 4:3 `Map` with a `MapMarker` and keep the address visible below it. Hide zoom controls unless a provider supplies the callbacks.
 
 ```tsx
 <main>
@@ -105,16 +105,16 @@ Use the last `Breadcrumb` item as the current page (without an `href`). Put the 
     </div>
     <aside className="detail-body__sidebar" style={{ width: 320 }}>
       <div className="detail-person"><Avatar type="initials" size="sm" initials={owner.initials} /><Text>{owner.name}</Text></div>
-      <Text style="caption" color="var(--color-text-muted)">Last activity · {project.lastActivity}</Text>
+      <Text style="caption" tone="muted">Last activity · {project.lastActivity}</Text>
       {project.address && (
         <>
           <Divider />
           <section className="detail-location">
             <Text as="h2" style="overline">Location</Text>
             <Map label={`Map of ${project.name}`} ratio="4:3" showControls={false} attribution={mapAttribution}>
-              {projectMap}
+              {projectMapWithMarker}
             </Map>
-            <Text style="body-2">{project.address}</Text>
+            <Text style="body-2" tone="secondary">{project.address}</Text>
           </section>
         </>
       )}
@@ -127,7 +127,7 @@ Supply the provider view and its attribution through `projectMap` and `mapAttrib
 
 ## Multi-step form
 
-Render a `Stepper` from the current step and keep all form values in parent state so changing steps does not discard them. On failed submission, show an error `InlineNotification` above the fields, move focus to it, and give each invalid field a corrective `helperText`.
+Set the form width in the surrounding layout. Form fields fill the available width. On mobile, the horizontal `Stepper` keeps all markers visible and displays text for the active step. Render a `Stepper` from the current step and keep all form values in parent state so changing steps does not discard them. On failed submission, show an error `InlineNotification` above the fields, move focus to it, and give each invalid field a corrective `helperText`.
 
 ```tsx
 const [values, setValues] = useState({ name: '', email: '' });
@@ -209,7 +209,7 @@ Use `CardImage` for image-led search results such as homes, products, or places.
     <Button variant="tertiary" size="sm" iconOnly iconLeft="heart" label="Save listing" onClick={saveListing} />
   </div>
   <Text style="subtitle-1">{listing.name}</Text>
-  <Text style="body-2" color="var(--color-text-secondary)">{listing.location}</Text>
+  <Text style="body-2" tone="secondary">{listing.location}</Text>
   <Text style="h6">{listing.price}</Text>
   <div className="listing-card__facts">
     <span><Icon name="bed" size={16} /> {listing.bedrooms} bedrooms</span>

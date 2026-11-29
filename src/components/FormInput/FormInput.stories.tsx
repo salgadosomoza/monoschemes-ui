@@ -13,6 +13,7 @@ const TYPES: FormInputType[] = [
 const meta = {
   title: 'Forms/Input',
   component: FormInput,
+  decorators: [(Story) => <div style={{ width: 232, maxWidth: '100%' }}><Story /></div>],
   parameters: { layout: 'centered' },
   tags: ['autodocs'],
   argTypes: {

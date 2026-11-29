@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import type { MouseEvent, ReactNode } from 'react';
 import { Logo } from '../Logo';
-import type { LogoType } from '../Logo';
+import type { LogoSize, LogoType } from '../Logo';
 import type { IconName } from '../Icon';
 import { Avatar } from '../Avatar';
 import { Button } from '../Button';
@@ -11,6 +11,7 @@ import './AppHeader.css';
 
 export interface AppHeaderLogoProps {
   type: LogoType;
+  size?: LogoSize;
   label?: string;
   src?: string;
   alt?: string;
@@ -206,7 +207,7 @@ export function AppHeader({
       <header className="app-header">
         <div className="app-header-top" data-has-nav={hasNav}>
           <div className="app-header-left">
-            {hasLogo && <Logo type={logo.type} label={logo.label} src={logo.src} alt={logo.alt} mark={logo.mark} />}
+            {hasLogo && <Logo type={logo.type} size={logo.size ?? (isCompact ? 'sm' : 'md')} label={logo.label} src={logo.src} alt={logo.alt} mark={logo.mark} />}
             {hasSiteTitle && <span className="app-header-site-title">{siteTitle}</span>}
             {hasTagline && <span className="app-header-tagline">{tagline}</span>}
           </div>

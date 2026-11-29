@@ -20,3 +20,16 @@ export const Muted: Story = { args: { label: 'Latency', value: '31', unit: 'ms',
 export const MutedDark: Story = { args: { label: 'Latency', value: '31', unit: 'ms', tone: 'muted' }, globals: { theme: 'dark' }, parameters: design };
 export const WithoutUnit: Story = { args: { label: 'Sessions', value: '128' }, parameters: design };
 export const WithoutUnitDark: Story = { args: { label: 'Sessions', value: '128' }, globals: { theme: 'dark' }, parameters: design };
+
+export const Sizes: Story = {
+  ...Default,
+  parameters: {
+    design: { type: 'figma', url: 'https://www.figma.com/design/XZ8yMM8VJihEwmyFaW6sCB/MonoSchemes-kit?node-id=2984-3710' },
+  },
+  render: (args) => (
+    <div style={{ display: 'flex', alignItems: 'end', gap: 'var(--gap-lg)' }}>
+      <Stat {...args} size="md" />
+      <Stat {...args} size="sm" />
+    </div>
+  ),
+};

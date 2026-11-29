@@ -12,7 +12,7 @@ const meta = {
   args: {
     src: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=960',
     alt: 'Modern home surrounded by greenery',
-    children: <><Text style="subtitle-1">Casa Olivar</Text><Text style="body-2" color="var(--color-text-secondary)">Santa Maria del Camí, Mallorca</Text></>,
+    children: <><Text style="subtitle-1">Casa Olivar</Text><Text style="body-2" tone="secondary">Santa Maria del Camí, Mallorca</Text></>,
   },
 } satisfies Meta<typeof CardImage>;
 

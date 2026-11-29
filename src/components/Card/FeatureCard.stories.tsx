@@ -30,3 +30,8 @@ export const ExampleGrid: Story = {
     </div>
   ),
 };
+
+export const Linked: Story = {
+  args: { href: '/?path=/docs/foundations-principles--docs', target: '_parent' },
+  render: Default.render,
+};

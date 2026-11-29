@@ -4,6 +4,7 @@ import { FormTextarea } from './FormTextarea';
 const meta = {
   title: 'Forms/Textarea',
   component: FormTextarea,
+  decorators: [(Story) => <div style={{ width: 232, maxWidth: '100%' }}><Story /></div>],
   parameters: { layout: 'centered' },
   tags: ['autodocs'],
   argTypes: {

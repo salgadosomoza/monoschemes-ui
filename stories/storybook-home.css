@@ -64,17 +64,6 @@
   overflow-wrap: anywhere;
 }
 
-.storybook-home__card-link {
-  display: flex;
-  min-width: 0;
-  color: inherit;
-  text-decoration: none;
-}
-
-.storybook-home__card-link .feature-card { box-sizing: border-box; }
-.storybook-home__card-link:hover .feature-card { background: var(--color-bg-hover); }
-.storybook-home__card-link:focus-visible { outline: 2px solid var(--color-border-focused); }
-
 .storybook-home__steps {
   display: grid;
   gap: var(--spacing-md);

@@ -1,6 +1,6 @@
 # MonoSchemes · roadmap de diseño, UI y agentes
 
-Actualizado: 28 de noviembre de 2026.
+Actualizado: 29 de noviembre de 2026.
 
 ## Cómo usar este roadmap
 
@@ -44,7 +44,8 @@ Referencias: [Roadmap FigJam](https://www.figma.com/board/5e0OseT7Eu8XjlEtpJofVx
 | Hecho | Plantilla de arranque Vite | PR #14 integrada; la dependencia y su lockfile apuntan a `@monoschemes/ui` 0.6.0. Usa `DescriptionList` y la escala adaptable de `Text`. | Mantener la versión de la plantilla alineada con cada release. |
 | Hecho | Verificación automática de tokens y contrato | `npm run check:design-system` valida referencias a primitivos y tokens CSS, y estructura básica del contrato sin pretender comparar datos con Figma. CI corre lint, tipos, tests, builds, `check:dist`, smoke test y esta validación en PR y push a `main`. | Ampliar solo ante una regla concreta y verificable; Figma y accesibilidad visual siguen requiriendo revisión explícita. |
 | Hecho | [Storybook público](https://monoschemes.salgadosomoza.com/) (#45) | Workers Builds sirve Storybook y /llms.txt. Start here, metadatos de marca y cuatro Docs incorporados en #54. | Ampliar las Docs con ejemplos y pautas de uso. Agents incorpora los seis marcos de Figma en ocho páginas de Docs (#64). |
-| Backlog | Code Connect | No se ha confirmado el plan de Figma ni el alcance práctico. | Confirmar elegibilidad y componentes prioritarios antes de implementar. |
+| Bloqueado | Code Connect (#69) | La API rechazó la conexión de Button en el plan Professional y solicitó Organization o Enterprise. Las historias y el contrato conservan los enlaces de Figma. | Repetir una conexión simple si cambia el plan o Figma anuncia soporte para Professional. |
+| En curso | Ajustes de R5 (#70–#78) | Logo compacto, tonos de Text, campos fluidos, nota de Rating, Map, FeatureCard, Stat y Stepper compacto implementados en la primera entrega. | Continuar con localización, selector de tema y adopción en la plantilla. |
 | Hecho | Backlog de diseño desde las pruebas con agentes (#27) | Las prioridades quedaron ordenadas aquí y divididas en tareas diseñadas independientes. | Activar cada punto solo cuando exista un diseño verificable. |
 
 ## Diseño y sistema de componentes

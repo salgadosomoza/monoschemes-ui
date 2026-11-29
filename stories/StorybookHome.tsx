@@ -40,8 +40,8 @@ export function StorybookHome({ theme }: { theme: 'light' | 'dark' }) {
       <div className="storybook-home__content">
         <header className="storybook-home__hero">
           <span className="storybook-home__mark" aria-hidden="true" />
-          <Text style="overline" color="var(--color-text-secondary)">Design system · Figma + React</Text>
-          <Text as="h1" style="display-3" className="storybook-home__title" color="var(--color-text-strong)" fullWidth>MonoSchemes</Text>
+          <Text style="overline" tone="secondary">Design system · Figma + React</Text>
+          <Text as="h1" style="display-3" className="storybook-home__title" tone="strong" fullWidth>MonoSchemes</Text>
           <Text style="body-1">A monochrome design system with Light, Dark and inverse themes. Components are designed in Figma and built in React as @monoschemes/ui, with the same names, tokens and states on both sides.</Text>
           <div className="storybook-home__facts">
             {[`v${version}`, 'React + TypeScript', 'Light · Dark · Inverse', 'Figma kit included'].map((label) => (
@@ -50,24 +50,22 @@ export function StorybookHome({ theme }: { theme: 'light' | 'dark' }) {
           </div>
         </header>
         <section className="storybook-home__section">
-          <Text as="h2" style="h4" color="var(--color-text-strong)">Explore the system</Text>
+          <Text as="h2" style="h4" tone="strong">Explore the system</Text>
           <div className="storybook-home__cards">
             {sections.map(({ title, icon, description, href }) => (
-              <a className="storybook-home__card-link" href={href} target="_parent" key={title}>
-                <FeatureCard title={title} icon={icon} description={description} />
-              </a>
+              <FeatureCard key={title} title={title} icon={icon} description={description} href={href} target="_parent" />
             ))}
           </div>
         </section>
         <section className="storybook-home__section">
-          <Text as="h2" style="h4" color="var(--color-text-strong)">Quick start</Text>
+          <Text as="h2" style="h4" tone="strong">Quick start</Text>
           <div className="storybook-home__quick-start">
             <CodeBlock filename="Terminal and main.tsx" code={code} />
             <ol className="storybook-home__steps">
               {steps.map(([title, description]) => (
                 <li key={title}>
-                  <Text as="strong" style="subtitle-2" color="var(--color-text-strong)">{title}</Text>
-                  <Text style="body-2" color="var(--color-text-secondary)">{description}</Text>
+                  <Text as="strong" style="subtitle-2" tone="strong">{title}</Text>
+                  <Text style="body-2" tone="secondary">{description}</Text>
                 </li>
               ))}
             </ol>
@@ -75,13 +73,13 @@ export function StorybookHome({ theme }: { theme: 'light' | 'dark' }) {
         </section>
         <footer className="storybook-home__section">
           <Divider />
-          <Text as="h2" style="h6" color="var(--color-text-strong)">Resources</Text>
+          <Text as="h2" style="h6" tone="strong">Resources</Text>
           <div className="storybook-home__resources">
             {resources.map(({ label, href, icon }) => (
               <Link key={href} type="icon" label={label} href={href} target="_blank" icon={<Icon name={icon} size={16} />} />
             ))}
           </div>
-          <Text style="caption" color="var(--color-text-muted)">Open source under the MIT license.</Text>
+          <Text style="caption" tone="muted">Open source under the MIT license.</Text>
         </footer>
       </div>
     </div>
