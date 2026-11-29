@@ -1,5 +1,5 @@
 import { useId, useState } from 'react';
-import './FormToggle.css';
+import '../../styles/selection-controls.css';
 
 export type FormToggleType = 'label' | 'icon';
 export type FormToggleStatus = 'inactive' | 'active';
@@ -15,6 +15,7 @@ export interface FormToggleProps {
   onChange?: (active: boolean) => void;
   /** Renders the toggle in a disabled state. */
   disabled?: boolean;
+  error?: boolean;
   'aria-describedby'?: string;
 }
 
@@ -24,6 +25,7 @@ export function FormToggle({
   label = 'Label',
   onChange,
   disabled = false,
+  error = false,
   'aria-describedby': describedBy,
 }: FormToggleProps) {
   // No htmlFor on <label> — input is a child so implicit association applies.
@@ -44,25 +46,28 @@ export function FormToggle({
 
   return (
     <label
-      className="form-toggle"
+      className="form-toggle form-selection"
       data-type={type}
       data-status={status}
+      data-disabled={disabled || undefined}
+      data-error={error || undefined}
     >
       <input
         id={id}
         type="checkbox"
-        className="form-toggle-input"
+        className="form-toggle-input form-selection__input"
         aria-label={type === 'icon' ? label : undefined}
         aria-describedby={describedBy}
         checked={isActive}
         disabled={disabled}
+        aria-invalid={error || undefined}
         onChange={(e) => handleChange(e.target.checked)}
       />
-      <span className="form-toggle-track" aria-hidden="true">
+      <span className="form-toggle-track form-selection__shape" aria-hidden="true">
         <span className="form-toggle-thumb" />
       </span>
       {type === 'label' && (
-        <span className="form-toggle-label">{label}</span>
+        <span className="form-toggle-label form-selection__label">{label}</span>
       )}
     </label>
   );

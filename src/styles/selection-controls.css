@@ -1,0 +1,143 @@
+.form-selection {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gap-sm);
+  width: fit-content;
+  min-height: 24px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.form-selection__input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.form-selection__shape {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 20px;
+  height: 20px;
+  margin-inline: 2px;
+  flex: none;
+  border: 2px solid var(--color-text-strong);
+  background: var(--color-bg-page);
+}
+
+.form-radio .form-selection__shape { border-radius: var(--radius-full); }
+
+.form-checkbox .form-selection__shape { color: var(--color-bg-page); }
+.form-checkbox:not([data-status="inactive"]) .form-selection__shape {
+  background: var(--color-bg-inverse);
+  border-color: var(--color-bg-inverse);
+}
+
+.form-checkbox[data-status="indeterminate"] .form-selection__shape::after {
+  content: '';
+  width: 10px;
+  height: 2px;
+  background: currentColor;
+}
+
+.form-radio[data-status="active"] .form-selection__shape::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  background: var(--color-text-strong);
+}
+
+.form-toggle .form-selection__shape {
+  display: flex;
+  width: 44px;
+  height: 24px;
+  margin-inline: 0;
+  padding: 2px;
+  border-color: transparent;
+  background: var(--color-bg-placeholder);
+}
+
+.form-toggle-thumb {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  background: var(--color-bg-page);
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.form-toggle[data-status="active"] .form-selection__shape { background: var(--color-bg-inverse); }
+.form-toggle[data-status="active"] .form-toggle-thumb { transform: translateX(20px); }
+.form-toggle:dir(rtl)[data-status="active"] .form-toggle-thumb { transform: translateX(-20px); }
+
+.form-selection:not([data-disabled]):hover .form-selection__shape { background: var(--color-bg-hover); }
+:is(.form-checkbox, .form-toggle):not([data-status="inactive"], [data-disabled]):hover .form-selection__shape {
+  background: var(--color-bg-inverse-hover);
+  border-color: var(--color-bg-inverse-hover);
+}
+
+.form-selection__input:focus-visible + .form-selection__shape {
+  outline: 2px solid var(--color-border-focused);
+  outline-offset: 1px;
+}
+
+.form-selection[data-error]:not([data-disabled]) .form-selection__shape {
+  border-color: var(--color-border-error);
+}
+
+.form-selection[data-disabled] { cursor: not-allowed; }
+.form-selection[data-disabled] .form-selection__shape {
+  border-color: var(--color-border-disabled);
+  background: var(--color-bg-disabled);
+}
+:is(.form-checkbox, .form-toggle)[data-disabled]:not([data-status="inactive"]) .form-selection__shape {
+  background: var(--color-text-disabled);
+  border-color: var(--color-text-disabled);
+}
+.form-radio[data-disabled] .form-selection__shape::after { background: var(--color-text-disabled); }
+
+.form-selection__label {
+  font: var(--font-caption-weight) var(--font-caption-size)/var(--font-caption-line-height) var(--font-family);
+  color: var(--color-text-primary);
+}
+.form-selection[data-disabled] .form-selection__label { color: var(--color-text-disabled); }
+.form-radio-group { display: flex; flex-direction: column; gap: var(--gap-sm); }
+
+@media (prefers-reduced-motion: reduce) {
+  .form-toggle-thumb { transition: none; }
+}
+
+@media (forced-colors: active) {
+  .form-selection .form-selection__shape,
+  .form-toggle-thumb {
+    forced-color-adjust: none;
+    color: CanvasText;
+    background: Canvas;
+    border-color: CanvasText;
+  }
+
+  .form-selection:not([data-disabled]):hover .form-selection__shape { background: Canvas; }
+  :is(.form-checkbox, .form-toggle):not([data-status="inactive"], [data-disabled]):hover .form-selection__shape {
+    color: HighlightText;
+    background: Highlight;
+    border-color: Highlight;
+  }
+  .form-radio[data-status="active"] .form-selection__shape::after { background: CanvasText; }
+
+  :is(.form-checkbox, .form-toggle):not([data-status="inactive"]) .form-selection__shape {
+    color: HighlightText;
+    background: Highlight;
+    border-color: Highlight;
+  }
+
+  .form-selection__input:focus-visible + .form-selection__shape { outline-color: Highlight; }
+  .form-selection[data-error]:not([data-disabled]) .form-selection__shape { border-color: CanvasText; }
+  .form-selection[data-disabled] .form-selection__shape { border-color: GrayText; }
+  :is(.form-checkbox, .form-toggle)[data-disabled]:not([data-status="inactive"]) .form-selection__shape {
+    color: Canvas;
+    background: GrayText;
+    border-color: GrayText;
+  }
+  .form-radio[data-disabled] .form-selection__shape::after { background: GrayText; }
+}

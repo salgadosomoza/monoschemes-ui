@@ -138,3 +138,5 @@ import '@monoschemes/ui/style.css'
 2. Confirm the stylesheet is imported once and no local color or token system was introduced.
 3. Check the screen under both `data-theme="light"` and `data-theme="dark"`, including any inverse zone.
 4. Run the consumer project's typecheck and production build. Report any missing design-system pattern instead of silently inventing an API.
+
+Use Tabler through the exported Icon for pictograms. Use the packaged Checkbox, Radio, Toggle, Stepper and form fields for their control shapes and focus rings.

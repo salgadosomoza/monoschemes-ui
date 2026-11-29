@@ -1,4 +1,3 @@
-import { useEffect, useState } from 'react';
 import {
   Button,
   Card,
@@ -7,36 +6,18 @@ import {
   EmptyState,
   Footer,
   Logo,
-  SegmentedControl,
+  ThemeSwitcher,
   Stat,
   Tag,
   Text,
 } from '@monoschemes/ui';
 
-type Theme = 'light' | 'dark';
-
-const themeOptions = [
-  { value: 'light', label: 'Light' },
-  { value: 'dark', label: 'Dark' },
-];
-
 export function App() {
-  const [theme, setTheme] = useState<Theme>('light');
-
-  useEffect(() => {
-    document.documentElement.dataset.theme = theme;
-  }, [theme]);
-
   return (
     <div className="prototype-app">
       <header className="prototype-header">
         <Logo type="text" label="MonoSchemes" href="#top" />
-        <SegmentedControl
-          aria-label="Page theme"
-          options={themeOptions}
-          value={theme}
-          onChange={(value) => setTheme(value as Theme)}
-        />
+        <ThemeSwitcher />
       </header>
 
       <main id="top" className="prototype-main">
@@ -69,7 +50,7 @@ export function App() {
             <div className="prototype-section-heading">
               <div>
                 <Text as="h2" style="h4" fullWidth>Workspace</Text>
-                <Text as="p" style="body-2" color="var(--color-text-secondary)" fullWidth>
+                <Text as="p" style="body-2" tone="secondary" fullWidth>
                   Use this page to explore a product flow with real MonoSchemes components.
                 </Text>
               </div>

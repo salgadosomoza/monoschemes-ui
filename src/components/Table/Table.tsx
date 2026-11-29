@@ -221,7 +221,7 @@ export function Table({
           <thead>
             <tr>
               {selectable && <th className="table-th table-th--select" scope="col" aria-label="Select rows">
-                <FormCheckbox type="icon" label="Select all rows on this page" status={allOnPageSelected ? 'active' : partiallySelected ? 'indeterminated' : 'inactive'} onChange={toggleAll} />
+                <FormCheckbox type="icon" label="Select all rows on this page" status={allOnPageSelected ? 'active' : partiallySelected ? 'indeterminate' : 'inactive'} onChange={toggleAll} />
               </th>}
               {columns.map((column) => {
                 const isSorted = sort?.key === column.key;
