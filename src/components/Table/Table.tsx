@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
+import { useLabels, useLocale, type Labels } from '../../localization/MonoSchemesProvider';
 import { Button } from '../Button';
 import { EmptyState } from '../EmptyState';
 import { FormCheckbox } from '../FormCheckbox';
@@ -23,6 +24,7 @@ export type TableRow = Record<string, ReactNode>;
 export type TableRowKey = string | number;
 
 export interface TableProps {
+  labels?: Partial<Labels['table']>;
   columns: TableColumn[];
   data: TableRow[];
   /** @deprecated Rows are never striped; retained for source compatibility. */
@@ -73,7 +75,8 @@ export function Table({
   columns,
   data,
   onRowClick,
-  'aria-label': ariaLabel = 'Data table',
+  'aria-label': ariaLabel,
+  labels,
   sort: controlledSort,
   onSortChange,
   selectable = false,
@@ -82,7 +85,7 @@ export function Table({
   onSelectionChange,
   selectionActions,
   searchable = false,
-  searchPlaceholder = 'Search',
+  searchPlaceholder: searchPlaceholderOverride,
   searchValue: controlledSearch,
   onSearchChange,
   filterRow,
@@ -96,6 +99,9 @@ export function Table({
   emptyState,
   loading = false,
 }: TableProps) {
+  const copy = useLabels('table', labels);
+  const locale = useLocale();
+  const searchPlaceholder = searchPlaceholderOverride ?? copy.search;
   const [internalSort, setInternalSort] = useState<TableSort | null>(null);
   const sort = controlledSort === undefined ? internalSort : controlledSort;
   const [internalKeys, setInternalKeys] = useState<TableRowKey[]>([]);
@@ -202,8 +208,8 @@ export function Table({
           {selectable && selectedKeys.length > 0 ? (
             <>
               <div className="table-toolbar__selection" aria-live="polite">
-                <span className="table-toolbar__selection-count">{selectedKeys.length} selected</span>
-                <Button variant="link" size="sm" label="Clear selection" onClick={() => changeSelection([])} />
+                <span className="table-toolbar__selection-count">{copy.selected(selectedKeys.length, locale)}</span>
+                <Button variant="link" size="sm" label={copy.clearSelection} onClick={() => changeSelection([])} />
               </div>
               {selectionActions && <div className="table-toolbar__actions">{selectionActions}</div>}
             </>
@@ -217,11 +223,11 @@ export function Table({
       )}
 
       <div className="table-wrapper">
-        <table className="table" aria-label={ariaLabel}>
+        <table className="table" aria-label={ariaLabel ?? copy.name}>
           <thead>
             <tr>
-              {selectable && <th className="table-th table-th--select" scope="col" aria-label="Select rows">
-                <FormCheckbox type="icon" label="Select all rows on this page" status={allOnPageSelected ? 'active' : partiallySelected ? 'indeterminate' : 'inactive'} onChange={toggleAll} />
+              {selectable && <th className="table-th table-th--select" scope="col" aria-label={copy.selectRows}>
+                <FormCheckbox type="icon" label={copy.selectAll} status={allOnPageSelected ? 'active' : partiallySelected ? 'indeterminate' : 'inactive'} onChange={toggleAll} />
               </th>}
               {columns.map((column) => {
                 const isSorted = sort?.key === column.key;
@@ -243,7 +249,7 @@ export function Table({
               return <tr key={String(key)} className="table-row" data-selected={selected || undefined} data-clickable={onRowClick ? 'true' : undefined} aria-selected={selectable ? selected : undefined} tabIndex={onRowClick ? 0 : undefined} onClick={onRowClick ? (event) => {
                 if (!(event.target as HTMLElement).closest('button, a, input, select, textarea, [role="checkbox"], .form-checkbox')) onRowClick(row);
               } : undefined} onKeyDown={(event) => handleRowKeyDown(event, row)}>
-                {selectable && <td className="table-td table-td--select"><FormCheckbox type="icon" label={`Select row ${sourceIndex + 1}`} status={selected ? 'active' : 'inactive'} onChange={(checked) => changeSelection(checked ? [...new Set([...selectedKeys, key])] : selectedKeys.filter((item) => item !== key))} /></td>}
+                {selectable && <td className="table-td table-td--select"><FormCheckbox type="icon" label={copy.selectRow(sourceIndex + 1, locale)} status={selected ? 'active' : 'inactive'} onChange={(checked) => changeSelection(checked ? [...new Set([...selectedKeys, key])] : selectedKeys.filter((item) => item !== key))} /></td>}
                 {columns.map((column) => <td key={column.key} className="table-td" data-align={column.align ?? 'left'}>{row[column.key]}</td>)}
               </tr>;
             })}
@@ -252,14 +258,14 @@ export function Table({
       </div>
 
       {!loading && sortedRows.length === 0 && (
-        <div className="table-empty">{emptyState ?? <EmptyState title={search ? 'No results' : 'No data'} description={search ? 'Try changing or clearing your search.' : 'There is nothing to show yet.'} actions={search ? <Button variant="secondary" size="sm" label="Clear search" onClick={() => setSearch('')} /> : undefined} />}</div>
+        <div className="table-empty">{emptyState ?? <EmptyState title={search ? copy.noResults : copy.noData} description={search ? copy.adjustSearch : copy.nothing} actions={search ? <Button variant="secondary" size="sm" label={copy.clearSearch} onClick={() => setSearch('')} /> : undefined} />}</div>
       )}
 
-      {loading && <span className="table-sr-only" role="status" aria-live="polite">Loading rows</span>}
+      {loading && <span className="table-sr-only" role="status" aria-live="polite">{copy.loading}</span>}
       {!loading && sortedRows.length > 0 && (
         <footer className="table-footer">
           <label className="table-page-size-label">
-            <span>Rows per page</span>
+            <span>{copy.rows}</span>
             <span className="table-page-size">
               <FormSelect
                 value={String(pageSize)}
@@ -268,9 +274,9 @@ export function Table({
               />
             </span>
           </label>
-          <span className="table-range" aria-live="polite">{rangeStart}–{rangeEnd} of {sortedRows.length}</span>
+          <span className="table-range" aria-live="polite">{copy.range(rangeStart, rangeEnd, sortedRows.length, locale)}</span>
           <div className="table-footer__pagination">
-            <Pagination page={currentPage} pageCount={pageCount} onPageChange={setPage} aria-label="Table pages" />
+            <Pagination page={currentPage} pageCount={pageCount} onPageChange={setPage} aria-label={copy.pages} />
           </div>
         </footer>
       )}

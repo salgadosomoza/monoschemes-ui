@@ -1,4 +1,4 @@
-import { useLabels, type Labels } from '../../localization/MonoSchemesProvider';
+import { useLabels, useLocale, type Labels } from '../../localization/MonoSchemesProvider';
 import { useId, useMemo, useRef, useState } from 'react';
 import type { ChangeEvent, FocusEvent, KeyboardEvent } from 'react';
 import { Icon } from '../Icon';
@@ -75,7 +75,7 @@ export function FormCombobox({
   query,
   onQueryChange,
   loading = false,
-  emptyText = (search) => `No matches for “${search}”`,
+  emptyText,
   disabled = false,
   error = false,
   label,
@@ -87,6 +87,7 @@ export function FormCombobox({
   'aria-label': ariaLabel,
 }: FormComboboxProps) {
   const copy = useLabels('formCombobox', labels);
+  const locale = useLocale();
   const placeholder = placeholderOverride ?? copy.search;
   const generatedId = useId();
   const id = providedId ?? generatedId;
@@ -239,14 +240,14 @@ export function FormCombobox({
             <li className="form-combobox__status" role="presentation"><Spinner size="small" showLabel={false} aria-hidden="true" />{copy.loading}</li>
           )}
           {filteredOptions.length === 0 && !loading && (
-            <li className="form-combobox__status" role="presentation">{emptyText(searchText)}</li>
+            <li className="form-combobox__status" role="presentation">{(emptyText ?? copy.empty)(searchText)}</li>
           )}
         </ul>
       )}
       <span className="form-combobox__live" aria-live="polite" aria-atomic="true">
         {open ? loading
-          ? `Loading results${filteredOptions.length ? `; showing ${filteredOptions.length} previous results` : ''}`
-          : `${filteredOptions.length} ${filteredOptions.length === 1 ? 'result' : 'results'}`
+          ? copy.updating(filteredOptions.length, locale)
+          : copy.results(filteredOptions.length, locale)
           : ''}
       </span>
       {helperText && <span className="form-combobox__helper" id={helperId}>{helperText}</span>}

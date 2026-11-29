@@ -1,5 +1,5 @@
 import { warnLegacyLabels } from '../../localization/warnLegacyLabels';
-import { useLabels, type Labels } from '../../localization/MonoSchemesProvider';
+import { useLabels, useLocale, type Labels } from '../../localization/MonoSchemesProvider';
 import { Button } from '../Button';
 import './Pagination.css';
 
@@ -10,9 +10,13 @@ export interface PaginationItemProps {
   state?: PaginationItemState;
   onClick?: () => void;
   ariaLabel?: string;
+  labels?: Partial<Labels['pagination']>;
 }
 
-export function PaginationItem({ label = '1', state = 'default', onClick, ariaLabel }: PaginationItemProps) {
+export function PaginationItem({ label = '1', state = 'default', onClick, ariaLabel, labels }: PaginationItemProps) {
+  const copy = useLabels('pagination', labels);
+  const locale = useLocale();
+  const page = Number(label);
   if (state === 'ellipsis') {
     return <span className="pagination-item pagination-item--ellipsis" aria-hidden="true">…</span>;
   }
@@ -23,7 +27,7 @@ export function PaginationItem({ label = '1', state = 'default', onClick, ariaLa
       type="button"
       data-state={state}
       aria-current={state === 'current' ? 'page' : undefined}
-      aria-label={ariaLabel ?? (state === 'current' ? 'Page ' + label + ', current page' : 'Go to page ' + label)}
+      aria-label={ariaLabel ?? (state === 'current' ? copy.current(page, locale, label) : copy.page(page, locale, label))}
       onClick={onClick}
     >
       {label}
@@ -87,6 +91,8 @@ export function Pagination({ labels,
   currentPageAriaLabel,
 }: PaginationProps) {
   const copy = useLabels('pagination', labels);
+  const locale = useLocale();
+  const format = new Intl.NumberFormat(locale);
   warnLegacyLabels('Pagination', { pageAriaLabel });
   const safePageCount = Math.max(1, Math.floor(pageCount));
   const currentPage = Math.min(Math.max(1, Math.floor(page)), safePageCount);
@@ -111,11 +117,11 @@ export function Pagination({ labels,
           : (
             <PaginationItem
               key={String(item) + '-' + index}
-              label={String(item)}
+              label={format.format(item)}
               state={item === currentPage ? 'current' : 'default'}
               ariaLabel={item === currentPage
-                ? labels?.current?.(item) ?? currentPageAriaLabel?.replace('{page}', String(item)) ?? copy.current(item)
-                : labels?.page?.(item) ?? pageAriaLabel?.replace('{page}', String(item)) ?? copy.page(item)}
+                ? labels?.current?.(item, locale) ?? currentPageAriaLabel?.replace('{page}', String(item)) ?? copy.current(item, locale)
+                : labels?.page?.(item, locale) ?? pageAriaLabel?.replace('{page}', String(item)) ?? copy.page(item, locale)}
               onClick={() => onPageChange(item)}
             />
           ))}

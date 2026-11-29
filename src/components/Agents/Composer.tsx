@@ -161,7 +161,7 @@ export function Composer({
         </div>
       )}
       {voiceActive && <p className="agent-composer__voice-note">{copy.voiceNote}</p>}
-      <span className="agent-composer__sr-only" role="status" aria-live="polite">{voiceActive ? 'Voice input active' : ''}</span>
+      <span className="agent-composer__sr-only" role="status" aria-live="polite">{voiceActive ? copy.voiceActive : ''}</span>
     </div>
   );
 }

@@ -1,3 +1,4 @@
+import { useLabels, type Labels } from '../../localization/MonoSchemesProvider';
 import type { ReactNode } from 'react';
 import { Text } from '../Text/Text';
 import type { TextStyle } from '../Text/Text';
@@ -8,6 +9,7 @@ export type LinkType = 'default' | 'icon';
 export type LinkSize = 'small' | 'medium' | 'large';
 
 export interface LinkProps {
+  labels?: Partial<Labels['action']>;
   /** Shows an icon after the label when type="icon". */
   type?: LinkType;
   /** Controls font size. */
@@ -32,16 +34,18 @@ const SIZE_TO_TEXT_STYLE: Record<LinkSize, TextStyle> = {
   large:  'body-1',
 };
 
-export function Link({
+export function Link({ labels,
   type = 'default',
   size = 'medium',
-  label = 'Link',
+  label: labelOverride,
   href,
   download,
   icon,
   onClick,
   target = '_self',
 }: LinkProps) {
+  const copy = useLabels('action', labels);
+  const label = labelOverride ?? copy.link;
   return (
     <a
       className="link"

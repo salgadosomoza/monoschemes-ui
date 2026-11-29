@@ -19,7 +19,7 @@ export interface ItemProps {
 }
 
 export function Item({
-  title = 'Section title',
+  title = '',
   children,
   defaultExpanded = false,
   expanded: controlledExpanded,

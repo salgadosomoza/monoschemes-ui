@@ -1,3 +1,4 @@
+import { useLabels, type Labels } from '../../localization/MonoSchemesProvider';
 import { useId, useState, createContext, useContext } from 'react';
 import '../../styles/selection-controls.css';
 
@@ -45,6 +46,7 @@ export function RadioGroup({ value: controlledValue, defaultValue = '', onChange
 // ─── FormRadio ───────────────────────────────────────
 
 export interface FormRadioProps {
+  labels?: Partial<Labels['selection']>;
   /** Shows a text label or icon slot alongside the control. */
   type?: FormRadioType;
   /** Controlled status (ignored when inside a RadioGroup). */
@@ -60,15 +62,17 @@ export interface FormRadioProps {
   error?: boolean;
 }
 
-export function FormRadio({
+export function FormRadio({ labels,
   type = 'label',
   status: controlledStatus,
-  label = 'Label',
+  label: labelOverride,
   value = '',
   onChange,
   disabled = false,
   error = false,
 }: FormRadioProps) {
+  const copy = useLabels('selection', labels);
+  const label = labelOverride ?? copy.label;
   const id = useId();
   const group = useContext(RadioGroupContext);
 

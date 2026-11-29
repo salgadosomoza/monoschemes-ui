@@ -1,4 +1,4 @@
-import { useLabels, type Labels } from '../../localization/MonoSchemesProvider';
+import { useLabels, useLocale, type Labels } from '../../localization/MonoSchemesProvider';
 import { useRef, useState } from 'react';
 import { Button } from '../Button';
 import { Tag } from '../Tag';
@@ -20,6 +20,8 @@ export interface GalleryProps {
 
 export function Gallery({ labels, images, layout = 'featured', showAll = true }: GalleryProps) {
   const copy = useLabels('gallery', labels);
+  const locale = useLocale();
+  const format = new Intl.NumberFormat(locale);
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const [mobileIndex, setMobileIndex] = useState(0);
   const visibleImages = images.slice(0, 3);
@@ -46,7 +48,7 @@ export function Gallery({ labels, images, layout = 'featured', showAll = true }:
               className="gallery__photo"
               type="button"
               key={`${image.src}-${index}`}
-              aria-label={copy.openPhoto(index + 1, images.length, image.alt)}
+              aria-label={copy.openPhoto(index + 1, images.length, image.alt, locale)}
               onClick={() => openViewer(index)}
               data-position={index === 0 ? 'featured' : 'secondary'}
             >
@@ -54,7 +56,7 @@ export function Gallery({ labels, images, layout = 'featured', showAll = true }:
             </button>
           ))}
           {showAll && images.length > 0 && (
-            <Button className="gallery__show-all" variant="secondary" size="sm" label={copy.viewAll(images.length)} onClick={() => openViewer(0)} />
+            <Button className="gallery__show-all" variant="secondary" size="sm" label={copy.viewAll(images.length, locale)} onClick={() => openViewer(0)} />
           )}
         </div>
 
@@ -72,12 +74,12 @@ export function Gallery({ labels, images, layout = 'featured', showAll = true }:
             <button
               className="gallery__photo gallery__photo--mobile"
               type="button"
-              aria-label={copy.openPhoto(mobileIndex + 1, images.length, currentMobileImage.alt)}
+              aria-label={copy.openPhoto(mobileIndex + 1, images.length, currentMobileImage.alt, locale)}
               onClick={() => openViewer(mobileIndex)}
             >
               <img src={currentMobileImage.src} alt={currentMobileImage.alt} />
             </button>
-            <span className="gallery__count"><Tag type="inverse" size="sm" label={`${mobileIndex + 1} / ${images.length}`} /></span>
+            <span className="gallery__count"><Tag type="inverse" size="sm" label={`${format.format(mobileIndex + 1)} / ${format.format(images.length)}`} /></span>
           </div>
         )}
       </div>

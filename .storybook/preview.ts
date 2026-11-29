@@ -1,11 +1,21 @@
 import type { Preview } from '@storybook/react-vite';
 import { createElement } from 'react';
+import { MonoSchemesProvider } from '../src/localization/MonoSchemesProvider';
 import '../src/styles/tokens.css';
 import '../src/components/Agents/Agents.css';
 import './storybook-base.css';
 
 const preview: Preview = {
   globalTypes: {
+    locale: {
+      name: 'Language',
+      description: 'Language of package-supplied labels',
+      toolbar: {
+        icon: 'globe',
+        items: [{ value: 'en', title: 'English' }, { value: 'es', title: 'Español' }],
+        dynamicTitle: true,
+      },
+    },
     theme: {
       name: 'Theme',
       description: 'Light or dark theme',
@@ -28,7 +38,7 @@ const preview: Preview = {
       return createElement(
         'div',
         { style: { backgroundColor: 'var(--color-bg-page)' } },
-        createElement(Story),
+        createElement(MonoSchemesProvider, { locale: context.globals.locale ?? 'en', children: createElement(Story) }),
       );
     },
   ],
@@ -82,6 +92,7 @@ const preview: Preview = {
   },
 
   initialGlobals: {
+    locale: 'en',
     theme: 'light',
     backgrounds: {
       value: 'page',

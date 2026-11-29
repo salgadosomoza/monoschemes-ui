@@ -1,4 +1,4 @@
-import { useLabels, type Labels } from '../../localization/MonoSchemesProvider';
+import { useLabels, useLocale, type Labels } from '../../localization/MonoSchemesProvider';
 import { Children, type ReactNode } from 'react';
 import { Text } from '../Text';
 import './SideNav.css';
@@ -27,10 +27,11 @@ export function SideNavItem({
   href,
   onClick,
 }: SideNavItemProps) {
+  const locale = useLocale();
   const content = (
     <>
       <span className="side-nav-item__label">{label}</span>
-      {showCount && count !== undefined && <span className="side-nav-item__count">{count}</span>}
+      {showCount && count !== undefined && <span className="side-nav-item__count">{typeof count === 'number' ? new Intl.NumberFormat(locale).format(count) : count}</span>}
     </>
   );
 
@@ -49,12 +50,12 @@ export function SideNavItem({
   );
 }
 
-export function SideNav({ labels, heading = 'Section', showHeading = true, children }: SideNavProps) {
+export function SideNav({ labels, heading, showHeading = true, children }: SideNavProps) {
   const copy = useLabels('sideNav', labels);
   const items = Children.toArray(children);
   return (
     <nav className="side-nav" aria-label={heading || copy.side}>
-      {showHeading && <Text className="side-nav__heading" style="h6" as="h2">{heading}</Text>}
+      {showHeading && heading && <Text className="side-nav__heading" style="h6" as="h2">{heading}</Text>}
       <ul className="side-nav__items">
         {items.map((item, index) => <li className="side-nav__list-item" key={index}>{item}</li>)}
       </ul>

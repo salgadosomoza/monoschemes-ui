@@ -24,7 +24,7 @@ export interface NavItemProps {
 
 export function NavItem({
   status = 'default',
-  label = 'About',
+  label = '',
   onClick,
   href,
   hasMenu = false,

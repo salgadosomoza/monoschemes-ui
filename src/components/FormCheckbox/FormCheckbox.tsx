@@ -1,3 +1,4 @@
+import { useLabels, type Labels } from '../../localization/MonoSchemesProvider';
 import { useRef, useEffect, useId, useState } from 'react';
 import '../../styles/selection-controls.css';
 
@@ -5,6 +6,7 @@ export type FormCheckboxType = 'label' | 'icon';
 export type FormCheckboxStatus = 'inactive' | 'active' | 'indeterminate' | 'indeterminated';
 
 export interface FormCheckboxProps {
+  labels?: Partial<Labels['selection']>;
   /** Shows a text label or icon slot alongside the control. */
   type?: FormCheckboxType;
   /** Controlled checked state. */
@@ -22,14 +24,16 @@ export interface FormCheckboxProps {
 declare const process: { env: { NODE_ENV?: string } } | undefined;
 let warnedAboutStatus = false;
 
-export function FormCheckbox({
+export function FormCheckbox({ labels,
   type = 'label',
   status: controlledStatus,
-  label = 'Label',
+  label: labelOverride,
   onChange,
   disabled = false,
   error = false,
 }: FormCheckboxProps) {
+  const copy = useLabels('selection', labels);
+  const label = labelOverride ?? copy.label;
   // useId for the input — used only for aria, NOT on <label htmlFor> to avoid
   // the double-click bug (input inside label + htmlFor = two click events).
   const id = useId();

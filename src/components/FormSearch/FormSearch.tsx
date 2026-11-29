@@ -1,8 +1,10 @@
+import { useLabels, type Labels } from '../../localization/MonoSchemesProvider';
 import { useId, useState } from 'react';
 import './FormSearch.css';
 import { Icon } from '../Icon';
 
 export interface FormSearchProps {
+  labels?: Partial<Labels['formSearch']>;
   /** Controlled value. */
   value?: string;
   /** Visible field label. When omitted, the placeholder is used as the accessible name. */
@@ -24,10 +26,11 @@ export interface FormSearchProps {
 }
 
 export function FormSearch({
+  labels,
   value: controlledValue,
   label,
   'aria-label': ariaLabel,
-  placeholder = 'Search',
+  placeholder: placeholderOverride,
   onChange,
   onSearch,
   disabled = false,
@@ -36,6 +39,8 @@ export function FormSearch({
   id: providedId,
   required = false,
 }: FormSearchProps) {
+  const copy = useLabels('formSearch', labels);
+  const placeholder = placeholderOverride ?? copy.placeholder;
   const generatedId = useId();
   const id = providedId ?? generatedId;
   const isControlled = controlledValue !== undefined;

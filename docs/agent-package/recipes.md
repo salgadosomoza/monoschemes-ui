@@ -320,4 +320,4 @@ Put `ThemeSwitcher` in the `AppHeader` actions slot. It applies the theme on the
 </MonoSchemesProvider>
 ```
 
-Use `MonoSchemesProvider locale` for the built-in component texts and locale formatting. Override a label in the provider for the whole app or supply a component's `labels` prop for a single instance.
+Wrap the app in `MonoSchemesProvider locale="es"` for Spanish component labels, accessible names, numbers and calendar dates. Text written by the app still comes from its own translations. Use `labels.en` and `labels.es` as starting points, set provider overrides for the whole app, or set a component's `labels` prop for one instance. Open Foundations / Languages to try the Spanish example.

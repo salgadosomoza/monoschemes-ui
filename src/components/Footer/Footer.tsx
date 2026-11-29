@@ -19,8 +19,8 @@ export interface FooterProps {
 export function Footer({
   labels,
   variant = 'default',
-  brandName = 'Brand',
-  brandDescription = 'One-line description of the product.',
+  brandName,
+  brandDescription,
   showBrand = true,
   columns,
   legal,
@@ -31,10 +31,10 @@ export function Footer({
   return (
     <footer className={['footer', className].filter(Boolean).join(' ')} data-variant={variant} aria-label={copy.footer}>
       {variant === 'default' && <div className="footer__top">
-        {showBrand && (
+        {showBrand && (brandName || brandDescription) && (
           <div className="footer__brand">
-            <Text as="p" style="subtitle-1" tone="default" fullWidth>{brandName}</Text>
-            <Text as="p" style="body-2" tone="secondary" fullWidth>{brandDescription}</Text>
+            {brandName && <Text as="p" style="subtitle-1" tone="default" fullWidth>{brandName}</Text>}
+            {brandDescription && <Text as="p" style="body-2" tone="secondary" fullWidth>{brandDescription}</Text>}
           </div>
         )}
         <div className="footer__columns">{columns}</div>

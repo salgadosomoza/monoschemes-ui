@@ -1,12 +1,15 @@
+import { useLabels, type Labels } from '../../localization/MonoSchemesProvider';
 import './FormColorField.css';
 
 export interface FormColorFieldProps {
+  labels?: Partial<Labels['formColorField']>;
   label: string;
   value: string;
   onChange: (value: string) => void;
 }
 
-export function FormColorField({ label, value, onChange }: FormColorFieldProps) {
+export function FormColorField({ label, value, onChange, labels }: FormColorFieldProps) {
+  const copy = useLabels('formColorField', labels);
   return (
     <div className="form-color-field">
       <span className="form-color-field__swatch" style={{ backgroundColor: value }}>
@@ -14,7 +17,7 @@ export function FormColorField({ label, value, onChange }: FormColorFieldProps) 
           className="form-color-field__input"
           type="color"
           value={value}
-          aria-label={'Choose ' + label + ' color'}
+          aria-label={copy.choose(label)}
           onChange={(event) => onChange(event.currentTarget.value)}
         />
       </span>

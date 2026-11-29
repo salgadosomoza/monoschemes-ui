@@ -1,7 +1,9 @@
+import { useLabels, type Labels } from '../../localization/MonoSchemesProvider';
 import { useId, useState } from 'react';
 import './FormTextarea.css';
 
 export interface FormTextareaProps {
+  labels?: Partial<Labels['formTextarea']>;
   /** Controlled value. */
   value?: string;
   /** Placeholder text. */
@@ -25,8 +27,9 @@ export interface FormTextareaProps {
 }
 
 export function FormTextarea({
+  labels,
   value: controlledValue,
-  placeholder = 'Text',
+  placeholder,
   onChange,
   rows = 4,
   disabled = false,
@@ -38,6 +41,7 @@ export function FormTextarea({
   id: providedId,
   required = false,
 }: FormTextareaProps) {
+  const copy = useLabels('formTextarea', labels);
   const generatedId = useId();
   const id = providedId ?? generatedId;
   const isControlled = controlledValue !== undefined;
@@ -62,7 +66,7 @@ export function FormTextarea({
         autoComplete={autoComplete}
         required={required}
         className={['form-textarea-field', error ? 'form-textarea-field--error' : ''].filter(Boolean).join(' ')}
-        placeholder={placeholder}
+        placeholder={placeholder ?? copy.placeholder}
         value={value}
         rows={rows}
         disabled={disabled}
