@@ -1,3 +1,4 @@
+import { useLabels, type Labels } from '../../localization/MonoSchemesProvider';
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { Button } from '../Button';
 import { Kbd } from '../Kbd';
@@ -10,6 +11,7 @@ export interface ComposerAttachment {
 }
 
 export interface ComposerProps {
+  labels?: Partial<Labels['composer']>;
   value?: string;
   defaultValue?: string;
   onChange?: (value: string) => void;
@@ -31,6 +33,7 @@ export interface ComposerProps {
 }
 
 export function Composer({
+  labels,
   value: controlledValue,
   defaultValue = '',
   onChange,
@@ -46,10 +49,11 @@ export function Composer({
   attachments = [],
   onRemoveAttachment,
   onEditLast,
-  placeholder = 'Ask anything…',
+  placeholder,
   showHint = true,
   className,
 }: ComposerProps) {
+  const copy = useLabels('composer', labels);
   const isControlled = controlledValue !== undefined;
   const [internalValue, setInternalValue] = useState(defaultValue);
   const [focused, setFocused] = useState(false);
@@ -106,8 +110,8 @@ export function Composer({
           <div className="agent-composer__voice" aria-live="off">
             <AgentMark state="listening" size="md" level={level} />
             <div className="agent-composer__voice-text">
-              <span className="agent-composer__voice-hint">Listening… speak normally</span>
-              <span className="agent-composer__transcript" aria-label="Live transcription">{transcript}</span>
+              <span className="agent-composer__voice-hint">{copy.listening}</span>
+              <span className="agent-composer__transcript" aria-label={copy.transcription}>{transcript}</span>
             </div>
           </div>
         ) : (
@@ -115,8 +119,8 @@ export function Composer({
             ref={textareaRef}
             className="agent-composer__textarea"
             value={value}
-            placeholder={busy ? 'Agent is answering…' : placeholder}
-            aria-label="Message the agent"
+            placeholder={busy ? copy.busy : placeholder ?? copy.placeholder}
+            aria-label={copy.message}
             disabled={busy}
             rows={1}
             onChange={(event) => updateValue(event.target.value)}
@@ -130,33 +134,33 @@ export function Composer({
             {attachments.map((attachment) => (
               <span className="agent-composer__attachment" key={attachment.id}>
                 <Tag type="subtle" size="sm" label={attachment.name} />
-                {onRemoveAttachment && <Button variant="tertiary" size="sm" iconOnly label={`Remove ${attachment.name}`} iconLeft="x" onClick={() => onRemoveAttachment(attachment.id)} />}
+                {onRemoveAttachment && <Button variant="tertiary" size="sm" iconOnly label={copy.remove(attachment.name)} iconLeft="x" onClick={() => onRemoveAttachment(attachment.id)} />}
               </span>
             ))}
           </div>
         )}
         <div className="agent-composer__toolbar">
-          {!voiceActive && <Button variant="tertiary" size="md" iconOnly label="Attach file" iconLeft="paperclip" onClick={onAttach} />}
+          {!voiceActive && <Button variant="tertiary" size="md" iconOnly label={copy.attach} iconLeft="paperclip" onClick={onAttach} />}
           <span className="agent-composer__spacer" />
           {voiceActive ? (
-            <Button variant="tertiary" size="sm" label="End voice" iconLeft="x" aria-pressed={voiceActive} onClick={toggleVoice} />
+            <Button variant="tertiary" size="sm" label={copy.endVoice} iconLeft="x" aria-pressed={voiceActive} onClick={toggleVoice} />
           ) : (
-            <Button variant="secondary" size="md" iconOnly label="Start voice input" iconLeft="microphone" aria-pressed={voiceActive} onClick={toggleVoice} />
+            <Button variant="secondary" size="md" iconOnly label={copy.startVoice} iconLeft="microphone" aria-pressed={voiceActive} onClick={toggleVoice} />
           )}
           {busy ? (
-            <Button variant="primary" size="md" iconOnly label="Stop generating" iconLeft="player-stop" onClick={onStop} />
+            <Button variant="primary" size="md" iconOnly label={copy.stop} iconLeft="player-stop" onClick={onStop} />
           ) : !voiceActive && (
-            <Button variant="primary" size="md" iconOnly label="Send message" iconLeft="arrow-up" disabled={!value.trim()} onClick={send} />
+            <Button variant="primary" size="md" iconOnly label={copy.send} iconLeft="arrow-up" disabled={!value.trim()} onClick={send} />
           )}
         </div>
       </div>
       {showHint && !voiceActive && (
         <div className="agent-composer__hint">
-          <Kbd size="sm">Enter</Kbd><span>to send ·</span><Kbd size="sm">Shift</Kbd><span>+</span><Kbd size="sm">Enter</Kbd><span>for a new line</span>
-          {busy && <><Kbd size="sm">Esc</Kbd><span>to stop</span></>}
+          <Kbd size="sm">Enter</Kbd><span>{copy.sendHint}</span><Kbd size="sm">Shift</Kbd><span>+</span><Kbd size="sm">Enter</Kbd><span>{copy.lineHint}</span>
+          {busy && <><Kbd size="sm">Esc</Kbd><span>{copy.stopHint}</span></>}
         </div>
       )}
-      {voiceActive && <p className="agent-composer__voice-note">Voice stays on until you end it. Everything you say is written in the thread.</p>}
+      {voiceActive && <p className="agent-composer__voice-note">{copy.voiceNote}</p>}
       <span className="agent-composer__sr-only" role="status" aria-live="polite">{voiceActive ? 'Voice input active' : ''}</span>
     </div>
   );
