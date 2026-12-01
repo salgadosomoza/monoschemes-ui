@@ -41,11 +41,11 @@ Referencias: [Roadmap FigJam](https://www.figma.com/board/5e0OseT7Eu8XjlEtpJofVx
 | Hecho | Recetas y DescriptionList | Las siete recetas y DescriptionList están integrados; la receta de dashboard usa búsqueda, selección y paginación de Table. Detail incluye Map y dirección en el bloque Location (#43). | Mantener los ejemplos alineados con futuras APIs. |
 | Hecho | Foundations T-04 y T-05 (#49) | Separadores con borde suave, bordes y foco de controles con contraste y alturas de línea en múltiplos de 4 px. | Mantener los tokens CSS y JSON alineados con Figma. |
 | Hecho | Descargas con Link (#44) | Link admite `href` y `download` para descargas nativas. | Adoptar el enlace de descarga del CV cuando la web actualice el paquete. |
-| Hecho | Plantilla de arranque Vite | PR #14 integrada; la dependencia y su lockfile apuntan a `@monoschemes/ui` 0.8.0. Usa `DescriptionList` y la escala adaptable de `Text`. | Mantener la versión de la plantilla alineada con cada release. |
+| Hecho | Plantilla de arranque Vite | PR #14 integrada; la dependencia y su lockfile apuntan a `@monoschemes/ui` 0.9.0. Usa `DescriptionList` y la escala adaptable de `Text`. | Mantener la versión de la plantilla alineada con cada release. |
 | Hecho | Verificación automática de tokens y contrato | `npm run check:design-system` valida referencias a primitivos y tokens CSS, y estructura básica del contrato sin pretender comparar datos con Figma. CI corre lint, tipos, tests, builds, `check:dist`, smoke test y esta validación en PR y push a `main`. | Ampliar solo ante una regla concreta y verificable; Figma y accesibilidad visual siguen requiriendo revisión explícita. |
 | Hecho | [Storybook público](https://monoschemes.salgadosomoza.com/) (#45) | Workers Builds sirve Storybook y /llms.txt. Start here, metadatos de marca y cuatro Docs incorporados en #54. | Ampliar las Docs con ejemplos y pautas de uso. Agents incorpora los seis marcos de Figma en ocho páginas de Docs (#64). |
 | Bloqueado | Code Connect (#69) | La API rechazó la conexión de Button en el plan Professional y solicitó Organization o Enterprise. Las historias y el contrato conservan los enlaces de Figma. | Repetir una conexión simple si cambia el plan o Figma anuncia soporte para Professional. |
-| Hecho | Ajustes de R5 (#70–#78) | Logo compacto, tonos de Text, campos fluidos, Rating, Map, FeatureCard, Stat, Stepper y selector de tema integrados. La plantilla Vite usa 0.8.0. | Mantener los ejemplos alineados con el paquete. |
+| Hecho | Ajustes de R5 (#70–#78) | Logo compacto, tonos de Text, campos fluidos, Rating, Map, FeatureCard, Stat, Stepper y selector de tema integrados. La plantilla Vite usa 0.9.0. | Mantener los ejemplos alineados con el paquete. |
 | Hecho | Localización (#71) | Packs en/es, etiquetas visibles y accesibles, formatos regionales, avisos de props antiguas y selector de idioma en Storybook. | Traducir los textos propios de cada aplicación y mantener la cobertura de los componentes al añadir nuevas cadenas. |
 | Hecho | Preparación de Search Console (#84) | Archivo de verificación, robots.txt, sitemap y metadatos publicados. | Confirmar la propiedad y enviar el sitemap en Search Console desde la cuenta del propietario. |
 | Hecho | Backlog de diseño desde las pruebas con agentes (#27) | Las prioridades quedaron ordenadas aquí y divididas en tareas diseñadas independientes. | Activar cada punto solo cuando exista un diseño verificable. |
@@ -54,7 +54,7 @@ Referencias: [Roadmap FigJam](https://www.figma.com/board/5e0OseT7Eu8XjlEtpJofVx
 
 | Hecho | Formas de Checkbox, Radio y Toggle (#86) | Formas propias, error accesible, estados alineados y comprobación en colores forzados. | Migrar el alias deprecado a `indeterminate`. |
 
-| En curso | Publicación 0.9.0 | Incluye los controles de selección (#89), la localización completa (#85, #90) y las historias de Patterns (#83). Preparada por Claude a petición de Carlos mientras Codex no tiene créditos. | Comprobar que el workflow publica 0.9.0 como `latest` y actualizar la plantilla Vite a ^0.9.0. |
+| Hecho | Publicación 0.9.0 | Publicada como `latest`. Incluye los controles de selección (#89), la localización completa (#85, #90) y las historias de Patterns (#83). | Mantener la plantilla alineada con cada release. |
 
 ## Diseño y sistema de componentes
 
