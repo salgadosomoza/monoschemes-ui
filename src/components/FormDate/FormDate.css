@@ -15,3 +15,5 @@
 @starting-style { .form-date-popover[data-state="open"] { opacity:0;transform:translateY(calc(-1 * var(--motion-distance-sm))); } }
 .form-date-popover[data-placement="bottom"] { top:calc(100% + 2px); }
 .form-date-popover[data-placement="top"] { top:auto;bottom:42px; }
+
+.form-date[data-range] .form-date-popover { max-width: calc(100vw - 32px); overflow-x: auto; }

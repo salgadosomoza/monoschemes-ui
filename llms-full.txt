@@ -762,11 +762,12 @@ Accessibility: Input combobox retains focus, announces result counts, and expose
 ### Form/Date
 
 - React: `FormDate`
-- Use for: Entering a single date in a form, with a calendar overlay.
+- Use for: Entering a single date in a form, with a calendar overlay. Pick a single date or a start–end range (type="date-range").
 - Docs: https://monoschemes.salgadosomoza.com/?path=/docs/forms-date--docs
 - Figma node: 1441:422
 
 Props:
+- type (enum: "date", "date-range", default "date")
 - value (string)
 - onChange (event)
 - min (string)

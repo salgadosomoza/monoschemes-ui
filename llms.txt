@@ -80,7 +80,7 @@
 | Form/Checkbox | `FormCheckbox` | Choosing zero, one or several options, consent, and row selection in tables. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/forms-checkbox--docs) |
 | Form/Color field | `FormColorField` | Showing and editing a color chosen by the user; not for theme colors. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/forms-color-field--docs) |
 | Form/Combobox | `FormCombobox` | A searchable single-choice field, including long or asynchronously loaded option lists. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/forms-combobox--docs) |
-| Form/Date | `FormDate` | Entering a single date in a form, with a calendar overlay. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/forms-date--docs) |
+| Form/Date | `FormDate` | Entering a single date in a form, with a calendar overlay. Pick a single date or a start–end range (type="date-range"). | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/forms-date--docs) |
 | Calendar | `Calendar` | Choosing a date or a date range inline, such as availability or check-in and check-out. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/forms-date-picker--docs) |
 | Form/FileUpload | `FormFileUpload` | Attaching files with a button or a drop area; state the accepted formats and size limit in the helper text. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/forms-file-upload--docs) |
 | Form/Input | `FormInput` | A labeled single-line text, email, telephone, URL or search field. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/forms-input--docs) |
