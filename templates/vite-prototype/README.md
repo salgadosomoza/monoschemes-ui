@@ -35,3 +35,5 @@ npm run preview
 ## Notes for agents
 
 The example screen is disposable. Read `AGENTS.md`, check the installed declarations for the actual API, and adapt the layout to the brief. Use package components for interface elements and local CSS only for application-level layout.
+
+6. Before delivering, run `npx monoschemes check src` and fix every error. Warnings point to principle breaks (one primary action per view, square corners, no nested inverse zones); fix them unless the brief asks otherwise.

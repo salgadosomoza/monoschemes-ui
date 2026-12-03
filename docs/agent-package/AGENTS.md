@@ -14,6 +14,7 @@ These instructions are for agents building a consumer application with the insta
 
 4. Load Inter and JetBrains Mono in the application. The package does not bundle fonts.
 5. Build the screen with the closest exported components. Use application CSS for layout and semantic tokens for any necessary layout styling.
+6. Before delivering, run `npx monoschemes check src` and fix every error. Warnings point to principle breaks (one primary action per view, square corners, no nested inverse zones); fix them unless the brief asks otherwise.
 
 For a new React + TypeScript prototype, start from the [Vite prototype template](../../templates/vite-prototype/README.md) instead of rebuilding the package setup:
 

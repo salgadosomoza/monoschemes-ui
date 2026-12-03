@@ -24,6 +24,7 @@
   },
   "private": false,
   "type": "module",
+  "bin": { "monoschemes": "./bin/monoschemes.mjs" },
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -39,6 +40,7 @@
   },
   "files": [
     "dist",
+    "bin",
     "README.md",
     "CHANGELOG.md",
     "LICENSE",

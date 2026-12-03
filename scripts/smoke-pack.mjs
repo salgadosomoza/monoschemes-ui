@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { mkdtemp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { cp, mkdtemp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -28,6 +28,9 @@ try {
   await writeFile(join(app, 'vite.config.js'), `import { defineConfig } from 'vite';\nimport react from '@vitejs/plugin-react';\nexport default defineConfig({ plugins: [react()] });`);
   execFileSync('npm', ['install', '--no-audit', '--no-fund'], { cwd: app, stdio: 'inherit' });
   execFileSync('npm', ['run', 'build'], { cwd: app, stdio: 'inherit' });
+  const template = join(temp, 'template');
+  await cp(join(root, 'templates/vite-prototype/src'), join(template, 'src'), { recursive: true });
+  execFileSync('npm', ['exec', '--offline', '--', 'monoschemes', 'check', join(template, 'src')], { cwd: app, stdio: 'inherit' });
   console.log(`Package smoke test passed for ${filename}.`);
 } finally {
   await rm(temp, { recursive: true, force: true });
