@@ -80,6 +80,20 @@
       },
       "useFor": "A person or account represented by a photo, initials or a system icon."
     },
+    "PageHeader": {
+      "react": "PageHeader",
+      "figmaNode": "3118:1912",
+      "storybook": "navigation-pageheader--docs",
+      "useFor": "The top of an app page: breadcrumb, title, optional subtitle, then status and actions in one row. Only the subtitle goes below the title; keep to two visible actions.",
+      "props": {
+        "title": { "type": "string", "required": true },
+        "subtitle": { "type": "string" },
+        "breadcrumb": { "type": "BreadcrumbItem[]" },
+        "meta": { "type": "slot" },
+        "actions": { "type": "slot" },
+        "headingLevel": { "type": "enum", "values": [1, 2], "default": 1 }
+      }
+    },
     "AppHeader": {
       "react": "AppHeader",
       "useFor": "The top bar of an app or site with logo, title, main navigation and actions; use App header/Tablet below 1024 px.",

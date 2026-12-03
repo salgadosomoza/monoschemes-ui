@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Added `PageHeader`: breadcrumb, title, optional subtitle, and a row for meta and actions.
 - Added `Stack` and `Inline` layout components with token-based `gap`.
 - `Grid` `gap` accepts the same tokens; free CSS values are deprecated.
 
