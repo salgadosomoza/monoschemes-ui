@@ -56,6 +56,8 @@ Referencias: [Roadmap FigJam](https://www.figma.com/board/5e0OseT7Eu8XjlEtpJofVx
 
 | Hecho | Publicación 0.9.0 | Publicada como `latest`. Incluye los controles de selección (#89), la localización completa (#85, #90) y las historias de Patterns (#83). | Mantener la plantilla alineada con cada release. |
 | Hecho | Revisión de 0.9.0 (#97–#100) | Publicada en 0.9.1. | |
+| Hecho | Herramientas para agentes (#102–#105) | Referencias generadas desde el contrato, finder en la skill, manifiestos de Storybook y comando `monoschemes check`. | Actualizar las referencias al cambiar el contrato. |
+| Hecho | Composición con Stack e Inline (#112) | Layout con espaciado por tokens y ejemplos de Patterns migrados. Grid admite los mismos tokens. | Migrar la plantilla Vite por separado. |
 
 ## Diseño y sistema de componentes
 

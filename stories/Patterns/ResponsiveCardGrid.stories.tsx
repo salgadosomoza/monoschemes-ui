@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { AppHeader, Container, FeatureCard, Grid, Text } from '../../src/components';
+import { AppHeader, Container, FeatureCard, Grid, Text, Stack } from '../../src/components';
 import type { FeatureCardProps } from '../../src/components';
 import { desktopViewport, mobileViewport, potteryParameters } from './recipe';
 import './recipe-layout.css';
@@ -27,13 +27,15 @@ function StudioGuides() {
     <>
       <AppHeader logo={{ type: 'text', label: 'Studio' }} />
       <Container className="recipe-body">
-        <div className="pottery-heading">
-          <Text as="h1" style="h3" className="recipe-page-title">Studio guides</Text>
-          <Text tone="secondary">Short guides for every stage, from raw clay to the kiln.</Text>
-        </div>
-        <Grid minItemWidth="240px" className="pottery-grid">
-          {guides.map(guide => <FeatureCard key={guide.title} {...guide} />)}
-        </Grid>
+        <Stack gap="lg">
+          <Stack gap="xs">
+            <Text as="h1" style="h3" className="recipe-page-title">Studio guides</Text>
+            <Text tone="secondary">Short guides for every stage, from raw clay to the kiln.</Text>
+          </Stack>
+          <Grid minItemWidth="240px" className="pottery-grid">
+            {guides.map(guide => <FeatureCard key={guide.title} {...guide} />)}
+          </Grid>
+        </Stack>
       </Container>
     </>
   );

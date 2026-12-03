@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { AppHeader, Button, Container, FormMultiSelect, FormSelect, SideNav, SideNavItem, Stat, Table, Text } from '../../src/components';
+import { AppHeader, Button, Container, FormMultiSelect, FormSelect, SideNav, SideNavItem, Stat, Table, Text, Stack } from '../../src/components';
 import type { TableColumn, TableRowKey } from '../../src/components';
 import { desktopViewport, mobileViewport, potteryParameters } from './recipe';
 import './recipe-layout.css';
@@ -78,22 +78,24 @@ function Dashboard({ compact = false }: { compact?: boolean }) {
       <Container className="pottery-dashboard">
         <aside><WorkshopNav /></aside>
         <main className="recipe-body" id="workshops">
-          <Text as="h1" style="h3" className="recipe-page-title">Workshops</Text>
-          <div className="pottery-dashboard__filters">
-            <FormMultiSelect label="Technique" placeholder="All techniques" value={techniques} options={toOptions(workshops.map(row => row.technique))} onChange={setTechniques} />
-            <FormMultiSelect label="Level" placeholder="All levels" value={levels} options={toOptions(workshops.map(row => row.level))} onChange={setLevels} />
-            <FormSelect label="Period" value={period} options={toOptions(['All dates', 'This month', 'Next month'])} onChange={setPeriod} />
-            <Button label="Clear filters" variant="tertiary" onClick={() => {
-              setTechniques([]);
-              setLevels([]);
-              setPeriod('All dates');
-            }} />
-          </div>
-          <div className="pottery-dashboard__stats">
-            {stats.map(stat => <Stat key={stat.label} {...stat} size={compact ? 'sm' : 'md'} />)}
-          </div>
-          <Table aria-label="Workshops" columns={columns} data={filtered} selectable getRowKey={row => Number(row.id)}
-            selectedKeys={selected.filter(key => filtered.some(row => row.id === key))} onSelectionChange={setSelected} pageSize={10} />
+          <Stack gap="lg">
+            <Text as="h1" style="h3" className="recipe-page-title">Workshops</Text>
+            <div className="pottery-dashboard__filters">
+              <FormMultiSelect label="Technique" placeholder="All techniques" value={techniques} options={toOptions(workshops.map(row => row.technique))} onChange={setTechniques} />
+              <FormMultiSelect label="Level" placeholder="All levels" value={levels} options={toOptions(workshops.map(row => row.level))} onChange={setLevels} />
+              <FormSelect label="Period" value={period} options={toOptions(['All dates', 'This month', 'Next month'])} onChange={setPeriod} />
+              <Button label="Clear filters" variant="tertiary" onClick={() => {
+                setTechniques([]);
+                setLevels([]);
+                setPeriod('All dates');
+              }} />
+            </div>
+            <div className="pottery-dashboard__stats">
+              {stats.map(stat => <Stat key={stat.label} {...stat} size={compact ? 'sm' : 'md'} />)}
+            </div>
+            <Table aria-label="Workshops" columns={columns} data={filtered} selectable getRowKey={row => Number(row.id)}
+              selectedKeys={selected.filter(key => filtered.some(row => row.id === key))} onSelectionChange={setSelected} pageSize={10} />
+          </Stack>
         </main>
       </Container>
     </>

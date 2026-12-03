@@ -1,0 +1,17 @@
+.layout-stack {
+  display: flex;
+  flex-direction: column;
+}
+
+:is(ul, ol).layout-reset {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+fieldset.layout-reset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-inline-size: 0;
+}

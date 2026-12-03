@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { AppHeader, Button, FormCheckbox, FormInput, FormPassword, InlineNotification, Link, Text } from '../../src/components';
+import { AppHeader, Button, FormCheckbox, FormInput, FormPassword, InlineNotification, Link, Text, Inline, Stack } from '../../src/components';
 import { desktopViewport, mobileViewport, potteryParameters } from './recipe';
 import './pottery.css';
 
@@ -16,24 +16,24 @@ function Login({ initialError = false }: { initialError?: boolean }) {
     <div className="pottery-login">
       <AppHeader hasNav={false} hasActions={false} logo={{ type: 'text', label: 'Atelier' }} />
       <main>
-        <form className="pottery-login__form" onSubmit={event => {
+        <Stack as="form" gap="lg" className="pottery-login__form" onSubmit={event => {
           event.preventDefault();
           setFailed(true);
         }}>
-          <div className="pottery-heading">
+          <Stack gap="xs">
             <Text as="h1" style="h4">Sign in</Text>
             <Text tone="secondary">Welcome back. Use the email of your workspace.</Text>
-          </div>
+          </Stack>
           {failed && <InlineNotification type="error" message="The email or password is incorrect. Try again or reset your password." />}
           <FormInput label="Email" inputType="email" autoComplete="username" required value={email} onChange={setEmail} />
           <FormPassword label="Password" autoComplete="current-password" required />
-          <div className="pottery-login__options">
+          <Inline justify="between" wrap={false}>
             <FormCheckbox label="Remember me" />
             <Link href="#reset-password" label="Forgot password?" />
-          </div>
+          </Inline>
           <Button type="submit" label="Sign in" />
           <Text as="p" style="body-2" tone="secondary">No account yet? <Link href="#create-account" label="Create one" /></Text>
-        </form>
+        </Stack>
       </main>
     </div>
   );

@@ -1003,6 +1003,9 @@ Props:
 - Docs: https://monoschemes.salgadosomoza.com/?path=/docs/foundations-grid--docs
 - Figma node: 2701:3632
 
+Props:
+- gap (Gap: "xs", "sm", "md", "lg", "xl"): Free CSS values are deprecated.
+
 ### Icon
 
 - React: `Icon`
@@ -1140,6 +1143,34 @@ Parts:
 - Footer/Column (`FooterColumn`)
   - heading (string)
   - children (slot)
+
+### Inline
+
+- React: `Inline`
+- Use for: Components in a row: action buttons, a title with an action, tags. Wraps, and can stack below 768 px with stackBelow.
+- Docs: https://monoschemes.salgadosomoza.com/?path=/docs/layout-inline--docs
+- Figma node: 3092:457
+
+Props:
+- gap (enum: "xs", "sm", "md", "lg", "xl", default "md")
+- align (enum: "start", "center", "end", "baseline", default "center")
+- justify (enum: "start", "center", "end", "between", default "start")
+- wrap (boolean, default true)
+- stackBelow (enum: 768, 1024)
+- reverse (boolean, default false)
+- as (enum: "div", "ul", "ol", "li", "section", "form", "fieldset", "nav", default "div")
+
+### Stack
+
+- React: `Stack`
+- Use for: Vertical spacing between components: form fields, a title and its description, page sections. Use Inline for rows and Grid for aligned columns.
+- Docs: https://monoschemes.salgadosomoza.com/?path=/docs/layout-stack--docs
+- Figma node: 3092:457
+
+Props:
+- gap (enum: "xs", "sm", "md", "lg", "xl", default "md")
+- align (enum: "start", "center", "end", "stretch", default "stretch")
+- as (enum: "div", "ul", "ol", "li", "section", "form", "fieldset", "nav", default "div")
 
 ### AppHeader
 

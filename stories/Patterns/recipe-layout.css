@@ -1,7 +1,5 @@
 .recipe-body {
-  display: grid;
   padding-block: var(--spacing-xl);
-  gap: var(--spacing-lg);
 }
 
 .recipe-body--form { max-inline-size: 720px; }
@@ -14,21 +12,10 @@
   gap: var(--spacing-lg);
 }
 
-.recipe-detail__metrics,
-.recipe-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: end;
-  gap: var(--gap-md);
-}
-
 .recipe-detail__map { position: relative; }
 .recipe-detail__map > .map-marker { position: absolute; inset: 50% auto auto 50%; transform: translate(-50%, -50%); }
 .recipe-detail__metrics .stat { flex: 0 0 auto; }
 .recipe-actions > :first-child { margin-inline-end: auto; }
-.recipe-fields { display: flex; flex-wrap: wrap; gap: var(--gap-md); }
-.recipe-form__content { display: grid; gap: var(--gap-lg); }
-.recipe-skeleton { display: grid; gap: var(--gap-md); }
 
 @media (min-width: 768px) {
   .recipe-detail { grid-template-columns: minmax(0, 1fr) minmax(200px, 320px); }

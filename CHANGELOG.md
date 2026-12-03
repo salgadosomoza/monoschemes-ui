@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Added `Stack` and `Inline` layout components with token-based `gap`.
+- `Grid` `gap` accepts the same tokens; free CSS values are deprecated.
+
 ## 0.9.1 — 2026-12-03
 
 - Render the Stat value as text instead of a heading, so dashboards keep a clean heading outline.

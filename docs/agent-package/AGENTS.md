@@ -34,6 +34,10 @@ npm run dev
 - Use the package's semantic color properties such as `--color-bg-page`, `--color-bg-surface`, `--color-text-primary`, `--color-text-secondary`, `--color-text-strong`, `--color-border-default`, `--color-border-strong`, and `--color-border-focused`. Use default borders for separators and decorative outlines, strong borders for controls, and focused borders for focus indicators. Check the installed stylesheet for the full list.
 - Do not add component colors as hex, RGB, or copied local token definitions.
 
+## Layout
+
+Use `Stack` for elements one below the other, `Inline` for elements in a row, `Grid` for columns that align across rows, and `Container` for page width and margins. Set spacing with `gap` (`xs`, `sm`, `md`, `lg`, `xl`), never with raw values. Write CSS only for layouts these cannot express.
+
 ## MonoSchemes geometry and layout
 
 - Let content carry visual emphasis. Use spacing, typography, and one-pixel dividers to structure the page.

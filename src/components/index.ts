@@ -72,3 +72,5 @@ export * from './Container';
 export * from './Prose';
 export * from './CookieConsent';
 export * from './ThemeSwitcher';
+export * from './Stack';
+export * from './Inline';

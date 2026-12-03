@@ -772,11 +772,37 @@
         "size": { "type": "variant", "values": ["default", "full"], "default": "default" }
       }
     },
+    "Stack": {
+      "react": "Stack",
+      "figmaNode": "3092:457",
+      "useFor": "Vertical spacing between components: form fields, a title and its description, page sections. Use Inline for rows and Grid for aligned columns.",
+      "storybook": "layout-stack--docs",
+      "props": {
+        "gap": { "type": "enum", "values": ["xs", "sm", "md", "lg", "xl"], "default": "md" },
+        "align": { "type": "enum", "values": ["start", "center", "end", "stretch"], "default": "stretch" },
+        "as": { "type": "enum", "values": ["div", "ul", "ol", "li", "section", "form", "fieldset", "nav"], "default": "div" }
+      }
+    },
+    "Inline": {
+      "react": "Inline",
+      "figmaNode": "3092:457",
+      "useFor": "Components in a row: action buttons, a title with an action, tags. Wraps, and can stack below 768 px with stackBelow.",
+      "storybook": "layout-inline--docs",
+      "props": {
+        "gap": { "type": "enum", "values": ["xs", "sm", "md", "lg", "xl"], "default": "md" },
+        "align": { "type": "enum", "values": ["start", "center", "end", "baseline"], "default": "center" },
+        "justify": { "type": "enum", "values": ["start", "center", "end", "between"], "default": "start" },
+        "wrap": { "type": "boolean", "default": true },
+        "stackBelow": { "type": "enum", "values": [768, 1024] },
+        "reverse": { "type": "boolean", "default": false },
+        "as": { "type": "enum", "values": ["div", "ul", "ol", "li", "section", "form", "fieldset", "nav"], "default": "div" }
+      }
+    },
     "Grid": {
       "react": "Grid",
       "storybook": "foundations-grid--docs",
       "figmaNode": "2701:3632",
-      "props": {},
+      "props": { "gap": { "type": "Gap", "values": ["xs", "sm", "md", "lg", "xl"], "description": "Free CSS values are deprecated." } },
       "useFor": "Responsive 4/8/12-column layout or auto-fill cards with minItemWidth. GridItem supports responsive spans."
     },
     "CookieBanner": {
