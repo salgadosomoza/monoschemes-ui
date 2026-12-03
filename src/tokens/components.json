@@ -1,12 +1,18 @@
 {
   "components": {
     "Accordion": {
+      "react": "Accordion",
+      "useFor": "Collapsible sections for FAQs, settings groups and other long, scannable content; not for primary content.",
+      "storybook": "layout-accordion--docs",
       "figmaNode": "1903:440",
       "props": {
         "children": { "type": "slot" }
       }
     },
     "Accordion/Header": {
+      "react": "AccordionHeader",
+      "subcomponentOf": "Accordion",
+      "storybook": "layout-accordion-header--docs",
       "figmaNode": "1684:482",
       "props": {
         "expanded": { "type": "boolean", "default": false },
@@ -17,6 +23,9 @@
       }
     },
     "Accordion/Item": {
+      "react": "AccordionItem",
+      "subcomponentOf": "Accordion",
+      "storybook": "layout-accordion-item--docs",
       "figmaNode": "1690:480",
       "props": {
         "title": { "type": "string", "default": "Section title" },
@@ -33,6 +42,9 @@
       }
     },
     "Accordion/Panel": {
+      "react": "AccordionPanel",
+      "subcomponentOf": "Accordion",
+      "storybook": "layout-accordion-panel--docs",
       "figmaNode": "1687:461",
       "props": {
         "expanded": { "type": "boolean", "default": false },
@@ -40,6 +52,8 @@
       }
     },
     "Avatar": {
+      "react": "Avatar",
+      "storybook": "data-display-avatar--docs",
       "figmaNode": "2:35",
       "props": {
         "type": {
@@ -67,6 +81,9 @@
       "useFor": "A person or account represented by a photo, initials or a system icon."
     },
     "AppHeader": {
+      "react": "AppHeader",
+      "useFor": "The top bar of an app or site with logo, title, main navigation and actions; use App header/Tablet below 1024 px.",
+      "storybook": "navigation-app-header--docs",
       "figmaNode": "2:45",
       "props": {
         "hasLogo": { "type": "boolean", "default": true },
@@ -93,12 +110,16 @@
       }
     },
     "App header/Tablet": {
+      "subcomponentOf": "AppHeader",
+      "storybook": "navigation-app-header--docs",
       "figmaNode": "2420:1013",
       "props": {
         "menu": { "type": "variant", "values": ["closed", "open"], "default": "closed" }
       }
     },
     "Agent/Mark": {
+      "react": "AgentMark",
+      "storybook": "agents-agent-mark--docs",
       "figmaNode": "2790:123",
       "useFor": "A compact visual identity and activity indicator for an AI agent; it is decorative and should be paired with a text status when the state matters.",
       "props": {
@@ -108,6 +129,8 @@
       }
     },
     "Agent/Status": {
+      "react": "AgentStatus",
+      "storybook": "agents-agent-status--docs",
       "figmaNode": "2790:222",
       "useFor": "A concise status for an agent that is thinking, using a tool, waiting for approval, streaming, stopped or in error; provide Stop while work can be interrupted.",
       "props": {
@@ -117,6 +140,8 @@
       }
     },
     "Message/Actions": {
+      "react": "MessageActions",
+      "storybook": "agents-message-actions--docs",
       "figmaNode": "2791:144",
       "useFor": "Copy, retry or rate an agent response, or edit and copy a user message.",
       "props": {
@@ -129,6 +154,8 @@
       }
     },
     "Message": {
+      "react": "Message",
+      "storybook": "agents-message--docs",
       "figmaNode": "2791:202",
       "useFor": "A user, agent or system turn in a conversation thread; keep readable message content within a 720 px measure.",
       "props": {
@@ -141,6 +168,8 @@
       }
     },
     "Tool call": {
+      "react": "ToolCall",
+      "storybook": "agents-tool-call--docs",
       "figmaNode": "2791:350",
       "useFor": "A collapsible record of an agent tool call, including its status, input and result.",
       "props": {
@@ -153,6 +182,8 @@
       }
     },
     "Approval request": {
+      "react": "ApprovalRequest",
+      "storybook": "agents-approval-request--docs",
       "figmaNode": "2792:287",
       "useFor": "A consequential agent action that needs explicit user approval before it proceeds.",
       "props": {
@@ -166,6 +197,8 @@
       }
     },
     "Suggestions": {
+      "react": "Suggestions",
+      "storybook": "agents-suggestions--docs",
       "figmaNode": "2792:290",
       "useFor": "A short set of suggested next prompts shown when the composer is empty and the agent is idle.",
       "props": {
@@ -176,6 +209,8 @@
       }
     },
     "Composer": {
+      "react": "Composer",
+      "storybook": "agents-composer--docs",
       "figmaNode": "2792:514",
       "useFor": "The message entry area for an agent thread, with text, attachment, stop and optional voice controls. Voice transcription is provided by the host application.",
       "props": {
@@ -199,6 +234,8 @@
       }
     },
     "AgentThread": {
+      "react": "AgentThread",
+      "storybook": "agents-thread-layout--docs",
       "figmaNode": "2793:350",
       "useFor": "A dedicated conversation surface for user messages, agent responses, tool calls and approvals.",
       "props": {
@@ -210,6 +247,8 @@
       }
     },
     "AgentThread/Panel": {
+      "subcomponentOf": "AgentThread",
+      "storybook": "agents-thread-layout--docs",
       "figmaNode": "2793:567",
       "useFor": "A non-modal assistant panel beside the host page; on mobile it fills the viewport. It does not trap focus or add a backdrop.",
       "props": {
@@ -218,6 +257,8 @@
       }
     },
     "Button": {
+      "react": "Button",
+      "storybook": "actions-button--docs",
       "figmaNode": "2030:1786",
       "props": {
         "variant": {
@@ -255,6 +296,8 @@
       "useFor": "Actions that change state or submit work; use Link for navigation to another location."
     },
     "Button/Icon": {
+      "react": "ButtonIcon",
+      "storybook": "actions-button--docs",
       "figmaNode": "2030:1786",
       "deprecated": true,
       "replacedBy": "Button",
@@ -269,6 +312,8 @@
       }
     },
     "Button/Text": {
+      "react": "ButtonText",
+      "storybook": "actions-button-text--docs",
       "figmaNode": "2030:1786",
       "deprecated": true,
       "replacedBy": "Button",
@@ -279,6 +324,9 @@
       }
     },
     "Chip": {
+      "react": "Chip",
+      "useFor": "Removable selections and filter toggles, such as active filters or chosen tags.",
+      "storybook": "actions-chip--docs",
       "figmaNode": "10:468",
       "props": {
         "type": {
@@ -296,6 +344,9 @@
       }
     },
     "CommandPalette": {
+      "react": "CommandPalette",
+      "useFor": "Searching and running commands or jumping to pages from the keyboard (Cmd/Ctrl+K); open it with SearchTrigger.",
+      "storybook": "navigation-command-palette--docs",
       "figmaNode": "2727:850",
       "props": {
         "open": { "type": "boolean" },
@@ -312,10 +363,16 @@
       "usage": "Use for local command discovery and navigation; do not replace a page's primary navigation."
     },
     "CommandPalette/Group": {
+      "react": "CommandPaletteGroup",
+      "subcomponentOf": "CommandPalette",
+      "storybook": "navigation-command-palette--docs",
       "figmaNode": "2726:429",
       "props": { "label": { "type": "string" }, "children": { "type": "slot" } }
     },
     "CommandPalette/Item": {
+      "react": "CommandPaletteItem",
+      "subcomponentOf": "CommandPalette",
+      "storybook": "navigation-command-palette--docs",
       "figmaNode": "2726:428",
       "props": {
         "label": { "type": "string" },
@@ -328,6 +385,8 @@
       }
     },
     "Card": {
+      "react": "Card",
+      "storybook": "layout-card--docs",
       "figmaNode": "2163:253",
       "props": {
         "children": { "type": "slot" },
@@ -337,6 +396,9 @@
       "useFor": "General content containers and grouped content; use a more specific card pattern when the content has a defined structure."
     },
     "Card/Media": {
+      "react": "MediaCard",
+      "useFor": "Compact cards with an avatar, title, meta and one action: people, voices, authors, accounts.",
+      "storybook": "layout-card-media--docs",
       "figmaNode": "2163:296",
       "props": {
         "title": { "type": "string", "default": "Voice name" },
@@ -350,6 +412,9 @@
       }
     },
     "Card/Feature": {
+      "react": "FeatureCard",
+      "useFor": "Feature highlights with an icon, title and description, as on landing pages; not interactive.",
+      "storybook": "layout-card-feature--docs",
       "figmaNode": "2163:354",
       "props": {
         "icon": { "type": "enum", "values": ["info-circle", "alert-circle", "alert-triangle", "circle-check", "user-circle", "plus", "chart-bar", "calendar", "square-check-filled", "square", "chevron-left", "chevron-right", "x", "box", "file-text", "download", "grip-vertical", "chevron-up", "chevron-down", "square-minus-filled", "link", "map-pin", "menu-2", "music", "photo", "player-play", "qrcode", "circle-dot-filled", "circle", "minus", "search", "movie", "video", "help-circle", "password", "dots", "upload", "star", "star-filled", "player-pause", "volume", "brand-x", "brand-instagram", "brand-linkedin", "brand-youtube", "brand-facebook", "brand-tiktok", "brand-github", "copy", "check", "external-link", "arrow-right", "adjustments", "palette", "brand-react", "brand-vue", "brand-svelte", "keyboard", "microphone", "player-stop", "paperclip", "tool", "pencil", "refresh", "thumb-up", "thumb-down", "eye", "eye-off", "clock", "arrow-up", "arrow-down", "arrows-sort", "bed", "bath", "ruler-measure", "heart", "share", "map"], "reference": "Icon.name" },
@@ -358,6 +423,8 @@
       }
     },
     "Card/Image": {
+      "react": "CardImage",
+      "storybook": "layout-card-image--docs",
       "figmaNode": "2773:1361",
       "useFor": "Image-led listings and content cards with a photo, status, title, metadata, key facts, price and action.",
       "props": {
@@ -368,6 +435,9 @@
       }
     },
     "Icon": {
+      "react": "Icon",
+      "useFor": "Tabler pictograms inside buttons, links, tags and empty states; never as the body of a control.",
+      "storybook": "foundations-icons--docs",
       "figmaNode": "130:2058",
       "props": {
         "name": { "type": "enum", "values": ["info-circle", "alert-circle", "alert-triangle", "circle-check", "user-circle", "plus", "chart-bar", "calendar", "square-check-filled", "square", "chevron-left", "chevron-right", "x", "box", "file-text", "download", "grip-vertical", "chevron-up", "chevron-down", "square-minus-filled", "link", "map-pin", "menu-2", "music", "photo", "player-play", "qrcode", "circle-dot-filled", "circle", "minus", "search", "movie", "video", "help-circle", "password", "dots", "upload", "star", "star-filled", "player-pause", "volume", "brand-x", "brand-instagram", "brand-linkedin", "brand-youtube", "brand-facebook", "brand-tiktok", "brand-github", "copy", "check", "external-link", "arrow-right", "adjustments", "palette", "brand-react", "brand-vue", "brand-svelte", "keyboard", "microphone", "player-stop", "paperclip", "tool", "pencil", "refresh", "thumb-up", "thumb-down", "eye", "eye-off", "clock", "arrow-up", "arrow-down", "arrows-sort", "bed", "bath", "ruler-measure", "heart", "share", "map"] },
@@ -376,6 +446,9 @@
       }
     },
     "Form/Checkbox": {
+      "react": "FormCheckbox",
+      "useFor": "Choosing zero, one or several options, consent, and row selection in tables.",
+      "storybook": "forms-checkbox--docs",
       "figmaNode": "24:126",
       "props": {
         "type": {
@@ -400,6 +473,9 @@
       }
     },
     "Form/Date": {
+      "react": "FormDate",
+      "useFor": "Entering a single date in a form, with a calendar overlay.",
+      "storybook": "forms-date--docs",
       "figmaNode": "1441:422",
       "figmaVariants": {
         "status": {
@@ -430,6 +506,9 @@
       }
     },
     "Form/FileUpload": {
+      "react": "FormFileUpload",
+      "useFor": "Attaching files with a button or a drop area; state the accepted formats and size limit in the helper text.",
+      "storybook": "forms-file-upload--docs",
       "figmaNode": "100:493",
       "props": {
         "type": {
@@ -443,6 +522,8 @@
       }
     },
     "Form/Input": {
+      "react": "FormInput",
+      "storybook": "forms-input--docs",
       "figmaNode": "444:3191",
       "figmaVariants": {
         "value": { "type": "variant", "values": ["empty", "filled"], "reactMapping": "empty uses placeholder; filled displays the typed value" }
@@ -473,6 +554,9 @@
       "useFor": "A labeled single-line text, email, telephone, URL or search field."
     },
     "Form/Radio": {
+      "react": "FormRadio",
+      "useFor": "Choosing exactly one option from a short, visible list (2-6 options).",
+      "storybook": "forms-radio--docs",
       "figmaNode": "75:119",
       "props": {
         "type": {
@@ -496,6 +580,9 @@
       }
     },
     "Form/Search": {
+      "react": "FormSearch",
+      "useFor": "Searching or filtering the content placed directly below it.",
+      "storybook": "forms-search--docs",
       "figmaNode": "1441:387",
       "figmaVariants": {
         "status": {
@@ -519,6 +606,8 @@
       }
     },
     "Form/Select": {
+      "react": "FormSelect",
+      "storybook": "forms-select--docs",
       "figmaNode": "1441:371",
       "figmaVariants": {
         "status": {
@@ -553,6 +642,8 @@
       "useFor": "A labeled single-choice field for a short, fixed list of options."
     },
     "Form/Combobox": {
+      "react": "FormCombobox",
+      "storybook": "forms-combobox--docs",
       "figmaNode": "2741:1637",
       "figmaVariants": {
         "status": { "type": "variant", "values": ["default", "focused", "disabled", "error", "open"], "default": "default" },
@@ -583,6 +674,9 @@
       "useFor": "A searchable single-choice field, including long or asynchronously loaded option lists."
     },
     "Form/Textarea": {
+      "react": "FormTextarea",
+      "useFor": "Long answers, comments and descriptions; use Form/Input for short answers.",
+      "storybook": "forms-textarea--docs",
       "figmaNode": "1441:406",
       "figmaVariants": {
         "value": { "type": "variant", "values": ["empty", "filled"], "reactMapping": "empty uses placeholder; filled displays the typed value" }
@@ -602,6 +696,8 @@
       }
     },
     "DescriptionList": {
+      "react": "DescriptionList",
+      "storybook": "data-display-description-list--docs",
       "figmaNode": "2652:1126",
       "props": {
         "items": { "type": "array", "items": { "term": "string", "description": "ReactNode" } }
@@ -610,6 +706,9 @@
       "useFor": "Detail data for one record; use Table when the same values should be compared across rows."
     },
     "Drawer": {
+      "react": "Drawer",
+      "useFor": "A modal side panel for details, editing, filters or mobile navigation without leaving the page.",
+      "storybook": "feedback-drawer--docs",
       "figmaNode": "2737:539",
       "props": {
         "open": { "type": "boolean" },
@@ -626,6 +725,7 @@
       "usage": "Use for modal side panels with focused tasks; use Modal for centered, short decisions."
     },
     "Form/Field": {
+      "storybook": "forms-input--docs",
       "figmaNode": "2652:1112",
       "mappingOnly": true,
       "reactMapping": ["Form/Input", "Form/Select", "Form/Combobox", "Form/Textarea", "Form/Date", "Form/Number", "Form/Password", "Form/Time", "Form/Multi-select"],
@@ -638,6 +738,9 @@
       "useFor": "A form-field wrapper with a visible label, helper text and an error message, composed through the matching Form control props."
     },
     "Form/Toggle": {
+      "react": "FormToggle",
+      "useFor": "Settings that take effect immediately, such as notifications on or off; use Form/Checkbox in forms with a submit step.",
+      "storybook": "forms-toggle--docs",
       "figmaNode": "444:3173",
       "props": {
         "type": {
@@ -661,40 +764,58 @@
       }
     },
     "Container": {
+      "react": "Container",
+      "useFor": "Centering page content with the 1440 px maximum width and responsive margins (16/24/64 px).",
+      "storybook": "layout-container--docs",
       "figmaNode": "2701:3632",
       "props": {
         "size": { "type": "variant", "values": ["default", "full"], "default": "default" }
       }
     },
     "Grid": {
+      "react": "Grid",
+      "storybook": "foundations-grid--docs",
       "figmaNode": "2701:3632",
       "props": {},
       "useFor": "Responsive 4/8/12-column layout or auto-fill cards with minItemWidth. GridItem supports responsive spans."
     },
     "CookieBanner": {
+      "react": "CookieBanner",
+      "useFor": "Cookie consent, cookie banner, privacy notice, GDPR consent, tracking permission.",
+      "storybook": "feedback-cookie-consent--docs",
       "figmaNode": "2917:864",
       "props": {
         "layout": { "type": "variant", "values": ["bar", "card"], "default": "bar" }
       }
     },
     "CookiePreferenceCategory": {
+      "react": "CookiePreferenceCategory",
+      "subcomponentOf": "CookiePreferences",
+      "storybook": "feedback-cookie-consent--docs",
       "figmaNode": "2917:876",
       "props": {
         "required": { "type": "boolean", "default": false }
       }
     },
     "CookiePreferences": {
+      "react": "CookiePreferences",
+      "useFor": "Cookie settings, consent preferences, privacy settings, withdrawing consent, cookie policy page.",
+      "storybook": "feedback-cookie-consent--docs",
       "figmaNode": "2919:892",
       "props": {
         "layout": { "type": "variant", "values": ["dialog", "inline"], "default": "dialog" }
       }
     },
     "Prose": {
+      "react": "Prose",
+      "storybook": "data-display-prose--docs",
       "figmaNode": "2923:1484",
       "props": {},
       "useFor": "Render semantic HTML or Markdown in a 680 px reading column."
     },
     "Image": {
+      "react": "Image",
+      "storybook": "data-display-image--docs",
       "figmaNode": "86:217",
       "props": {
         "ratio": {
@@ -716,6 +837,9 @@
       "useFor": "Photos and other image content with a defined aspect ratio or a semantic placeholder."
     },
     "Link": {
+      "react": "Link",
+      "useFor": "Navigation to another page or location, inline in text or on its own; use Button for actions.",
+      "storybook": "actions-link--docs",
       "figmaNode": "86:502",
       "props": {
         "type": {
@@ -740,6 +864,9 @@
       }
     },
     "Logo": {
+      "react": "Logo",
+      "useFor": "The site or brand mark in App header and Footer, as text, image or icon.",
+      "storybook": "navigation-app-header-logo--docs",
       "figmaNode": "727:2495",
       "props": {
         "type": {
@@ -756,6 +883,8 @@
       }
     },
     "Map": {
+      "react": "Map",
+      "storybook": "data-display-map--docs",
       "figmaNode": "2778:1290",
       "useFor": "Show where a place is, its address, neighbourhood or surroundings. Use in the location section of a property, hotel, shop, venue or event page. Supply a map provider and keep the address visible as text outside the map.",
       "props": {
@@ -769,6 +898,8 @@
       }
     },
     "Map/Marker": {
+      "react": "MapMarker",
+      "storybook": "data-display-map--docs",
       "figmaNode": "2778:1123",
       "subcomponentOf": "Map",
       "props": {
@@ -781,12 +912,16 @@
       }
     },
     "Map/Canvas": {
+      "storybook": "data-display-map--docs",
       "figmaNode": "2778:1095",
       "subcomponentOf": "Map",
       "mappingOnly": true,
       "description": "Neutral semantic-token placeholder used when Map has no provider content."
     },
     "Menu": {
+      "react": "Menu",
+      "useFor": "A short list of actions opened from a trigger, such as a row's more button; put destructive actions last.",
+      "storybook": "navigation-menu--docs",
       "figmaNode": "2075:309",
       "props": {
         "children": { "type": "slot" },
@@ -795,6 +930,9 @@
       }
     },
     "Menu/Item": {
+      "react": "MenuItem",
+      "subcomponentOf": "Menu",
+      "storybook": "navigation-menu--docs",
       "figmaNode": "2075:306",
       "props": {
         "label": { "type": "string" },
@@ -805,22 +943,10 @@
         "onSelect": { "type": "event" }
       }
     },
-    "Menu/Divider": { "figmaNode": "2075:307", "props": {} },
-    "Nav/Item": {
-      "figmaNode": "673:2102",
-      "props": {
-        "status": {
-          "type": "variant",
-          "values": [
-            "default",
-            "hover",
-            "active"
-          ],
-          "default": "default"
-        }
-      }
-    },
+    "Menu/Divider": { "react": "MenuDivider", "subcomponentOf": "Menu", "storybook": "navigation-menu--docs", "figmaNode": "2075:307", "props": {} },
     "Divider": {
+      "react": "Divider",
+      "storybook": "data-display-divider--docs",
       "figmaNode": "2270:316",
       "props": {
         "orientation": { "type": "variant", "values": ["horizontal", "vertical"], "default": "horizontal" },
@@ -830,6 +956,9 @@
       "useFor": "A subtle line separating adjacent groups or sections without introducing a container."
     },
     "Footer": {
+      "react": "Footer",
+      "useFor": "Page footer with link columns, legal text and meta links; type minimal for one-page sites, CVs and landing pages.",
+      "storybook": "layout-footer--docs",
       "figmaNode": "2535:940",
       "props": {
         "variant": { "type": "variant", "values": ["default", "minimal"], "default": "default" },
@@ -842,6 +971,9 @@
       }
     },
     "Footer/Column": {
+      "react": "FooterColumn",
+      "subcomponentOf": "Footer",
+      "storybook": "layout-footer--docs",
       "figmaNode": "2271:260",
       "props": {
         "heading": { "type": "string" },
@@ -849,6 +981,8 @@
       }
     },
     "Tag": {
+      "react": "Tag",
+      "storybook": "data-display-tag--docs",
       "figmaNode": "285:4420",
       "props": {
         "type": {
@@ -867,6 +1001,8 @@
       "useFor": "Short status labels, categories and compact metadata; use TagGroup for a collection of tags with overflow."
     },
     "TagGroup": {
+      "react": "TagGroup",
+      "storybook": "data-display-tag-group--docs",
       "figmaNode": "2665:412",
       "props": {
         "tags": { "type": "array", "items": { "label": "string" } },
@@ -886,6 +1022,9 @@
       "useFor": "A collection of related tags that can wrap or collapse into an overflow count."
     },
     "Text": {
+      "react": "Text",
+      "useFor": "All typography: display, headings, body, captions and overlines, with a semantic tone.",
+      "storybook": "foundations-text--docs",
       "figmaNode": "130:1708",
       "props": {
         "style": {
@@ -918,6 +1057,8 @@
       }
     },
     "Pagination": {
+      "react": "Pagination",
+      "storybook": "navigation-pagination--docs",
       "figmaNode": "8:335",
       "props": {
         "page": { "type": "number" },
@@ -936,6 +1077,8 @@
       "useFor": "Navigation between pages of a large result set or collection."
     },
     "Pagination/Item": {
+      "subcomponentOf": "Pagination",
+      "storybook": "navigation-pagination-item--docs",
       "figmaNode": "2324:286",
       "props": {
         "label": { "type": "string", "default": "1" },
@@ -945,6 +1088,8 @@
       }
     },
     "Table": {
+      "react": "Table",
+      "storybook": "data-display-table--docs",
       "figmaNode": "8:401",
       "exampleNode": "2659:835",
       "props": {
@@ -979,14 +1124,17 @@
       "usage": "Column widths: give every column except the first a fixed `width`; the first column grows from a 200 px minimum. Below the sum of the columns, the table scrolls inside its wrapper.",
       "useFor": "Structured records with columns, sorting, selection or row actions, especially when values are compared across rows."
     },
-    "Table/Head": { "figmaNode": "2657:409", "mappingOnly": true },
-    "Table/Header cell": { "figmaNode": "2657:384", "mappingOnly": true },
-    "Table/Row": { "figmaNode": "2657:495", "mappingOnly": true },
-    "Table/Cell": { "figmaNode": "2657:397", "mappingOnly": true },
-    "Table/Select cell": { "figmaNode": "2657:408", "mappingOnly": true },
-    "Table/Toolbar": { "figmaNode": "2657:552", "mappingOnly": true },
-    "Table/Footer": { "figmaNode": "2657:553", "mappingOnly": true },
+    "Table/Head": { "subcomponentOf": "Table", "storybook": "data-display-table--docs", "figmaNode": "2657:409", "mappingOnly": true },
+    "Table/Header cell": { "subcomponentOf": "Table", "storybook": "data-display-table--docs", "figmaNode": "2657:384", "mappingOnly": true },
+    "Table/Row": { "subcomponentOf": "Table", "storybook": "data-display-table--docs", "figmaNode": "2657:495", "mappingOnly": true },
+    "Table/Cell": { "subcomponentOf": "Table", "storybook": "data-display-table--docs", "figmaNode": "2657:397", "mappingOnly": true },
+    "Table/Select cell": { "subcomponentOf": "Table", "storybook": "data-display-table--docs", "figmaNode": "2657:408", "mappingOnly": true },
+    "Table/Toolbar": { "subcomponentOf": "Table", "storybook": "data-display-table--docs", "figmaNode": "2657:552", "mappingOnly": true },
+    "Table/Footer": { "subcomponentOf": "Table", "storybook": "data-display-table--docs", "figmaNode": "2657:553", "mappingOnly": true },
     "Notification/Toast": {
+      "react": "Toast",
+      "useFor": "Short, temporary confirmation of an action, such as Changes saved.",
+      "storybook": "feedback-toast--docs",
       "figmaNode": "2612:382",
       "props": {
         "message": { "type": "string" },
@@ -1009,6 +1157,9 @@
       }
     },
     "Tooltip": {
+      "react": "Tooltip",
+      "useFor": "A short supplementary label on hover or focus, mainly for icon-only buttons.",
+      "storybook": "feedback-tooltip--docs",
       "figmaNode": "2631:266",
       "props": {
         "content": { "type": "string" },
@@ -1018,6 +1169,9 @@
       }
     },
     "Notification/Banner": {
+      "react": "Banner",
+      "useFor": "Persistent messages at the top of a page or section about a system-wide condition.",
+      "storybook": "feedback-banner--docs",
       "figmaNode": "475:79",
       "props": {
         "message": { "type": "string" },
@@ -1035,6 +1189,9 @@
       }
     },
     "Notification/Modal": {
+      "react": "Modal",
+      "useFor": "Confirming a decision or collecting focused input in a dialog that interrupts the flow.",
+      "storybook": "feedback-modal--docs",
       "figmaNode": "475:1894",
       "props": {
         "title": { "type": "string" },
@@ -1053,6 +1210,8 @@
       }
     },
     "Notification/InlineNotification": {
+      "react": "InlineNotification",
+      "storybook": "feedback-inline-notification--docs",
       "figmaNode": "2545:363",
       "props": {
         "message": { "type": "string" },
@@ -1061,6 +1220,9 @@
       "useFor": "A concise status or error message placed alongside the content it describes."
     },
     "Notification/AnnouncementBar": {
+      "react": "AnnouncementBar",
+      "useFor": "A full-width announcement above the header, such as a release or an event, with an optional link.",
+      "storybook": "feedback-announcement-bar--docs",
       "figmaNode": "2333:620",
       "props": {
         "message": { "type": "string" },
@@ -1073,6 +1235,8 @@
       }
     },
     "EmptyState": {
+      "react": "EmptyState",
+      "storybook": "feedback-empty-state--docs",
       "figmaNode": "2334:1580",
       "props": {
         "icon": { "type": "enum", "reference": "Icon.name", "default": "search" },
@@ -1085,6 +1249,9 @@
       "useFor": "A page or region with no content, no search results, or a recoverable full-view failure."
     },
     "IconTile": {
+      "react": "IconTile",
+      "useFor": "A grid cell that shows an icon with its name, as in icon galleries and pickers.",
+      "storybook": "data-display-icon-tile--docs",
       "figmaNode": "2334:1599",
       "props": {
         "icon": { "type": "enum", "reference": "Icon.name" },
@@ -1094,6 +1261,9 @@
       }
     },
     "SideNav": {
+      "react": "SideNav",
+      "useFor": "Vertical navigation for an app or a documentation section.",
+      "storybook": "navigation-side-nav--docs",
       "figmaNode": "2334:1613",
       "props": {
         "heading": { "type": "string", "default": "Section" },
@@ -1102,6 +1272,9 @@
       }
     },
     "SideNav/Item": {
+      "react": "SideNavItem",
+      "subcomponentOf": "SideNav",
+      "storybook": "navigation-side-nav-item--docs",
       "figmaNode": "2260:1195",
       "props": {
         "label": { "type": "string" },
@@ -1113,6 +1286,9 @@
       }
     },
     "Nav": {
+      "react": "Nav",
+      "useFor": "The main horizontal site navigation inside App header.",
+      "storybook": "navigation-app-header-nav--docs",
       "figmaNode": "673:2323",
       "props": {
         "children": { "type": "slot" },
@@ -1120,6 +1296,9 @@
       }
     },
     "CodeBlock": {
+      "react": "CodeBlock",
+      "useFor": "Multi-line code samples with a file name and a copy button.",
+      "storybook": "data-display-code-block--docs",
       "figmaNode": "2260:1170",
       "props": {
         "filename": { "type": "string" },
@@ -1129,6 +1308,8 @@
       }
     },
     "Kbd": {
+      "react": "Kbd",
+      "storybook": "data-display-kbd--docs",
       "figmaNode": "2284:1878",
       "props": {
         "children": { "type": "slot" },
@@ -1137,6 +1318,9 @@
       "useFor": "A keyboard key or shortcut shown as supporting interface guidance."
     },
     "SearchTrigger": {
+      "react": "SearchTrigger",
+      "useFor": "A button that looks like a search field and opens CommandPalette or a search view, with its keyboard shortcut.",
+      "storybook": "forms-search-trigger--docs",
       "figmaNode": "2284:1900",
       "props": {
         "size": { "type": "variant", "values": ["md", "lg"], "default": "md" },
@@ -1147,6 +1331,9 @@
       }
     },
     "SegmentedControl": {
+      "react": "SegmentedControl",
+      "useFor": "Switching between 2-4 mutually exclusive options or views, such as Light, Dark and System.",
+      "storybook": "forms-segmented-control--docs",
       "figmaNode": "2260:1145",
       "props": {
         "options": { "type": "array", "items": { "value": "string", "label": "string" } },
@@ -1156,6 +1343,9 @@
       }
     },
     "Form/Slider": {
+      "react": "FormSlider",
+      "useFor": "Choosing a value within a range by dragging, such as volume or a maximum price.",
+      "storybook": "forms-slider--docs",
       "figmaNode": "2324:1636",
       "props": {
         "value": { "type": "number" },
@@ -1170,6 +1360,9 @@
       }
     },
     "Form/Color field": {
+      "react": "FormColorField",
+      "useFor": "Showing and editing a color chosen by the user; not for theme colors.",
+      "storybook": "forms-color-field--docs",
       "figmaNode": "2260:1161",
       "props": {
         "label": { "type": "string" },
@@ -1178,6 +1371,9 @@
       }
     },
     "Tabs": {
+      "react": "Tabs",
+      "useFor": "Switching between related panels of content in the same view, such as General and Notifications.",
+      "storybook": "navigation-tabs--docs",
       "figmaNode": "2284:1881",
       "props": {
         "value": { "type": "string" },
@@ -1187,6 +1383,9 @@
       }
     },
     "Tabs/Tab": {
+      "react": "Tab",
+      "subcomponentOf": "Tabs",
+      "storybook": "navigation-tabs--docs",
       "figmaNode": "2260:1167",
       "props": {
         "value": { "type": "string" },
@@ -1195,17 +1394,25 @@
       }
     },
     "Tabs/Panel": {
+      "react": "TabPanel",
+      "subcomponentOf": "Tabs",
+      "storybook": "navigation-tabs--docs",
       "props": {
         "value": { "type": "string" },
         "children": { "type": "slot" }
       }
     },
     "Breadcrumb": {
+      "react": "Breadcrumb",
+      "storybook": "navigation-breadcrumb--docs",
       "figmaNode": "2389:322",
       "props": { "items": { "type": "array", "items": { "label": "string", "href": "string?" } } },
       "useFor": "A hierarchical navigation trail showing the current location within a site or application."
     },
     "Calendar": {
+      "react": "Calendar",
+      "useFor": "Choosing a date or a date range inline, such as availability or check-in and check-out.",
+      "storybook": "forms-date-picker--docs",
       "figmaNode": "129:674",
       "props": {
         "type": { "type": "variant", "values": ["date", "date-range"], "default": "date" },
@@ -1223,6 +1430,9 @@
       }
     },
     "ProgressBar": {
+      "react": "ProgressBar",
+      "useFor": "Progress of a measurable task, such as an upload or a multi-step process; use Spinner when the duration is unknown.",
+      "storybook": "feedback-progress-progress-bar--docs",
       "figmaNode": "454:76",
       "props": {
         "value": { "type": "number", "min": 0, "max": 100 },
@@ -1230,6 +1440,8 @@
       }
     },
     "Rating": {
+      "react": "Rating",
+      "storybook": "data-display-rating--docs",
       "figmaNode": "2783:1399",
       "useFor": "Show a read-only average score for a product, film, book or place, with an optional review count.",
       "props": {
@@ -1242,6 +1454,9 @@
       }
     },
     "Rating/Input": {
+      "react": "RatingInput",
+      "useFor": "An accessible one-to-five radio group for submitting a rating.",
+      "storybook": "data-display-rating--docs",
       "figmaNode": "2783:1512",
       "subcomponentOf": "Rating",
       "props": {
@@ -1258,6 +1473,7 @@
       }
     },
     "Rating/Star": {
+      "storybook": "data-display-rating--docs",
       "figmaNode": "2783:1326",
       "subcomponentOf": "Rating",
       "mappingOnly": true,
@@ -1267,6 +1483,9 @@
       }
     },
     "Skeleton": {
+      "react": "Skeleton",
+      "useFor": "Loading placeholders that match the layout about to appear.",
+      "storybook": "feedback-progress-skeleton--docs",
       "figmaNode": "463:807",
       "props": {
         "width": { "type": "css-length", "default": "100%" },
@@ -1274,6 +1493,9 @@
       }
     },
     "Spinner": {
+      "react": "Spinner",
+      "useFor": "Loading of unknown duration, in a button or a region.",
+      "storybook": "feedback-progress-spinner--docs",
       "figmaNode": "90:657",
       "props": {
         "type": { "type": "variant", "values": ["squares", "grid", "outline"], "default": "grid" },
@@ -1282,6 +1504,8 @@
       }
     },
     "Stat": {
+      "react": "Stat",
+      "storybook": "data-display-stat--docs",
       "figmaNode": "2429:762",
       "props": {
         "label": { "type": "string" },
@@ -1293,6 +1517,9 @@
       "useFor": "Key figures, KPIs, metrics, property facts such as area, bedrooms and bathrooms, and prices."
     },
     "Form/Password": {
+      "react": "FormPassword",
+      "useFor": "Password entry with a show and hide button, in login and sign-up forms.",
+      "storybook": "forms-password--docs",
       "figmaNode": "2502:814",
       "props": {
         "label": { "type": "string" },
@@ -1309,6 +1536,9 @@
       }
     },
     "Form/Number": {
+      "react": "FormNumber",
+      "useFor": "Numeric values with step buttons, such as guests, quantity or nights.",
+      "storybook": "forms-number--docs",
       "figmaNode": "2502:854",
       "props": {
         "value": { "type": "number-or-null" },
@@ -1325,6 +1555,9 @@
       }
     },
     "Form/Time": {
+      "react": "FormTime",
+      "useFor": "Entering a time of day (24 h).",
+      "storybook": "forms-time--docs",
       "figmaNode": "2504:904",
       "props": {
         "value": { "type": "string", "format": "HH:MM" },
@@ -1342,6 +1575,8 @@
       }
     },
     "Gallery": {
+      "react": "Gallery",
+      "storybook": "data-display-gallery--docs",
       "figmaNode": "2775:1061",
       "useFor": "Present up to three photos in a featured or grid layout and let people browse the complete collection in a full-screen viewer.",
       "props": {
@@ -1351,6 +1586,7 @@
       }
     },
     "Gallery/Viewer": {
+      "storybook": "data-display-gallery--docs",
       "figmaNode": "2775:1062",
       "subcomponentOf": "Gallery",
       "useFor": "Browse the complete photo collection in a fullscreen dark viewer.",
@@ -1363,6 +1599,9 @@
       }
     },
     "Form/Multi-select": {
+      "react": "FormMultiSelect",
+      "useFor": "Choosing several options from a list, such as status filters.",
+      "storybook": "forms-multi-select--docs",
       "figmaNode": "2504:1045",
       "props": {
         "options": { "type": "array", "items": { "value": "string", "label": "string", "disabled?": "boolean" } },
@@ -1378,6 +1617,7 @@
       }
     },
     "Form/Multi-select/Option": {
+      "storybook": "forms-multi-select--docs",
       "figmaNode": "2504:932",
       "subcomponentOf": "Form/Multi-select",
       "props": {
@@ -1387,6 +1627,9 @@
       }
     },
     "Stepper": {
+      "react": "Stepper",
+      "useFor": "Progress through a sequence of steps, such as a multi-step form or a checkout.",
+      "storybook": "navigation-stepper--docs",
       "figmaNode": "2505:345",
       "props": {
         "steps": { "type": "array", "items": { "label": "string", "description?": "string", "state?": "completed | current | upcoming | error", "href?": "string", "onClick?": "event" } },
@@ -1396,6 +1639,7 @@
       }
     },
     "Stepper/Step": {
+      "storybook": "navigation-stepper--docs",
       "figmaNode": "2505:281",
       "subcomponentOf": "Stepper",
       "usage": ["Figma showText is controlled by the parent Stepper compact prop and the current step in React."],
@@ -1408,6 +1652,9 @@
       }
     },
     "Mega menu": {
+      "react": "MegaMenu",
+      "useFor": "Large navigation panels with grouped links under a Nav item, from 1024 px.",
+      "storybook": "navigation-mega-menu--docs",
       "figmaNode": "2506:299",
       "props": {
         "id": { "type": "string" },
@@ -1419,16 +1666,21 @@
       }
     },
     "Mega menu/Group": {
+      "storybook": "navigation-mega-menu--docs",
       "figmaNode": "2506:286",
       "subcomponentOf": "Mega menu",
       "props": { "heading": { "type": "string" }, "items": { "type": "array", "items": "Mega menu/Item" } }
     },
     "Mega menu/Item": {
+      "storybook": "navigation-mega-menu--docs",
       "figmaNode": "2506:285",
       "subcomponentOf": "Mega menu/Group",
       "props": { "label": { "type": "string" }, "description": { "type": "string" }, "href": { "type": "string" } }
     },
     "Nav/Item": {
+      "react": "NavItem",
+      "subcomponentOf": "Nav",
+      "storybook": "navigation-app-header-nav-item--docs",
       "figmaNode": "673:2099",
       "props": {
         "label": { "type": "string" },
