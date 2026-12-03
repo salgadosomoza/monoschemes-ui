@@ -1,22 +1,22 @@
 ---
 name: monoschemes-ui
-description: Build application screens with the installed @monoschemes/ui React component library. Use for forms, navigation, dashboards, settings, tables, empty states, and themed marketing pages.
+description: Build application screens with the installed @monoschemes/ui React component library. Use for forms, navigation, dashboards, settings, tables, detail pages, galleries, maps, agent conversations, empty and loading states, and themed landing pages.
 ---
 
 # Build with MonoSchemes UI
 
 ## Workflow
 
-1. Read the consumer `README.md`, `docs/agent-package/AGENTS.md`, and `docs/agent-package/recipes.md` shipped with the package.
-   The recipes cover login, settings, filtered dashboard, landing page, detail page, multi-step form, and view states.
+1. Read the consumer `README.md`, `docs/agent-package/AGENTS.md`, `docs/agent-package/recipes.md` and `llms.txt` shipped with the package. The recipes cover login, settings, dashboard with filters, landing page with a contrasting hero, detail page, multi-step form, view states, listing card, photo gallery, agent conversation, featured section, responsive card grid, experience entry, article content and cookie preferences. `llms-full.txt` lists every component with its props and parts.
 2. Inspect the installed package declarations at `node_modules/@monoschemes/ui/dist/index.d.ts`. Use the exact component names, prop names, and union values from these types.
 3. Use `src/tokens/components.json` to find the matching design-system component and its Figma node. Use Storybook docs for rendered examples and interaction states.
 4. Import `@monoschemes/ui/style.css` once. Load Inter and JetBrains Mono from the application; they are not included in the package.
-5. Compose the requested screen from the closest existing components. Add application CSS only for page layout, responsive grids, widths, and spacing.
-6. Use semantic tokens for layout styling. Do not add hex/RGB colors, local copies of design tokens, replacement controls, or another UI library.
-7. Use `data-theme="light"`/`"dark"` on `<html>` and `data-theme="inverse"` on a region that needs the opposite theme. Never nest inverse regions or substitute a fixed dark zone for an inverse zone.
-8. Preserve labels, native semantics, built-in keyboard behavior, and focus-visible styles.
-9. Validate types and production build, then check both page themes and any inverse zone.
+5. Before building any part of the screen by hand (a gallery, a map, a rating, a stat, a card), look for it in the component finder of `llms.txt`. Build it yourself only when nothing fits, and say so in your final message.
+6. Compose the requested screen from the closest existing components. Add application CSS only for page layout, responsive grids, widths, and spacing.
+7. Use semantic tokens for layout styling. Do not add hex/RGB colors, local copies of design tokens, replacement controls, or another UI library.
+8. Use `data-theme="light"`/`"dark"` on `<html>` and `data-theme="inverse"` on a region that needs the opposite theme. Never nest inverse regions or substitute a fixed dark zone for an inverse zone.
+9. Preserve labels, native semantics, built-in keyboard behavior, and focus-visible styles.
+10. Validate types and production build, then check both page themes and any inverse zone.
 
 ## Component selection reminders
 
