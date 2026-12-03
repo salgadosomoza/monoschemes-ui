@@ -19,7 +19,7 @@ export function Stat({ label, value, unit, tone = 'default', size = 'md' }: Stat
     <div className="stat" data-tone={tone} data-size={size}>
       <Text className="stat__label" style="caption" tone={textTone}>{label}</Text>
       <div className="stat__value-row">
-        <Text className="stat__value" style={size === 'sm' ? 'h4' : 'h3'} tone={textTone}>{value}</Text>
+        <Text as="span" className="stat__value" style={size === 'sm' ? 'h4' : 'h3'} tone={textTone}>{value}</Text>
         {unit ? <Text className="stat__unit" style="caption" tone="muted">{unit}</Text> : null}
       </div>
     </div>
