@@ -14,14 +14,14 @@ function Login({ initialError = false }: { initialError?: boolean }) {
 
   return (
     <div className="pottery-login">
-      <AppHeader logo={{ type: 'text', label: 'Atelier' }} />
+      <AppHeader hasNav={false} hasActions={false} logo={{ type: 'text', label: 'Atelier' }} />
       <main>
         <form className="pottery-login__form" onSubmit={event => {
           event.preventDefault();
           setFailed(true);
         }}>
           <div className="pottery-heading">
-            <Text as="h1" style="h3">Sign in</Text>
+            <Text as="h1" style="h4">Sign in</Text>
             <Text tone="secondary">Welcome back. Use the email of your workspace.</Text>
           </div>
           {failed && <InlineNotification type="error" message="The email or password is incorrect. Try again or reset your password." />}

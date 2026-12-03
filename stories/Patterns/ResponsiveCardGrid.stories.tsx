@@ -28,7 +28,7 @@ function StudioGuides() {
       <AppHeader logo={{ type: 'text', label: 'Studio' }} />
       <Container className="recipe-body">
         <div className="pottery-heading">
-          <Text as="h1" style="h3">Studio guides</Text>
+          <Text as="h1" style="h3" className="recipe-page-title">Studio guides</Text>
           <Text tone="secondary">Short guides for every stage, from raw clay to the kiln.</Text>
         </div>
         <Grid minItemWidth="240px" className="pottery-grid">

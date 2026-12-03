@@ -78,7 +78,7 @@ function Dashboard({ compact = false }: { compact?: boolean }) {
       <Container className="pottery-dashboard">
         <aside><WorkshopNav /></aside>
         <main className="recipe-body" id="workshops">
-          <Text as="h1" style="h3">Workshops</Text>
+          <Text as="h1" style="h3" className="recipe-page-title">Workshops</Text>
           <div className="pottery-dashboard__filters">
             <FormMultiSelect label="Technique" placeholder="All techniques" value={techniques} options={toOptions(workshops.map(row => row.technique))} onChange={setTechniques} />
             <FormMultiSelect label="Level" placeholder="All levels" value={levels} options={toOptions(workshops.map(row => row.level))} onChange={setLevels} />

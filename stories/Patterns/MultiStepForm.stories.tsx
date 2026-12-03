@@ -19,7 +19,7 @@ function MultiStepForm() {
       <AppHeader logo={{ type: 'text', label: 'Studio' }} />
       <Container className="recipe-body recipe-body--form">
         <Text style="caption" tone="secondary">Step {current + 1} of {steps.length}</Text>
-        <Text as="h1" style="h3">New project</Text>
+        <Text as="h1" style="h3" className="recipe-page-title">New project</Text>
         <Stepper steps={steps} current={current} />
         {current === 1 && !validEmail && <InlineNotification type="error" message="Check 1 field before you continue." />}
         <form className="recipe-form__content" onSubmit={event => {
@@ -35,8 +35,8 @@ function MultiStepForm() {
                 <FormSelect label="Project type" options={[{ value: 'web', label: 'Web' }, { value: 'design', label: 'Design' }]} />
                 <FormDate label="Start date" />
               </div>
-              <fieldset>
-                <legend><Text as="span" style="subtitle-2">Website languages</Text></legend>
+              <fieldset className="recipe-form__fieldset">
+                <legend><Text as="span" style="caption">Website languages</Text></legend>
                 <div className="recipe-fields">
                   <FormCheckbox label="Spanish" />
                   <FormCheckbox label="English" />
@@ -45,7 +45,7 @@ function MultiStepForm() {
               </fieldset>
             </>
           )}
-          <div className="recipe-actions">
+          <div className="recipe-actions recipe-actions--stepper">
             <Button variant="tertiary" label="Back" disabled={current === 0} onClick={() => setCurrent(Math.max(current - 1, 0))} />
             <Button variant="secondary" label="Save draft" />
             <Button type="submit" label="Continue" disabled={current === steps.length - 1} />

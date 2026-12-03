@@ -30,7 +30,7 @@ function Settings({ initialTab = 'general' }: { initialTab?: string }) {
         <Nav>{['Projects', 'Clients', 'Invoices'].map(label => <NavItem key={label} label={label} href={'#' + label.toLowerCase()} />)}</Nav>
       } />
       <Container className="recipe-body">
-        <Text as="h1" style="h3">Settings</Text>
+        <Text as="h1" style="h3" className="recipe-page-title">Settings</Text>
         <Tabs value={tab} onChange={setTab} aria-label="Settings">
           <Tab value="general" label="General" />
           <Tab value="notifications" label="Notifications" />
