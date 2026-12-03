@@ -238,7 +238,7 @@ export function AppHeader({
             <div className="app-header-actions" data-has-actions={hasActions || undefined}>
               {hasActions && actions !== undefined ? actions : hasActions ? (
                 <>
-                  <Avatar type="initials" size="sm" initials="WM" />
+                  <Avatar type="initials" size="sm" initials="WM" shape="square" />
                   <Button className="app-header-desktop-menu" variant="tertiary" size="sm" iconOnly iconLeft="menu-2" label={copy.openMenu} />
                 </>
               ) : null}

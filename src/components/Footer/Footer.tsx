@@ -1,5 +1,5 @@
 import { useLabels, type Labels } from '../../localization/MonoSchemesProvider';
-import type { ReactNode } from 'react';
+import { Children, type ReactNode } from 'react';
 import { Divider } from '../Divider';
 import { Text } from '../Text';
 import './Footer.css';
@@ -28,10 +28,13 @@ export function Footer({
   className,
 }: FooterProps) {
   const copy = useLabels('footer', labels);
+  const hasBrand = showBrand && Boolean(brandName || brandDescription);
+  const hasColumns = Children.toArray(columns).length > 0;
+  const showTop = variant === 'default' && (hasBrand || hasColumns);
   return (
     <footer className={['footer', className].filter(Boolean).join(' ')} data-variant={variant} aria-label={copy.footer}>
-      {variant === 'default' && <div className="footer__top">
-        {showBrand && (brandName || brandDescription) && (
+      {showTop && <div className="footer__top">
+        {hasBrand && (
           <div className="footer__brand">
             {brandName && <Text as="p" style="subtitle-1" tone="default" fullWidth>{brandName}</Text>}
             {brandDescription && <Text as="p" style="body-2" tone="secondary" fullWidth>{brandDescription}</Text>}
@@ -39,7 +42,7 @@ export function Footer({
         )}
         <div className="footer__columns">{columns}</div>
       </div>}
-      {variant === 'default' && <Divider className="footer__divider" />}
+      {showTop && <Divider className="footer__divider" />}
       <div className="footer__bottom">
         <Text as="p" style="caption" tone="secondary" fullWidth>{legal}</Text>
         {meta && <div className="footer__meta">{meta}</div>}
