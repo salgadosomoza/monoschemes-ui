@@ -30,7 +30,7 @@
 }
 
 @container stepper (width < 768px) {
-  .stepper[data-orientation="horizontal"][data-compact="auto"] .stepper__step:not([aria-current="step"]) :is(.stepper__label, .stepper__description) {
+  .stepper[data-orientation="horizontal"][data-compact="auto"] :is(.stepper__step:not([aria-current="step"]) .stepper__label, .stepper__description) {
     position: absolute;
     inline-size: 1px;
     block-size: 1px;
@@ -41,7 +41,7 @@
   }
 }
 
-.stepper[data-orientation="horizontal"][data-compact="true"] .stepper__step:not([aria-current="step"]) :is(.stepper__label, .stepper__description) {
+.stepper[data-orientation="horizontal"][data-compact="true"] :is(.stepper__step:not([aria-current="step"]) .stepper__label, .stepper__description) {
   position: absolute;
   inline-size: 1px;
   block-size: 1px;

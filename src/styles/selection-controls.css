@@ -134,6 +134,10 @@
   .form-selection__input:focus-visible + .form-selection__shape { outline-color: Highlight; }
   .form-selection[data-error]:not([data-disabled]) .form-selection__shape { border-color: CanvasText; }
   .form-selection[data-disabled] .form-selection__shape { border-color: GrayText; }
+  .form-checkbox[data-disabled][data-status="inactive"] .form-selection__shape {
+    background: Canvas;
+    border-color: GrayText;
+  }
   :is(.form-checkbox, .form-toggle)[data-disabled]:not([data-status="inactive"]) .form-selection__shape {
     color: Canvas;
     background: GrayText;
