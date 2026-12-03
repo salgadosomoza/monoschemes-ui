@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9.1 — 2026-12-03
+
+- Render the Stat value as text instead of a heading, so dashboards keep a clean heading outline.
+- Let Table columns declare a fixed `width`; the first column without one grows from a 200 px minimum, so the next column peeks out on small screens.
+- Use a square Avatar in the AppHeader, skip the empty Footer top row, hide step descriptions in the compact Stepper and use system colors for the unchecked Checkbox in forced-colors mode.
+- Storybook: Patterns match Figma on mobile titles, the Login header, the Multi-step form fieldset and its mobile actions.
+
 ## 0.9.0 — 2026-11-29
 
 - Draw Checkbox, Radio and Toggle with their own straight shapes instead of icons. Radio uses a square dot. Add hover, focus-visible, error and disabled states, an `error` prop with `aria-invalid`, and forced-colors support.
