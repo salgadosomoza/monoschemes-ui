@@ -986,6 +986,22 @@
       "mappingOnly": true,
       "description": "Neutral semantic-token placeholder used when Map has no provider content."
     },
+    "Popover": {
+      "react": "Popover",
+      "figmaNode": "66:3242",
+      "storybook": "overlays-popover--docs",
+      "useFor": "A small anchored panel with a short text and up to two actions. Use Menu for a list of commands, Tooltip for a hint, and a dialog to block the page.",
+      "props": {
+        "trigger": { "type": "slot", "required": true },
+        "title": { "type": "string" },
+        "children": { "type": "slot", "required": true },
+        "actions": { "type": "slot" },
+        "open": { "type": "boolean" },
+        "defaultOpen": { "type": "boolean", "default": false },
+        "onOpenChange": { "type": "event" },
+        "placement": { "type": "enum", "values": ["bottom-start", "bottom-end", "top-start", "top-end"], "default": "bottom-start" }
+      }
+    },
     "Menu": {
       "react": "Menu",
       "useFor": "A short list of actions opened from a trigger, such as a row's more button; put destructive actions last.",

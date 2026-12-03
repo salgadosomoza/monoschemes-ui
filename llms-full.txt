@@ -1504,3 +1504,20 @@ Props:
 - cancelLabel (string)
 - confirmText (string)
 - onConfirm (event)
+
+### Popover
+
+- React: `Popover`
+- Use for: A small anchored panel with a short text and up to two actions. Use Menu for a list of commands, Tooltip for a hint, and a dialog to block the page.
+- Docs: https://monoschemes.salgadosomoza.com/?path=/docs/overlays-popover--docs
+- Figma node: 66:3242
+
+Props:
+- trigger (slot)
+- title (string)
+- children (slot)
+- actions (slot)
+- open (boolean)
+- defaultOpen (boolean, default false)
+- onOpenChange (event)
+- placement (enum: "bottom-start", "bottom-end", "top-start", "top-end", default "bottom-start")
