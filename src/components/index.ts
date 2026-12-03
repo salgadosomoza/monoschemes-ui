@@ -44,6 +44,7 @@ export * from './Kbd';
 export * from './Link';
 export * from './Logo';
 export * from './Map';
+export * from './Popover';
 export * from './Menu';
 export * from './MegaMenu';
 export * from './Nav';

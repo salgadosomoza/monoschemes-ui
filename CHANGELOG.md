@@ -8,6 +8,7 @@
 - Added `ConfirmDialog` for destructive actions.
 - `Grid` `gap` accepts the same tokens; free CSS values are deprecated.
 - Added `List` and `ListItem`.
+- Added `Popover`.
 
 ## 0.9.1 — 2026-12-03
 
