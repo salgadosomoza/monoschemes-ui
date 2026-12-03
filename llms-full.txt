@@ -1322,6 +1322,21 @@ Parts:
   - onSelect (event)
 - Menu/Divider (`MenuDivider`)
 
+### PageHeader
+
+- React: `PageHeader`
+- Use for: The top of an app page: breadcrumb, title, optional subtitle, then status and actions in one row. Only the subtitle goes below the title; keep to two visible actions.
+- Docs: https://monoschemes.salgadosomoza.com/?path=/docs/navigation-pageheader--docs
+- Figma node: 3118:1912
+
+Props:
+- title (string)
+- subtitle (string)
+- breadcrumb (BreadcrumbItem[])
+- meta (slot)
+- actions (slot)
+- headingLevel (enum: 1, 2, default 1)
+
 ### Pagination
 
 - React: `Pagination`

@@ -113,6 +113,7 @@
 | CommandPalette | `CommandPalette` | Searching and running commands or jumping to pages from the keyboard (Cmd/Ctrl+K); open it with SearchTrigger. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/navigation-command-palette--docs) |
 | Mega menu | `MegaMenu` | Large navigation panels with grouped links under a Nav item, from 1024 px. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/navigation-mega-menu--docs) |
 | Menu | `Menu` | A short list of actions opened from a trigger, such as a row's more button; put destructive actions last. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/navigation-menu--docs) |
+| PageHeader | `PageHeader` | The top of an app page: breadcrumb, title, optional subtitle, then status and actions in one row. Only the subtitle goes below the title; keep to two visible actions. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/navigation-pageheader--docs) |
 | Pagination | `Pagination` | Navigation between pages of a large result set or collection. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/navigation-pagination--docs) |
 | SideNav | `SideNav` | Vertical navigation for an app or a documentation section. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/navigation-side-nav--docs) |
 | Stepper | `Stepper` | Progress through a sequence of steps, such as a multi-step form or a checkout. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/navigation-stepper--docs) |
