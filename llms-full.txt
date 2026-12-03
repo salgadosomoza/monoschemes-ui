@@ -254,6 +254,31 @@ Props:
 - dot (boolean, default false)
 - label (string)
 
+### BarChart
+
+- React: `BarChart`
+- Use for: Compare a few values by category, in ink only.
+- Docs: https://monoschemes.salgadosomoza.com/?path=/docs/data-display-charts--docs
+- Figma node: 66:3322
+
+Props:
+- title (string)
+- data (array)
+- valueFormat (function)
+- height (number, default 160)
+
+### LineChart
+
+- React: `LineChart`
+- Use for: Show up to three series over time, told apart by line style.
+- Docs: https://monoschemes.salgadosomoza.com/?path=/docs/data-display-charts--docs
+- Figma node: 66:3322
+
+Props:
+- title (string)
+- series (array)
+- height (number, default 160)
+
 ### CodeBlock
 
 - React: `CodeBlock`

@@ -4,6 +4,7 @@
 
 - Added `Badge`; `Tabs` and `NavItem` accept a `badge`.
 - Added `PageHeader`: breadcrumb, title, optional subtitle, and a row for meta and actions.
+- Added basic monochrome `BarChart` and `LineChart`.
 - Added `Stack` and `Inline` layout components with token-based `gap`.
 - Added `ConfirmDialog` for destructive actions.
 - `Grid` `gap` accepts the same tokens; free CSS values are deprecated.

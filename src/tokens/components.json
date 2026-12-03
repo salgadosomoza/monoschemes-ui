@@ -1594,6 +1594,29 @@
         "showLabel": { "type": "boolean", "default": true, "onlyWhen": { "size": "default" } }
       }
     },
+    "BarChart": {
+      "react": "BarChart",
+      "figmaNode": "66:3322",
+      "storybook": "data-display-charts--docs",
+      "useFor": "Compare a few values by category, in ink only.",
+      "props": {
+        "title": { "type": "string", "required": true },
+        "data": { "type": "array", "items": "{ label: string; value: number }", "required": true },
+        "valueFormat": { "type": "function" },
+        "height": { "type": "number", "default": 160 }
+      }
+    },
+    "LineChart": {
+      "react": "LineChart",
+      "figmaNode": "66:3322",
+      "storybook": "data-display-charts--docs",
+      "useFor": "Show up to three series over time, told apart by line style.",
+      "props": {
+        "title": { "type": "string", "required": true },
+        "series": { "type": "array", "items": "{ name: string; points: { x: string; y: number }[]; style?: 'solid' | 'dashed' }", "required": true },
+        "height": { "type": "number", "default": 160 }
+      }
+    },
     "Stat": {
       "react": "Stat",
       "storybook": "data-display-stat--docs",
