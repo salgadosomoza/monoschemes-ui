@@ -15,6 +15,7 @@ export * from './CodeBlock';
 export * from './CommandPalette';
 export * from './Divider';
 export * from './DescriptionList';
+export * from './ConfirmDialog';
 export * from './Drawer';
 export * from './EmptyState';
 export * from './Footer';

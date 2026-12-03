@@ -25,6 +25,7 @@ export interface Labels {
   chip: { remove: string };
   formColorField: { choose: (label: string) => string };
   drawer: { close: string };
+  confirmDialog: { cancel: string; typeToConfirm: (text: string) => string; error: string };
   logo: { name: string };
   agentStatus: { group: string; stop: string; thinking: string; tool: string; approval: string; streaming: string; stopped: string; error: string };
   agentThread: { title: string; close: string; conversation: string };
@@ -93,6 +94,7 @@ export const labels: Record<'en' | 'es', Labels> = {
     chip: { remove: "Remove" },
     formColorField: { choose: label => `Choose ${label} color` },
     drawer: { close: "Close" },
+    confirmDialog: { cancel: "Cancel", typeToConfirm: text => `Type “${text}” to confirm`, error: "Couldn’t complete the action. Try again." },
     logo: { name: "Logo" },
     agentStatus: { group: "Agent status", stop: "Stop", thinking: "Thinking…", tool: "Using a tool…", approval: "Waiting for your approval", streaming: "Writing…", stopped: "Stopped", error: "Something went wrong. Try again." },
     agentThread: { title: "Assistant", close: "Close assistant", conversation: "Conversation" },
@@ -161,6 +163,7 @@ export const labels: Record<'en' | 'es', Labels> = {
     chip: { remove: "Quitar" },
     formColorField: { choose: label => `Elegir color para ${label}` },
     drawer: { close: "Cerrar" },
+    confirmDialog: { cancel: "Cancelar", typeToConfirm: text => `Escribe «${text}» para confirmar`, error: "No se pudo completar la acción. Inténtalo de nuevo." },
     logo: { name: "Logotipo" },
     agentStatus: { group: "Estado del agente", stop: "Detener", thinking: "Pensando…", tool: "Usando una herramienta…", approval: "Esperando tu aprobación", streaming: "Escribiendo…", stopped: "Detenido", error: "Algo ha ido mal. Inténtalo de nuevo." },
     agentThread: { title: "Asistente", close: "Cerrar asistente", conversation: "Conversación" },

@@ -1462,3 +1462,20 @@ Parts:
 - Tabs/Panel (`TabPanel`)
   - value (string)
   - children (slot)
+
+### ConfirmDialog
+
+- React: `ConfirmDialog`
+- Use for: Confirm a destructive action. Name the thing and the consequence; the button says the action. Ask to type the name only when it can't be undone.
+- Docs: https://monoschemes.salgadosomoza.com/?path=/docs/overlays-confirmdialog--docs
+- Figma node: 66:3285
+
+Props:
+- open (boolean)
+- onOpenChange (event)
+- title (string)
+- description (string)
+- confirmLabel (string)
+- cancelLabel (string)
+- confirmText (string)
+- onConfirm (event)
