@@ -22,6 +22,9 @@
 
 .table-wrapper { width: 100%; overflow-x: auto; }
 
+.table[data-fixed-layout] { table-layout: fixed; }
+.table[data-fixed-layout] :is(.table-th, .table-td) { overflow-wrap: anywhere; }
+
 .table {
   width: 100%;
   min-width: max-content;

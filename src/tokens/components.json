@@ -976,7 +976,7 @@
         "bordered": { "type": "boolean", "deprecated": true },
         "onRowClick": { "type": "event" }
       },
-      "usage": "Right-align numeric columns. Use DescriptionList for detail about one record; use Table when comparing the same fields across records.",
+      "usage": "Column widths: give every column except the first a fixed `width`; the first column grows from a 200 px minimum. Below the sum of the columns, the table scrolls inside its wrapper.",
       "useFor": "Structured records with columns, sorting, selection or row actions, especially when values are compared across rows."
     },
     "Table/Head": { "figmaNode": "2657:409", "mappingOnly": true },
