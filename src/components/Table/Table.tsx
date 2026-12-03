@@ -201,6 +201,13 @@ export function Table({
   const rangeEnd = Math.min(currentPage * pageSize, sortedRows.length);
   const sizeOptions = [...new Set([...pageSizeOptions, pageSize])].sort((a, b) => a - b);
 
+  const firstFlexibleColumn = columns.findIndex(column => !column.width);
+  const usesFixedLayout = firstFlexibleColumn >= 0
+    && columns.every((column, index) => index === firstFlexibleColumn || Boolean(column.width));
+  const minimumWidth = usesFixedLayout
+    ? `calc(${[selectable ? '48px' : '0px', ...columns.map(column => column.width || '200px')].join(' + ')})`
+    : undefined;
+
   return (
     <section className="table-component">
       {(searchable || actions || (selectable && selectedKeys.length > 0)) && (
@@ -223,15 +230,15 @@ export function Table({
       )}
 
       <div className="table-wrapper">
-        <table className="table" aria-label={ariaLabel ?? copy.name}>
+        <table className="table" data-fixed-layout={usesFixedLayout || undefined} style={{ minWidth: minimumWidth }} aria-label={ariaLabel ?? copy.name}>
           <thead>
             <tr>
               {selectable && <th className="table-th table-th--select" scope="col" aria-label={copy.selectRows}>
                 <FormCheckbox type="icon" label={copy.selectAll} status={allOnPageSelected ? 'active' : partiallySelected ? 'indeterminate' : 'inactive'} onChange={toggleAll} />
               </th>}
-              {columns.map((column) => {
+              {columns.map((column, index) => {
                 const isSorted = sort?.key === column.key;
-                return <th key={column.key} className="table-th" scope="col" aria-sort={isSorted ? sort.direction : undefined} data-align={column.align ?? 'left'} style={column.width ? { width: column.width } : undefined}>
+                return <th key={column.key} className="table-th" scope="col" aria-sort={isSorted ? sort.direction : undefined} data-align={column.align ?? 'left'} style={column.width ? { width: column.width } : index === firstFlexibleColumn ? { minWidth: 200 } : undefined}>
                   {column.sortable ? <button type="button" className="table-sort" onClick={() => changeSort(column.key)}>
                     <span>{column.label}</span>
                     <Icon name={isSorted ? (sort.direction === 'ascending' ? 'arrow-up' : 'arrow-down') : 'arrows-sort'} size={16} data-active={isSorted || undefined} />

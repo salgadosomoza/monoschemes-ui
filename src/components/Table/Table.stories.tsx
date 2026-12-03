@@ -8,7 +8,7 @@ import { Table, type TableRowKey } from '.';
 const meta = {
   title: 'Data display/Table',
   component: Table,
-  parameters: { layout: 'padded' },
+  parameters: { layout: 'padded', docs: { description: { component: 'Column widths: give every column except the first a fixed `width`; the first column grows from a 200 px minimum. Below the sum of the columns, the table scrolls inside its wrapper.' } } },
   tags: ['autodocs'],
 } satisfies Meta<typeof Table>;
 
@@ -18,10 +18,10 @@ type Story = StoryObj<typeof meta>;
 const FIGMA_BASE = 'https://www.figma.com/design/XZ8yMM8VJihEwmyFaW6sCB/MonoSchemes-kit?node-id=';
 const figma = (id: string) => ({ design: { type: 'figma', url: FIGMA_BASE + id } });
 const columns = [
-  { key: 'name', label: 'Name', width: '360px', sortable: true },
-  { key: 'email', label: 'Email', width: '280px', sortable: true },
-  { key: 'role', label: 'Role', width: '200px', sortable: true },
-  { key: 'status', label: 'Status', width: '192px' },
+  { key: 'name', label: 'Name', sortable: true },
+  { key: 'email', label: 'Email', width: '240px', sortable: true },
+  { key: 'role', label: 'Role', width: '160px', sortable: true },
+  { key: 'status', label: 'Status', width: '120px' },
 ];
 const people = [
   { id: '1', name: 'Alice Johnson', email: 'alice@example.com', role: 'Designer', status: <Tag label="Active" type="subtle" /> },

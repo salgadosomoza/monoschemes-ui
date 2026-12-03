@@ -20,6 +20,16 @@ function rowNames() {
 }
 
 describe('Table', () => {
+  it('reserves the selection and fixed column widths beside the flexible column', () => {
+    const fixedColumns = [columns[0], { ...columns[1], width: '240px' }];
+    render(<Table columns={fixedColumns} data={rows} selectable getRowKey={rowKey} />);
+
+    const table = screen.getByRole<HTMLTableElement>('table');
+    expect(table.hasAttribute('data-fixed-layout')).toBe(true);
+    expect(table.style.minWidth).toBe('calc(488px)');
+    expect(screen.getByRole<HTMLTableCellElement>('columnheader', { name: 'Team' }).style.width).toBe('240px');
+  });
+
   it('filters text values and resets pagination to page one', () => {
     render(<Table columns={columns} data={rows} searchable pageSize={1} getRowKey={rowKey} />);
     fireEvent.click(screen.getByRole('button', { name: 'Next' }));
