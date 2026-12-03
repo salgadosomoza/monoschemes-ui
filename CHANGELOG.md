@@ -3,12 +3,12 @@
 ## Unreleased
 
 - Added `Badge`; `Tabs` and `NavItem` accept a `badge`.
+- `FormDate` supports `type="date-range"`.
 - Added `PageHeader`: breadcrumb, title, optional subtitle, and a row for meta and actions.
 - Added `Stack` and `Inline` layout components with token-based `gap`.
 - Added `ConfirmDialog` for destructive actions.
 - `Grid` `gap` accepts the same tokens; free CSS values are deprecated.
 - Added `List` and `ListItem`.
-- `FormDate` supports `type="date-range"`.
 
 ## 0.9.1 — 2026-12-03
 

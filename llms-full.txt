@@ -768,8 +768,8 @@ Accessibility: Input combobox retains focus, announces result counts, and expose
 
 Props:
 - type (enum: "date", "date-range", default "date")
-- value (string)
-- onChange (event)
+- value (string | FormDateRange): DD/MM/YYYY for date, or ISO YYYY-MM-DD values in start and end for date-range.
+- onChange (event): Receives a date string or completed range according to type.
 - min (string)
 - max (string)
 - disabled (boolean, default false)

@@ -519,8 +519,8 @@
       },
       "props": {
         "type": { "type": "enum", "values": ["date", "date-range"], "default": "date" },
-        "value": { "type": "string", "format": "DD/MM/YYYY" },
-        "onChange": { "type": "event", "valueFormat": "DD/MM/YYYY" },
+        "value": { "type": "string | FormDateRange", "description": "DD/MM/YYYY for date, or ISO YYYY-MM-DD values in start and end for date-range." },
+        "onChange": { "type": "event", "description": "Receives a date string or completed range according to type." },
         "min": { "type": "string", "format": "YYYY-MM-DD" },
         "max": { "type": "string", "format": "YYYY-MM-DD" },
         "disabled": { "type": "boolean", "default": false },
