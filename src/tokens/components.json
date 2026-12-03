@@ -731,6 +731,22 @@
       "usage": "Use for detail data; use Table when values should be compared across rows.",
       "useFor": "Detail data for one record; use Table when the same values should be compared across rows."
     },
+    "ConfirmDialog": {
+      "react": "ConfirmDialog",
+      "figmaNode": "66:3285",
+      "storybook": "overlays-confirmdialog--docs",
+      "useFor": "Confirm a destructive action. Name the thing and the consequence; the button says the action. Ask to type the name only when it can't be undone.",
+      "props": {
+        "open": { "type": "boolean", "required": true },
+        "onOpenChange": { "type": "event", "required": true },
+        "title": { "type": "string", "required": true },
+        "description": { "type": "string", "required": true },
+        "confirmLabel": { "type": "string", "required": true },
+        "cancelLabel": { "type": "string" },
+        "confirmText": { "type": "string" },
+        "onConfirm": { "type": "event", "required": true }
+      }
+    },
     "Drawer": {
       "react": "Drawer",
       "useFor": "A modal side panel for details, editing, filters or mobile navigation without leaving the page.",

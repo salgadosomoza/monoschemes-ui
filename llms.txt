@@ -120,6 +120,7 @@
 | SideNav | `SideNav` | Vertical navigation for an app or a documentation section. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/navigation-side-nav--docs) |
 | Stepper | `Stepper` | Progress through a sequence of steps, such as a multi-step form or a checkout. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/navigation-stepper--docs) |
 | Tabs | `Tabs` | Switching between related panels of content in the same view, such as General and Notifications. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/navigation-tabs--docs) |
+| ConfirmDialog | `ConfirmDialog` | Confirm a destructive action. Name the thing and the consequence; the button says the action. Ask to type the name only when it can't be undone. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/overlays-confirmdialog--docs) |
 
 ## More information
 
