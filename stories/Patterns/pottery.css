@@ -36,7 +36,7 @@
 
 .pottery-dashboard {
   display: grid;
-  grid-template-columns: 200px minmax(0, 1fr);
+  grid-template-columns: 256px minmax(0, 1fr);
   gap: var(--gap-lg);
 }
 
@@ -55,12 +55,16 @@
 
 .pottery-grid .feature-card { box-sizing: border-box; }
 
+@media (max-width: 1023px) {
+  .pottery-dashboard, .pottery-dashboard__compact-nav { display: block; }
+  .pottery-dashboard > aside { display: none; }
+  .pottery-dashboard__compact-nav .side-nav { flex-basis: auto; width: 100%; }
+}
+
 @media (max-width: 767px) {
   .pottery-login { background: var(--color-bg-page); }
   .pottery-login main { place-items: start center; }
   .pottery-login__form { padding: 0; border: 0; }
-  .pottery-dashboard, .pottery-dashboard__compact-nav { display: block; }
-  .pottery-dashboard > aside { display: none; }
   .pottery-dashboard__filters { grid-template-columns: minmax(0, 1fr); }
   .pottery-dashboard__stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
