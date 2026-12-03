@@ -55,6 +55,7 @@
 | IconTile | `IconTile` | A grid cell that shows an icon with its name, as in icon galleries and pickers. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/data-display-icon-tile--docs) |
 | Image | `Image` | Photos and other image content with a defined aspect ratio or a semantic placeholder. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/data-display-image--docs) |
 | Kbd | `Kbd` | A keyboard key or shortcut shown as supporting interface guidance. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/data-display-kbd--docs) |
+| List | `List` | Rows of the same kind of thing with a title, an optional line, a value and an action. Use Table for several columns to compare, Card for rich content. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/data-display-list--docs) |
 | Map | `Map` | Show where a place is, its address, neighbourhood or surroundings. Use in the location section of a property, hotel, shop, venue or event page. Supply a map provider and keep the address visible as text outside the map. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/data-display-map--docs) |
 | Prose | `Prose` | Render semantic HTML or Markdown in a 680 px reading column. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/data-display-prose--docs) |
 | Rating | `Rating` | Show a read-only average score for a product, film, book or place, with an optional review count. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/data-display-rating--docs) |

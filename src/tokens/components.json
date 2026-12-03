@@ -1127,6 +1127,28 @@
         "ariaLabel": { "type": "string" }
       }
     },
+    "List": {
+      "react": "List",
+      "figmaNode": "66:3180",
+      "storybook": "data-display-list--docs",
+      "useFor": "Rows of the same kind of thing with a title, an optional line, a value and an action. Use Table for several columns to compare, Card for rich content.",
+      "props": {
+        "as": { "type": "enum", "values": ["ul", "ol"], "default": "ul" },
+        "children": { "type": "slot" }
+      }
+    },
+    "ListItem": {
+      "react": "ListItem",
+      "subcomponentOf": "List",
+      "storybook": "data-display-list--docs",
+      "props": {
+        "title": { "type": "string", "required": true },
+        "description": { "type": "string" },
+        "meta": { "type": "slot" },
+        "action": { "type": "slot" },
+        "href": { "type": "string" }
+      }
+    },
     "Table": {
       "react": "Table",
       "storybook": "data-display-table--docs",
