@@ -500,7 +500,7 @@
     },
     "Form/Date": {
       "react": "FormDate",
-      "useFor": "Entering a single date in a form, with a calendar overlay.",
+      "useFor": "Entering a single date in a form, with a calendar overlay. Pick a single date or a start–end range (type=\"date-range\").",
       "storybook": "forms-date--docs",
       "figmaNode": "1441:422",
       "figmaVariants": {
@@ -518,8 +518,9 @@
         "value": { "type": "variant", "values": ["empty", "filled"], "default": "empty" }
       },
       "props": {
-        "value": { "type": "string", "format": "DD/MM/YYYY" },
-        "onChange": { "type": "event", "valueFormat": "DD/MM/YYYY" },
+        "type": { "type": "enum", "values": ["date", "date-range"], "default": "date" },
+        "value": { "type": "string | FormDateRange", "description": "DD/MM/YYYY for date, or ISO YYYY-MM-DD values in start and end for date-range." },
+        "onChange": { "type": "event", "description": "Receives a date string or completed range according to type." },
         "min": { "type": "string", "format": "YYYY-MM-DD" },
         "max": { "type": "string", "format": "YYYY-MM-DD" },
         "disabled": { "type": "boolean", "default": false },

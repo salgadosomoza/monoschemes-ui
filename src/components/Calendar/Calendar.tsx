@@ -43,7 +43,7 @@ export function Calendar(props: CalendarProps) {
   const [internalRange,setInternalRange]=useState<DateRange>(()=>props.type==='date-range'?(props.defaultValue ?? props.value ?? {start:null,end:null}):{start:null,end:null});
   const dateValue=props.type==='date' && props.value!==undefined ? props.value : internalDate;
   const rangeValue=props.type==='date-range' && props.value!==undefined ? props.value : internalRange;
-  const initialFocus=rangeMode?(rangeValue.start ?? new Date()):(dateValue ?? props.defaultFocusDate ?? new Date());
+  const initialFocus=rangeMode?(rangeValue.start ?? props.defaultFocusDate ?? new Date()):(dateValue ?? props.defaultFocusDate ?? new Date());
   const [focusDate,setFocusDate]=useState(()=>dateOnly(initialFocus));
   const dayRefs=useRef(new Map<string,HTMLButtonElement>());
   const focusPending=useRef(false);

@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Added `Badge`; `Tabs` and `NavItem` accept a `badge`.
+- `FormDate` supports `type="date-range"`.
 - Added `PageHeader`: breadcrumb, title, optional subtitle, and a row for meta and actions.
 - Added basic monochrome `BarChart` and `LineChart`.
 - Added `Stack` and `Inline` layout components with token-based `gap`.

@@ -6,6 +6,25 @@ import { FormDate } from './FormDate';
 describe('FormDate', () => {
   afterEach(cleanup);
 
+  it('keeps the range calendar open after the first date and submits both local ISO dates', () => {
+    const onChange = vi.fn();
+    const { container } = render(<form><FormDate type="date-range" label="Stay dates" name="stay" required
+      min="2027-01-10" max="2027-01-20" locale="en-US" onChange={onChange} /></form>);
+    const field = screen.getByRole('textbox', { name: 'Stay dates' });
+    fireEvent.click(field);
+    const unavailable = screen.getByRole('button', { name: 'Saturday, January 9, 2027' });
+    expect(unavailable.getAttribute('aria-disabled')).toBe('true');
+    fireEvent.click(screen.getByRole('button', { name: 'Tuesday, January 12, 2027' }));
+    expect(onChange).not.toHaveBeenCalled();
+    expect(screen.getByRole('dialog', { name: 'Stay dates' })).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Monday, January 18, 2027' }));
+    expect(onChange).toHaveBeenCalledWith({ start: '2027-01-12', end: '2027-01-18' });
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(document.activeElement).toBe(field);
+    const data = new FormData(container.querySelector('form')!);
+    expect([...data.entries()]).toEqual([['stay-start', '2027-01-12'], ['stay-end', '2027-01-18']]);
+  });
+
   it('opens on field click, selects a day, closes and returns focus', () => {
     const onChange = vi.fn();
     render(<FormDate label="Date" value="14/04/2026" onChange={onChange} />);
