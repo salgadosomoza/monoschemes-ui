@@ -346,6 +346,25 @@ Props:
 - children (slot)
 - size (variant: "sm", "md", default "sm")
 
+### List
+
+- React: `List`
+- Use for: Rows of the same kind of thing with a title, an optional line, a value and an action. Use Table for several columns to compare, Card for rich content.
+- Docs: https://monoschemes.salgadosomoza.com/?path=/docs/data-display-list--docs
+- Figma node: 66:3180
+
+Props:
+- as (enum: "ul", "ol", default "ul")
+- children (slot)
+
+Parts:
+- ListItem (`ListItem`)
+  - title (string)
+  - description (string)
+  - meta (slot)
+  - action (slot)
+  - href (string)
+
 ### Map
 
 - React: `Map`

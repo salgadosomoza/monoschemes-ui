@@ -62,6 +62,7 @@ export * from './Skeleton';
 export * from './Spinner';
 export * from './Stepper';
 export * from './Stat';
+export * from './List';
 export * from './Table';
 export * from './Tag';
 export * from './TagGroup';
