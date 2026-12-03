@@ -1,0 +1,1383 @@
+# MonoSchemes UI
+
+> MonoSchemes monochrome React design system — semantic tokens, accessible components, and light, dark, and inverse themes.
+
+## Start building
+
+- [Public Storybook](https://monoschemes.salgadosomoza.com/): interactive component examples and API documentation.
+- [Consumer README](https://github.com/salgadosomoza/monoschemes-ui/blob/main/README.md): installation, stylesheet, themes, and fonts.
+- [Agent instructions](https://github.com/salgadosomoza/monoschemes-ui/blob/main/docs/agent-package/AGENTS.md): component selection, usage rules, accessibility, themes, and validation.
+- [Application recipes](https://github.com/salgadosomoza/monoschemes-ui/blob/main/docs/agent-package/recipes.md): login, settings, dashboard with filters, landing page with a contrasting hero, detail page, multi-step form, view states, listing card, photo gallery, agent conversation, featured section, responsive card grid, experience entry, article content and cookie preferences.
+- [Full component reference](https://monoschemes.salgadosomoza.com/llms-full.txt): every component with its use, props, parts and Storybook page.
+- [Component-to-Figma map](https://github.com/salgadosomoza/monoschemes-ui/blob/main/src/tokens/components.json): component names, Figma node references, props, and agent guidance.
+- [Figma Community kit](https://www.figma.com/community/file/1706316593970846496/monoschemes-monochrome-ui-kit): the published Figma file with the same components and tokens, plus visual documentation and examples.
+- [TypeScript declarations](https://cdn.jsdelivr.net/npm/@monoschemes/ui@latest/dist/index.d.ts): authoritative React API and prop types.
+- [Vite prototype starter](https://github.com/salgadosomoza/monoschemes-ui/blob/main/templates/vite-prototype/README.md): ready-to-run React + TypeScript app with fonts, theme switching, an inverse zone, and instructions for agents.
+
+## Core rules
+
+- Import `@monoschemes/ui/style.css` once.
+- Use the provided React components and semantic CSS variables; do not invent tokens, colors, component names, or props.
+- Use `AgentThread` with `Message`, `AgentStatus`, `ToolCall`, `ApprovalRequest`, `Suggestions`, and `Composer` to build an agent conversation surface. The consumer app provides model, tool and voice services; this package supplies UI only.
+- For searchable single-choice fields use `FormCombobox`; use `FormMultiSelect` when several choices are allowed.
+- Set the page theme on `<html>` with `data-theme="light"` or `data-theme="dark"`.
+- Use `data-theme="inverse"` for a hero that contrasts with both page themes. Use `data-theme="dark"` for an always-dark section, or `data-theme="light"` for an always-light section. Give each zone `var(--color-bg-page)` and keep zones as siblings.
+- Keep component styling in the library. Use consumer CSS for layout and responsive composition.
+- Load Inter and JetBrains Mono in the consuming app; the package does not bundle these fonts.
+- Kbd uses JetBrains Mono at 12/16 or 14/20; CodeBlock uses 14/20. Larger code examples can use the 16/24 mono/body 1 scale.
+- Use `Map` with a named `MapMarker` for locations. Show the address below in `Text` and hide zoom controls unless the provider supplies callbacks.
+- Use `ThemeSwitcher` in `AppHeader` actions, or `useTheme` for a custom control. Include `themeScript` in the document head to apply the choice before the first paint.
+- Use `MonoSchemesProvider` `locale` for package-supplied labels, dates and numbers. The app translates its own copy. Component labels take priority over provider labels.
+- Before building a part by hand, look for it in the component finder below and in the recipes. If nothing fits, say so and use the closest composition.
+
+## Component reference
+
+### Button
+
+- React: `Button`
+- Use for: Actions that change state or submit work; use Link for navigation to another location.
+- Docs: https://monoschemes.salgadosomoza.com/?path=/docs/actions-button--docs
+- Figma node: 2030:1786
+
+Props:
+- variant (variant: "primary", "secondary", "tertiary", "danger", "link", default "primary")
+- size (variant: "sm", "md", "lg", default "md")
+- label (string, default "Button")
+- iconLeft (enum: "info-circle", "alert-circle", "alert-triangle", "circle-check", "user-circle", "plus", "chart-bar", "calendar", "square-check-filled", "square", "chevron-left", "chevron-right", "x", "box", "file-text", "download", "grip-vertical", "chevron-up", "chevron-down", "square-minus-filled", "link", "map-pin", "menu-2", "music", "photo", "player-play", "qrcode", "circle-dot-filled", "circle", "minus", "search", "movie", "video", "help-circle", "password", "dots", "upload", "star", "star-filled", "player-pause", "volume", "brand-x", "brand-instagram", "brand-linkedin", "brand-youtube", "brand-facebook", "brand-tiktok", "brand-github", "copy", "check", "external-link", "arrow-right", "adjustments", "palette", "brand-react", "brand-vue", "brand-svelte", "keyboard", "microphone", "player-stop", "paperclip", "tool", "pencil", "refresh", "thumb-up", "thumb-down", "eye", "eye-off", "clock", "arrow-up", "arrow-down", "arrows-sort", "bed", "bath", "ruler-measure", "heart", "share", "map")
+- iconRight (enum: "info-circle", "alert-circle", "alert-triangle", "circle-check", "user-circle", "plus", "chart-bar", "calendar", "square-check-filled", "square", "chevron-left", "chevron-right", "x", "box", "file-text", "download", "grip-vertical", "chevron-up", "chevron-down", "square-minus-filled", "link", "map-pin", "menu-2", "music", "photo", "player-play", "qrcode", "circle-dot-filled", "circle", "minus", "search", "movie", "video", "help-circle", "password", "dots", "upload", "star", "star-filled", "player-pause", "volume", "brand-x", "brand-instagram", "brand-linkedin", "brand-youtube", "brand-facebook", "brand-tiktok", "brand-github", "copy", "check", "external-link", "arrow-right", "adjustments", "palette", "brand-react", "brand-vue", "brand-svelte", "keyboard", "microphone", "player-stop", "paperclip", "tool", "pencil", "refresh", "thumb-up", "thumb-down", "eye", "eye-off", "clock", "arrow-up", "arrow-down", "arrows-sort", "bed", "bath", "ruler-measure", "heart", "share", "map")
+- iconOnly (boolean, default false)
+- aria-current (enum: "page")
+- aria-expanded (boolean)
+- aria-pressed (boolean | mixed)
+- aria-controls (string)
+- aria-label (string)
+- disabled (boolean, default false)
+- loading (boolean, default false)
+
+### Chip
+
+- React: `Chip`
+- Use for: Removable selections and filter toggles, such as active filters or chosen tags.
+- Docs: https://monoschemes.salgadosomoza.com/?path=/docs/actions-chip--docs
+- Figma node: 10:468
+
+Props:
+- type (variant: "default", "drag", default "default")
+- label (string, default "Chip name")
+- showClose (boolean, default true)
+- selected (boolean, default false)
+- onSelectedChange (event)
+
+### Link
+
+- React: `Link`
+- Use for: Navigation to another page or location, inline in text or on its own; use Button for actions.
+- Docs: https://monoschemes.salgadosomoza.com/?path=/docs/actions-link--docs
+- Figma node: 86:502
+
+Props:
+- type (variant: "default", "icon", default "default")
+- size (variant: "small", "medium", "large", default "medium")
+- icon (ReactNode, default {"component":"Icon","props":{"name":"download","size":16}})
+- download (boolean | string): Download a same-origin resource. Use true for the default filename or a string to suggest one.
+
+### Agent/Mark
+
+- React: `AgentMark`
+- Use for: A compact visual identity and activity indicator for an AI agent; it is decorative and should be paired with a text status when the state matters.
+- Docs: https://monoschemes.salgadosomoza.com/?path=/docs/agents-agent-mark--docs
+- Figma node: 2790:123
+
+Props:
+- state (variant: "idle", "thinking", "listening", "speaking", default "idle")
+- size (variant: "sm", "md", "lg", default "sm")
+- level (number, default 0)
+
+### Agent/Status
+
+- React: `AgentStatus`
+- Use for: A concise status for an agent that is thinking, using a tool, waiting for approval, streaming, stopped or in error; provide Stop while work can be interrupted.
+- Docs: https://monoschemes.salgadosomoza.com/?path=/docs/agents-agent-status--docs
+- Figma node: 2790:222
+
+Props:
+- state (variant: "thinking", "tool", "approval", "streaming", "stopped", "error")
+- label (string)
+- onStop (event)
+
+### Approval request
+
+- React: `ApprovalRequest`
+- Use for: A consequential agent action that needs explicit user approval before it proceeds.
+- Docs: https://monoschemes.salgadosomoza.com/?path=/docs/agents-approval-request--docs
+- Figma node: 2792:287
+
+Props:
+- title (string)
+- description (string)
+- preview (ReactNode)
+- state (variant: "pending", "allowed", "denied", default "pending")
+- onAllow (event)
+- onDeny (event)
+- onEdit (event)
+
+### Composer
+
+- React: `Composer`
+- Use for: The message entry area for an agent thread, with text, attachment, stop and optional voice controls. Voice transcription is provided by the host application.
+- Docs: https://monoschemes.salgadosomoza.com/?path=/docs/agents-composer--docs
+- Figma node: 2792:514
+
+Props:
+- value (string)
+- defaultValue (string, default "")
+- onChange (event)
+- onSend (event)
+- onStop (event)
+- busy (boolean, default false)
+- voiceActive (boolean, default false)
+- onVoiceStart (event)
+- onVoiceEnd (event)
+- transcript (string, default "")
+- level (number, default 0)
+- attachments (ComposerAttachment[])
+- onAttach (event)
+- onRemoveAttachment (event)
+- onEditLast (event)
+- placeholder (string, default "Ask anything…")
+- showHint (boolean, default true)
+
+### Message
+
+- React: `Message`
+- Use for: A user, agent or system turn in a conversation thread; keep readable message content within a 720 px measure.
+- Docs: https://monoschemes.salgadosomoza.com/?path=/docs/agents-message--docs
+- Figma node: 2791:202
+
+Props:
+- role (variant: "agent", "user", "system", default "agent")
+- author (string)
+- time (string)
+- children (slot)
+- actions (slot)
+- showActions (boolean, default true)
+
+### Message/Actions
+
+- React: `MessageActions`
+- Use for: Copy, retry or rate an agent response, or edit and copy a user message.
+- Docs: https://monoschemes.salgadosomoza.com/?path=/docs/agents-message-actions--docs
+- Figma node: 2791:144
+
+Props:
+- role (variant: "agent", "user", default "agent")
+- onCopy (event)
+- onRetry (event)
+- onGoodResponse (event)
+- onBadResponse (event)
+- onEdit (event)
+
+### Suggestions
+
+- React: `Suggestions`
+- Use for: A short set of suggested next prompts shown when the composer is empty and the agent is idle.
+- Docs: https://monoschemes.salgadosomoza.com/?path=/docs/agents-suggestions--docs
+- Figma node: 2792:290
+
+Props:
+- suggestions (string[])
+- onSelect (event)
+- inputValue (string, default "")
+- busy (boolean, default false)
+
+### AgentThread
+
+- React: `AgentThread`
+- Use for: A dedicated conversation surface for user messages, agent responses, tool calls and approvals.
+- Docs: https://monoschemes.salgadosomoza.com/?path=/docs/agents-thread-layout--docs
+- Figma node: 2793:350
+
+Props:
+- children (slot)
+- layout (variant: "dedicated", "panel", default "dedicated")
+- title (string, default "Assistant")
+- open (boolean, default true)
+- onClose (event)
+
+Parts:
+- AgentThread/Panel
+  A non-modal assistant panel beside the host page; on mobile it fills the viewport. It does not trap focus or add a backdrop.
+  - open (boolean, default true)
+  - onClose (event)
+
+### Tool call
+
+- React: `ToolCall`
+- Use for: A collapsible record of an agent tool call, including its status, input and result.
+- Docs: https://monoschemes.salgadosomoza.com/?path=/docs/agents-tool-call--docs
+- Figma node: 2791:350
+
+Props:
+- name (string)
+- summary (string)
+- state (variant: "running", "done", "error", default "running")
+- input (string)
+- result (ReactNode)
+- defaultExpanded (boolean, default false)
+
+### Avatar
+
+- React: `Avatar`
+- Use for: A person or account represented by a photo, initials or a system icon.
+- Docs: https://monoschemes.salgadosomoza.com/?path=/docs/data-display-avatar--docs
+- Figma node: 2:35
+
+Props:
+- type (variant: "icon", "initials", "image", default "icon")
+- shape (variant: "round", "square", default "round")
+- size (variant: "sm", "md", "lg", default "lg")
+- initials (string, default "WM")
+- src (string)
+- alt (string, default "")
+
+### CodeBlock
+
+- React: `CodeBlock`
+- Use for: Multi-line code samples with a file name and a copy button.
+- Docs: https://monoschemes.salgadosomoza.com/?path=/docs/data-display-code-block--docs
+- Figma node: 2260:1170
+
+Props:
+- filename (string)
+- code (string)
+- language (string)
+- showCopy (boolean, default true)
+
+### DescriptionList
+
+- React: `DescriptionList`
+- Use for: Detail data for one record; use Table when the same values should be compared across rows.
+- Docs: https://monoschemes.salgadosomoza.com/?path=/docs/data-display-description-list--docs
+- Figma node: 2652:1126
+
+Props:
+- items (array)
+
+Usage: Use for detail data; use Table when values should be compared across rows.
+
+### Divider
+
+- React: `Divider`
+- Use for: A subtle line separating adjacent groups or sections without introducing a container.
+- Docs: https://monoschemes.salgadosomoza.com/?path=/docs/data-display-divider--docs
+- Figma node: 2270:316
+
+Props:
+- orientation (variant: "horizontal", "vertical", default "horizontal")
+- tone (variant: "default", "strong", default "default")
+- decorative (boolean, default false)
+
+### Gallery
+
+- React: `Gallery`
+- Use for: Present up to three photos in a featured or grid layout and let people browse the complete collection in a full-screen viewer.
+- Docs: https://monoschemes.salgadosomoza.com/?path=/docs/data-display-gallery--docs
+- Figma node: 2775:1061
+
+Props:
+- images (array)
+- layout (variant: "featured", "grid", default "featured")
+- showAll (boolean, default true)
+
+Parts:
+- Gallery/Viewer
+  Browse the complete photo collection in a fullscreen dark viewer.
+  - images (array)
+  - index (number)
+  - onIndexChange (event)
+  - onClose (event)
+  - showThumbnails (boolean, default true)
+
+### IconTile
+
+- React: `IconTile`
+- Use for: A grid cell that shows an icon with its name, as in icon galleries and pickers.
+- Docs: https://monoschemes.salgadosomoza.com/?path=/docs/data-display-icon-tile--docs
+- Figma node: 2334:1599
+
+Props:
+- icon (enum)
+- label (string)
+- selected (boolean, default false)
+- onClick (event)
+
+### Image
+
+- React: `Image`
+- Use for: Photos and other image content with a defined aspect ratio or a semantic placeholder.
+- Docs: https://monoschemes.salgadosomoza.com/?path=/docs/data-display-image--docs
+- Figma node: 86:217
+
+Props:
+- ratio (variant: "1:1", "16:9", "9:16", "5:4", "4:5", "4:3", "3:4", "3:2", "2:3", default "16:9")
+
+### Kbd
+
+- React: `Kbd`
+- Use for: A keyboard key or shortcut shown as supporting interface guidance.
+- Docs: https://monoschemes.salgadosomoza.com/?path=/docs/data-display-kbd--docs
+- Figma node: 2284:1878
+
+Props:
+- children (slot)
+- size (variant: "sm", "md", default "sm")
+
+### Map
+
+- React: `Map`
+- Use for: Show where a place is, its address, neighbourhood or surroundings. Use in the location section of a property, hotel, shop, venue or event page. Supply a map provider and keep the address visible as text outside the map.
+- Docs: https://monoschemes.salgadosomoza.com/?path=/docs/data-display-map--docs
+- Figma node: 2778:1290
+
+Props:
+- children (slot): Map viewport supplied by the chosen provider; an empty slot uses the neutral placeholder.
+- ratio (variant: "16:9", "4:3", "1:1", "21:9", default "16:9")
+- showControls (boolean, default true)
+- onZoomIn (event)
+- onZoomOut (event)
+- attribution (node): Provider attribution, required whenever the map provider requires it.
+- label (string)
+
+Parts:
+- Map/Marker (`MapMarker`)
+  - type (variant: "pin", "label", default "pin")
+  - label (string, default "€320K")
+  - selected (boolean, default false)
+  - accessibleName (string)
+  - onClick (event)
+  - className (string)
+- Map/Canvas
+
+### Prose
+
+- React: `Prose`
+- Use for: Render semantic HTML or Markdown in a 680 px reading column.
+- Docs: https://monoschemes.salgadosomoza.com/?path=/docs/data-display-prose--docs
+- Figma node: 2923:1484
+
+### Rating
+
+- React: `Rating`
+- Use for: Show a read-only average score for a product, film, book or place, with an optional review count.
+- Docs: https://monoschemes.salgadosomoza.com/?path=/docs/data-display-rating--docs
+- Figma node: 2783:1399
+
+Props:
+- value (number): Rounded to the nearest half star and displayed with one decimal place.
+- count (number)
+- type (variant: "stars", "compact", default "stars")
+- size (variant: "md", "sm", default "md")
+- showValue (boolean, default true)
+- showCount (boolean, default true)
+
+Parts:
+- Rating/Input (`RatingInput`)
+  An accessible one-to-five radio group for submitting a rating.
+  - value (number)
+  - defaultValue (number)
+  - onChange (event)
+  - name (string)
+  - labels (array, default ["Poor","Fair","Good","Very good","Excellent"])
+  - showLabel (boolean, default true)
+  - disabled (boolean, default false)
+  - aria-label (string, default "Rating")
+  - aria-describedby (string)
+  - aria-invalid (boolean)
+- Rating/Star
+  - value (variant: "full", "half", "empty")
+  - disabled (boolean, default false)
+
+### Stat
+
+- React: `Stat`
+- Use for: Key figures, KPIs, metrics, property facts such as area, bedrooms and bathrooms, and prices.
+- Docs: https://monoschemes.salgadosomoza.com/?path=/docs/data-display-stat--docs
+- Figma node: 2429:762
+
+Props:
+- label (string)
+- value (string)
+- unit (string)
+- size (variant: "md", "sm", default "md")
+- tone (variant: "default", "muted", default "default")
+
+### Table
+
+- React: `Table`
+- Use for: Structured records with columns, sorting, selection or row actions, especially when values are compared across rows.
+- Docs: https://monoschemes.salgadosomoza.com/?path=/docs/data-display-table--docs
+- Figma node: 8:401
+
+Props:
+- columns (array)
+- data (array)
+- sort (object|null): Controlled sort state; otherwise headings cycle ascending, descending, none.
+- onSortChange (event)
+- selectable (boolean, default false)
+- getRowKey (function): Return a stable string or number for each row.
+- selectedKeys (array)
+- onSelectionChange (event)
+- selectionActions (slot)
+- searchable (boolean, default false)
+- searchPlaceholder (string, default "Search")
+- searchValue (string)
+- onSearchChange (event)
+- filterRow (function): Custom row filter; otherwise searchable text columns are searched.
+- actions (slot)
+- pageSize (number, default 10)
+- pageSizeOptions (array, default [10,25,50])
+- page (number)
+- defaultPage (number, default 1)
+- onPageChange (event)
+- onPageSizeChange (event)
+- emptyState (ReactNode)
+- loading (boolean, default false)
+- aria-label (string, default "Data table")
+- striped (boolean)
+- bordered (boolean)
+- onRowClick (event)
+
+Usage: Column widths: give every column except the first a fixed `width`; the first column grows from a 200 px minimum. Below the sum of the columns, the table scrolls inside its wrapper.
+
+Parts:
+- Table/Head
+- Table/Header cell
+- Table/Row
+- Table/Cell
+- Table/Select cell
+- Table/Toolbar
+- Table/Footer
+
+### Tag
+
+- React: `Tag`
+- Use for: Short status labels, categories and compact metadata; use TagGroup for a collection of tags with overflow.
+- Docs: https://monoschemes.salgadosomoza.com/?path=/docs/data-display-tag--docs
+- Figma node: 285:4420
+
+Props:
+- type (variant: "default", "subtle", "inverse", default "default")
+- size (variant: "md", "sm", default "md")
+- label (string, default "Tag name")
+- color (string)
+
+### TagGroup
+
+- React: `TagGroup`
+- Use for: A collection of related tags that can wrap or collapse into an overflow count.
+- Docs: https://monoschemes.salgadosomoza.com/?path=/docs/data-display-tag-group--docs
+- Figma node: 2665:412
+
+Props:
+- tags (array)
+- aria-label (string, default "Tags")
+- maxVisible (number, default 4)
+- type (variant: "default", "subtle", default "default")
+- size (variant: "md", "sm", default "md")
+- defaultExpanded (boolean, default false)
+- expanded (boolean)
+- onExpandedChange (event)
+- moreLabel (function, default "+N")
+- lessLabel (string, default "Show less")
+- moreAriaLabel (function, default "Show N more tags")
+- lessAriaLabel (string, default "Show fewer tags")
+
+Usage: ["The overflow control is a Button with variant link and size sm; do not create a separate internal button component."]
+
+### Notification/AnnouncementBar
+
+- React: `AnnouncementBar`
+- Use for: A full-width announcement above the header, such as a release or an event, with an optional link.
+- Docs: https://monoschemes.salgadosomoza.com/?path=/docs/feedback-announcement-bar--docs
+- Figma node: 2333:620
+
+Props:
+- message (string)
+- linkLabel (string, default "Learn more")
+- href (string)
+- onLinkClick (event)
+- showLink (boolean, default true)
+- showClose (boolean, default true)
+- onClose (event)
+
+### Notification/Banner
+
+- React: `Banner`
+- Use for: Persistent messages at the top of a page or section about a system-wide condition.
+- Docs: https://monoschemes.salgadosomoza.com/?path=/docs/feedback-banner--docs
+- Figma node: 475:79
+
+Props:
+- message (string)
+- position (variant: "top", "bottom", default "top")
+- isVisible (boolean, default false)
+- onClose (event)
+- action (object)
+
+### CookieBanner
+
+- React: `CookieBanner`
+- Use for: Cookie consent, cookie banner, privacy notice, GDPR consent, tracking permission.
+- Docs: https://monoschemes.salgadosomoza.com/?path=/docs/feedback-cookie-consent--docs
+- Figma node: 2917:864
+
+Props:
+- layout (variant: "bar", "card", default "bar")
+
+### CookiePreferences
+
+- React: `CookiePreferences`
+- Use for: Cookie settings, consent preferences, privacy settings, withdrawing consent, cookie policy page.
+- Docs: https://monoschemes.salgadosomoza.com/?path=/docs/feedback-cookie-consent--docs
+- Figma node: 2919:892
+
+Props:
+- layout (variant: "dialog", "inline", default "dialog")
+
+Parts:
+- CookiePreferenceCategory (`CookiePreferenceCategory`)
+  - required (boolean, default false)
+
+### Drawer
+
+- React: `Drawer`
+- Use for: A modal side panel for details, editing, filters or mobile navigation without leaving the page.
+- Docs: https://monoschemes.salgadosomoza.com/?path=/docs/feedback-drawer--docs
+- Figma node: 2737:539
+
+Props:
+- open (boolean)
+- defaultOpen (boolean, default false)
+- onOpenChange (event)
+- side (variant: "right", "left", "bottom", default "right")
+- size (variant: "sm", "md", "lg", default "md")
+- title (string)
+- description (string)
+- children (slot): Scrollable panel body
+- actions (slot): Optional footer actions
+- closeLabel (string, default "Close")
+
+Usage: Use for modal side panels with focused tasks; use Modal for centered, short decisions.
+
+### EmptyState
+
+- React: `EmptyState`
+- Use for: A page or region with no content, no search results, or a recoverable full-view failure.
+- Docs: https://monoschemes.salgadosomoza.com/?path=/docs/feedback-empty-state--docs
+- Figma node: 2334:1580
+
+Props:
+- icon (enum, default "search")
+- iconTone (enum: "default", "error", default "default")
+- showIcon (boolean, default true)
+- title (string)
+- description (string)
+- actions (slot)
+
+### Notification/InlineNotification
+
+- React: `InlineNotification`
+- Use for: A concise status or error message placed alongside the content it describes.
+- Docs: https://monoschemes.salgadosomoza.com/?path=/docs/feedback-inline-notification--docs
+- Figma node: 2545:363
+
+Props:
+- message (string)
+- type (enum: "default", "error", default "default")
+
+### Notification/Modal
+
+- React: `Modal`
+- Use for: Confirming a decision or collecting focused input in a dialog that interrupts the flow.
+- Docs: https://monoschemes.salgadosomoza.com/?path=/docs/feedback-modal--docs
+- Figma node: 475:1894
+
+Props:
+- title (string)
+- body (string)
+- onClose (event)
+- children (slot)
+- footer (slot)
+- isOpen (boolean, default false)
+- closeOnOverlayClick (boolean, default true)
+
+### ProgressBar
+
+- React: `ProgressBar`
+- Use for: Progress of a measurable task, such as an upload or a multi-step process; use Spinner when the duration is unknown.
+- Docs: https://monoschemes.salgadosomoza.com/?path=/docs/feedback-progress-progress-bar--docs
+- Figma node: 454:76
+
+Props:
+- value (number)
+- label (string)
+
+### Skeleton
+
+- React: `Skeleton`
+- Use for: Loading placeholders that match the layout about to appear.
+- Docs: https://monoschemes.salgadosomoza.com/?path=/docs/feedback-progress-skeleton--docs
+- Figma node: 463:807
+
+Props:
+- width (css-length, default "100%")
+- height (css-length, default "48px")
+
+### Spinner
+
+- React: `Spinner`
+- Use for: Loading of unknown duration, in a button or a region.
+- Docs: https://monoschemes.salgadosomoza.com/?path=/docs/feedback-progress-spinner--docs
+- Figma node: 90:657
+
+Props:
+- type (variant: "squares", "grid", "outline", default "grid")
+- size (variant: "default", "small", default "default")
+- showLabel (boolean, default true)
+
+### Notification/Toast
+
+- React: `Toast`
+- Use for: Short, temporary confirmation of an action, such as Changes saved.
+- Docs: https://monoschemes.salgadosomoza.com/?path=/docs/feedback-toast--docs
+- Figma node: 2612:382
+
+Props:
+- message (string)
+- type (variant: "default", "success", "warning", "error", default "default")
+- duration (number, default 3000)
+- isVisible (boolean, default false)
+- onClose (event)
+
+### Tooltip
+
+- React: `Tooltip`
+- Use for: A short supplementary label on hover or focus, mainly for icon-only buttons.
+- Docs: https://monoschemes.salgadosomoza.com/?path=/docs/feedback-tooltip--docs
+- Figma node: 2631:266
+
+Props:
+- content (string)
+- shortcut (string)
+- placement (variant: "top", "bottom", "left", "right", default "top")
+- children (slot): One focusable trigger
+
+### Form/Checkbox
+
+- React: `FormCheckbox`
+- Use for: Choosing zero, one or several options, consent, and row selection in tables.
+- Docs: https://monoschemes.salgadosomoza.com/?path=/docs/forms-checkbox--docs
+- Figma node: 24:126
+
+Props:
+- type (variant: "label", "icon", default "label")
+- status (variant: "inactive", "active", "indeterminate", default "inactive")
+- error (boolean, default false)
+- disabled (boolean, default false)
+
+### Form/Color field
+
+- React: `FormColorField`
+- Use for: Showing and editing a color chosen by the user; not for theme colors.
+- Docs: https://monoschemes.salgadosomoza.com/?path=/docs/forms-color-field--docs
+- Figma node: 2260:1161
+
+Props:
+- label (string)
+- value (string)
+- onChange (event)
+
+### Form/Combobox
+
+- React: `FormCombobox`
+- Use for: A searchable single-choice field, including long or asynchronously loaded option lists.
+- Docs: https://monoschemes.salgadosomoza.com/?path=/docs/forms-combobox--docs
+- Figma node: 2741:1637
+
+Props:
+- options (array)
+- value (string|null)
+- defaultValue (string|null)
+- onChange (event)
+- placeholder (string, default "Search")
+- query (string)
+- onQueryChange (event)
+- loading (boolean, default false)
+- emptyText (function, default "No matches for query")
+- disabled (boolean, default false)
+- error (boolean, default false)
+- label (string)
+- helperText (string)
+- id (string)
+- name (string)
+- autoComplete (string)
+- required (boolean, default false)
+- aria-label (string)
+
+Accessibility: Input combobox retains focus, announces result counts, and exposes the active option with aria-activedescendant. Escape restores the prior selection; only listed options can be selected.
+
+### Form/Date
+
+- React: `FormDate`
+- Use for: Entering a single date in a form, with a calendar overlay.
+- Docs: https://monoschemes.salgadosomoza.com/?path=/docs/forms-date--docs
+- Figma node: 1441:422
+
+Props:
+- value (string)
+- onChange (event)
+- min (string)
+- max (string)
+- disabled (boolean, default false)
+- label (string)
+- open (boolean)
+- defaultOpen (boolean, default false)
+- onOpenChange (event)
+- locale (string, default "en")
+- error (boolean, default false)
+
+### Calendar
+
+- React: `Calendar`
+- Use for: Choosing a date or a date range inline, such as availability or check-in and check-out.
+- Docs: https://monoschemes.salgadosomoza.com/?path=/docs/forms-date-picker--docs
+- Figma node: 129:674
+
+Props:
+- type (variant: "date", "date-range", default "date")
+- value (date-or-range)
+- defaultValue (date-or-range)
+- onChange (event)
+- month (date)
+- defaultMonth (date)
+- defaultFocusDate (date)
+- onMonthChange (event)
+- locale (string, default "en")
+- minDate (date)
+- maxDate (date)
+- autoFocus (boolean, default false)
+
+### Form/FileUpload
+
+- React: `FormFileUpload`
+- Use for: Attaching files with a button or a drop area; state the accepted formats and size limit in the helper text.
+- Docs: https://monoschemes.salgadosomoza.com/?path=/docs/forms-file-upload--docs
+- Figma node: 100:493
+
+Props:
+- type (variant: "default", "drag-and-drop", default "default")
+
+### Form/Input
+
+- React: `FormInput`
+- Use for: A labeled single-line text, email, telephone, URL or search field.
+- Docs: https://monoschemes.salgadosomoza.com/?path=/docs/forms-input--docs
+- Figma node: 444:3191
+
+Props:
+- type (variant: "simple", "trailing-icon", "leading-select", "prefix", "leading-and-trailing-icon", default "simple")
+- state (variant: "default", "focused", "disabled", "error", default "default")
+
+### Form/Multi-select
+
+- React: `FormMultiSelect`
+- Use for: Choosing several options from a list, such as status filters.
+- Docs: https://monoschemes.salgadosomoza.com/?path=/docs/forms-multi-select--docs
+- Figma node: 2504:1045
+
+Props:
+- options (array)
+- value (array)
+- defaultValue (array, default [])
+- onChange (event)
+- placeholder (string, default "Select")
+- label (string)
+- helperText (string)
+- disabled (boolean, default false)
+- error (boolean, default false)
+- maxVisibleLabels (number, default 2)
+
+Parts:
+- Form/Multi-select/Option
+  - value (string)
+  - label (string)
+  - disabled (boolean, default false)
+
+### Form/Number
+
+- React: `FormNumber`
+- Use for: Numeric values with step buttons, such as guests, quantity or nights.
+- Docs: https://monoschemes.salgadosomoza.com/?path=/docs/forms-number--docs
+- Figma node: 2502:854
+
+Props:
+- value (number-or-null)
+- defaultValue (number-or-null, default null)
+- onChange (event)
+- min (number)
+- max (number)
+- step (number, default 1)
+- disabled (boolean, default false)
+- error (boolean, default false)
+- label (string)
+- helperText (string)
+- placeholder (string)
+
+### Form/Password
+
+- React: `FormPassword`
+- Use for: Password entry with a show and hide button, in login and sign-up forms.
+- Docs: https://monoschemes.salgadosomoza.com/?path=/docs/forms-password--docs
+- Figma node: 2502:814
+
+Props:
+- label (string)
+- placeholder (string)
+- value (string)
+- onChange (event)
+- disabled (boolean, default false)
+- error (boolean, default false)
+- helperText (string)
+- visible (boolean)
+- defaultVisible (boolean, default false)
+- onVisibleChange (event)
+- autoComplete (string, default "current-password")
+
+### Form/Radio
+
+- React: `FormRadio`
+- Use for: Choosing exactly one option from a short, visible list (2-6 options).
+- Docs: https://monoschemes.salgadosomoza.com/?path=/docs/forms-radio--docs
+- Figma node: 75:119
+
+Props:
+- type (variant: "label", "icon", default "label")
+- status (variant: "inactive", "active", default "inactive")
+- error (boolean, default false)
+- disabled (boolean, default false)
+
+### Form/Search
+
+- React: `FormSearch`
+- Use for: Searching or filtering the content placed directly below it.
+- Docs: https://monoschemes.salgadosomoza.com/?path=/docs/forms-search--docs
+- Figma node: 1441:387
+
+Props:
+- placeholder (string, default "Search")
+- value (string)
+- onChange (event)
+- onSearch (event)
+- disabled (boolean, default false)
+- label (string)
+- aria-label (string)
+- name (string)
+- autoComplete (string)
+- id (string)
+- required (boolean, default false)
+
+### SearchTrigger
+
+- React: `SearchTrigger`
+- Use for: A button that looks like a search field and opens CommandPalette or a search view, with its keyboard shortcut.
+- Docs: https://monoschemes.salgadosomoza.com/?path=/docs/forms-search-trigger--docs
+- Figma node: 2284:1900
+
+Props:
+- size (variant: "md", "lg", default "md")
+- placeholder (string, default "Search")
+- shortcut (string, default "/")
+- showShortcut (boolean, default true)
+- onClick (event)
+
+### SegmentedControl
+
+- React: `SegmentedControl`
+- Use for: Switching between 2-4 mutually exclusive options or views, such as Light, Dark and System.
+- Docs: https://monoschemes.salgadosomoza.com/?path=/docs/forms-segmented-control--docs
+- Figma node: 2260:1145
+
+Props:
+- options (array)
+- value (string)
+- onChange (event)
+- aria-label (string)
+
+### Form/Select
+
+- React: `FormSelect`
+- Use for: A labeled single-choice field for a short, fixed list of options.
+- Docs: https://monoschemes.salgadosomoza.com/?path=/docs/forms-select--docs
+- Figma node: 1441:371
+
+Props:
+- options (array)
+- value (string)
+- placeholder (string, default "Select")
+- onChange (event)
+- disabled (boolean, default false)
+- label (string)
+- name (string)
+- id (string)
+- error (boolean, default false)
+- helperText (string)
+
+### Form/Slider
+
+- React: `FormSlider`
+- Use for: Choosing a value within a range by dragging, such as volume or a maximum price.
+- Docs: https://monoschemes.salgadosomoza.com/?path=/docs/forms-slider--docs
+- Figma node: 2324:1636
+
+Props:
+- value (number)
+- min (number)
+- max (number)
+- step (number)
+- ticks (array)
+- showTicks (boolean, default true)
+- disabled (boolean, default false)
+- aria-label (string)
+- onChange (event)
+
+### Form/Textarea
+
+- React: `FormTextarea`
+- Use for: Long answers, comments and descriptions; use Form/Input for short answers.
+- Docs: https://monoschemes.salgadosomoza.com/?path=/docs/forms-textarea--docs
+- Figma node: 1441:406
+
+Props:
+- placeholder (string, default "Text")
+- status (variant: "default", "focused", "disabled", "error", default "default")
+
+### Form/Time
+
+- React: `FormTime`
+- Use for: Entering a time of day (24 h).
+- Docs: https://monoschemes.salgadosomoza.com/?path=/docs/forms-time--docs
+- Figma node: 2504:904
+
+Props:
+- value (string)
+- onChange (event)
+- min (string)
+- max (string)
+- minuteStep (number, default 5)
+- open (boolean)
+- defaultOpen (boolean, default false)
+- onOpenChange (event)
+- disabled (boolean, default false)
+- error (boolean, default false)
+- label (string)
+- helperText (string)
+
+### Form/Toggle
+
+- React: `FormToggle`
+- Use for: Settings that take effect immediately, such as notifications on or off; use Form/Checkbox in forms with a submit step.
+- Docs: https://monoschemes.salgadosomoza.com/?path=/docs/forms-toggle--docs
+- Figma node: 444:3173
+
+Props:
+- type (variant: "label", "icon", default "label")
+- status (variant: "inactive", "active", default "inactive")
+- error (boolean, default false)
+- disabled (boolean, default false)
+
+### Grid
+
+- React: `Grid`
+- Use for: Responsive 4/8/12-column layout or auto-fill cards with minItemWidth. GridItem supports responsive spans.
+- Docs: https://monoschemes.salgadosomoza.com/?path=/docs/foundations-grid--docs
+- Figma node: 2701:3632
+
+### Icon
+
+- React: `Icon`
+- Use for: Tabler pictograms inside buttons, links, tags and empty states; never as the body of a control.
+- Docs: https://monoschemes.salgadosomoza.com/?path=/docs/foundations-icons--docs
+- Figma node: 130:2058
+
+Props:
+- name (enum: "info-circle", "alert-circle", "alert-triangle", "circle-check", "user-circle", "plus", "chart-bar", "calendar", "square-check-filled", "square", "chevron-left", "chevron-right", "x", "box", "file-text", "download", "grip-vertical", "chevron-up", "chevron-down", "square-minus-filled", "link", "map-pin", "menu-2", "music", "photo", "player-play", "qrcode", "circle-dot-filled", "circle", "minus", "search", "movie", "video", "help-circle", "password", "dots", "upload", "star", "star-filled", "player-pause", "volume", "brand-x", "brand-instagram", "brand-linkedin", "brand-youtube", "brand-facebook", "brand-tiktok", "brand-github", "copy", "check", "external-link", "arrow-right", "adjustments", "palette", "brand-react", "brand-vue", "brand-svelte", "keyboard", "microphone", "player-stop", "paperclip", "tool", "pencil", "refresh", "thumb-up", "thumb-down", "eye", "eye-off", "clock", "arrow-up", "arrow-down", "arrows-sort", "bed", "bath", "ruler-measure", "heart", "share", "map")
+- size (number, default 24)
+- stroke (number, default 1.5)
+
+### Text
+
+- React: `Text`
+- Use for: All typography: display, headings, body, captions and overlines, with a semantic tone.
+- Docs: https://monoschemes.salgadosomoza.com/?path=/docs/foundations-text--docs
+- Figma node: 130:1708
+
+Props:
+- style (variant: "h1", "h2", "h3", "h4", "h5", "h6", "subtitle-1", "subtitle-2", "body-1", "body-2", "caption", "overline", "display-1", "display-2", "display-3", "display", default "body-1")
+- tone (variant: "default", "strong", "secondary", "muted", "error", default "default")
+- color (string)
+- align (enum: "left", "center", "right", default "left")
+- fullWidth (boolean, default false)
+
+### Accordion
+
+- React: `Accordion`
+- Use for: Collapsible sections for FAQs, settings groups and other long, scannable content; not for primary content.
+- Docs: https://monoschemes.salgadosomoza.com/?path=/docs/layout-accordion--docs
+- Figma node: 1903:440
+
+Props:
+- children (slot)
+
+Parts:
+- Accordion/Header (`AccordionHeader`)
+  - expanded (boolean, default false)
+  - disabled (boolean, default false)
+  - onClick (event)
+  - panelId (string)
+  - children (slot)
+- Accordion/Item (`AccordionItem`)
+  - title (string, default "Section title")
+  - children (slot)
+  - expanded (boolean, default false)
+  - disabled (boolean, default false)
+  - defaultExpanded (boolean, default false)
+- Accordion/Panel (`AccordionPanel`)
+  - expanded (boolean, default false)
+  - children (slot)
+
+### Card
+
+- React: `Card`
+- Use for: General content containers and grouped content; use a more specific card pattern when the content has a defined structure.
+- Docs: https://monoschemes.salgadosomoza.com/?path=/docs/layout-card--docs
+- Figma node: 2163:253
+
+Props:
+- children (slot)
+- selected (boolean, default false)
+- onClick (event)
+
+### Card/Feature
+
+- React: `FeatureCard`
+- Use for: Feature highlights with an icon, title and description, as on landing pages; not interactive.
+- Docs: https://monoschemes.salgadosomoza.com/?path=/docs/layout-card-feature--docs
+- Figma node: 2163:354
+
+Props:
+- icon (enum: "info-circle", "alert-circle", "alert-triangle", "circle-check", "user-circle", "plus", "chart-bar", "calendar", "square-check-filled", "square", "chevron-left", "chevron-right", "x", "box", "file-text", "download", "grip-vertical", "chevron-up", "chevron-down", "square-minus-filled", "link", "map-pin", "menu-2", "music", "photo", "player-play", "qrcode", "circle-dot-filled", "circle", "minus", "search", "movie", "video", "help-circle", "password", "dots", "upload", "star", "star-filled", "player-pause", "volume", "brand-x", "brand-instagram", "brand-linkedin", "brand-youtube", "brand-facebook", "brand-tiktok", "brand-github", "copy", "check", "external-link", "arrow-right", "adjustments", "palette", "brand-react", "brand-vue", "brand-svelte", "keyboard", "microphone", "player-stop", "paperclip", "tool", "pencil", "refresh", "thumb-up", "thumb-down", "eye", "eye-off", "clock", "arrow-up", "arrow-down", "arrows-sort", "bed", "bath", "ruler-measure", "heart", "share", "map")
+- title (string, default "Feature title")
+- description (string)
+
+### Card/Image
+
+- React: `CardImage`
+- Use for: Image-led listings and content cards with a photo, status, title, metadata, key facts, price and action.
+- Docs: https://monoschemes.salgadosomoza.com/?path=/docs/layout-card-image--docs
+- Figma node: 2773:1361
+
+Props:
+- src (string)
+- alt (string)
+- ratio (variant: "1:1", "16:9", "9:16", "5:4", "4:5", "4:3", "3:4", "3:2", "2:3", default "4:3")
+- children (slot)
+
+### Card/Media
+
+- React: `MediaCard`
+- Use for: Compact cards with an avatar, title, meta and one action: people, voices, authors, accounts.
+- Docs: https://monoschemes.salgadosomoza.com/?path=/docs/layout-card-media--docs
+- Figma node: 2163:296
+
+Props:
+- title (string, default "Voice name")
+- meta (string, default "Narrator · English")
+- avatar (object, default {"type":"icon","shape":"round","size":"lg"})
+- action (node-or-action, default "Use this voice")
+- showAction (boolean, default true)
+- selected (boolean, default false)
+- interactive (boolean, default false)
+- onSelect (event)
+
+### Container
+
+- React: `Container`
+- Use for: Centering page content with the 1440 px maximum width and responsive margins (16/24/64 px).
+- Docs: https://monoschemes.salgadosomoza.com/?path=/docs/layout-container--docs
+- Figma node: 2701:3632
+
+Props:
+- size (variant: "default", "full", default "default")
+
+### Footer
+
+- React: `Footer`
+- Use for: Page footer with link columns, legal text and meta links; type minimal for one-page sites, CVs and landing pages.
+- Docs: https://monoschemes.salgadosomoza.com/?path=/docs/layout-footer--docs
+- Figma node: 2535:940
+
+Props:
+- variant (variant: "default", "minimal", default "default")
+- brandName (string, default "Brand")
+- brandDescription (string, default "One-line description of the product.")
+- showBrand (boolean, default true)
+- columns (slot)
+- legal (string)
+- meta (slot)
+
+Parts:
+- Footer/Column (`FooterColumn`)
+  - heading (string)
+  - children (slot)
+
+### AppHeader
+
+- React: `AppHeader`
+- Use for: The top bar of an app or site with logo, title, main navigation and actions; use App header/Tablet below 1024 px.
+- Docs: https://monoschemes.salgadosomoza.com/?path=/docs/navigation-app-header--docs
+- Figma node: 2:45
+
+Props:
+- hasLogo (boolean, default true)
+- hasSiteTitle (boolean, default true)
+- hasTagline (boolean, default true)
+- hasNav (boolean, default true)
+- hasActions (boolean, default true)
+- siteTitle (string, default "Site title")
+- tagline (string, default "Tagline")
+- logo (object, default {"type":"image"}): Accepts Logo props including type text, image, or icon and mark for the icon type.
+- nav (slot)
+- actions (slot)
+- menuOpen (boolean)
+- defaultMenuOpen (boolean, default false)
+- onMenuOpenChange (event)
+- megaMenu (slot)
+- megaMenuOpen (boolean)
+- defaultMegaMenuOpen (boolean, default false)
+- onMegaMenuOpenChange (event)
+
+Parts:
+- App header/Tablet
+  - menu (variant: "closed", "open", default "closed")
+
+### Logo
+
+- React: `Logo`
+- Use for: The site or brand mark in App header and Footer, as text, image or icon.
+- Docs: https://monoschemes.salgadosomoza.com/?path=/docs/navigation-app-header-logo--docs
+- Figma node: 727:2495
+
+Props:
+- type (variant: "text", "image", "icon", default "text")
+- mark (enum, default "search")
+- size (variant: "sm", "md", "lg", default "md")
+
+### Nav
+
+- React: `Nav`
+- Use for: The main horizontal site navigation inside App header.
+- Docs: https://monoschemes.salgadosomoza.com/?path=/docs/navigation-app-header-nav--docs
+- Figma node: 673:2323
+
+Props:
+- children (slot)
+- aria-label (string, default "Main navigation")
+
+Parts:
+- Nav/Item (`NavItem`)
+  - label (string)
+  - href (string)
+  - status (variant: "default", "hover", "active", default "default")
+  - hasMenu (boolean, default false)
+  - menuId (string)
+  - expanded (boolean)
+  - ariaControls (string)
+  - onExpandedChange (event)
+
+### Breadcrumb
+
+- React: `Breadcrumb`
+- Use for: A hierarchical navigation trail showing the current location within a site or application.
+- Docs: https://monoschemes.salgadosomoza.com/?path=/docs/navigation-breadcrumb--docs
+- Figma node: 2389:322
+
+Props:
+- items (array)
+
+### CommandPalette
+
+- React: `CommandPalette`
+- Use for: Searching and running commands or jumping to pages from the keyboard (Cmd/Ctrl+K); open it with SearchTrigger.
+- Docs: https://monoschemes.salgadosomoza.com/?path=/docs/navigation-command-palette--docs
+- Figma node: 2727:850
+
+Props:
+- open (boolean)
+- defaultOpen (boolean, default false)
+- onOpenChange (event)
+- shortcut (union: "string", "null", default "mod+k")
+- placeholder (string, default "Search commands")
+- query (string)
+- onQueryChange (event)
+- loading (boolean, default false)
+- emptyTitle (string, default "No results")
+- children (slot): CommandPaletteGroup elements
+
+Usage: Use for local command discovery and navigation; do not replace a page's primary navigation.
+
+Parts:
+- CommandPalette/Group (`CommandPaletteGroup`)
+  - label (string)
+  - children (slot)
+- CommandPalette/Item (`CommandPaletteItem`)
+  - label (string)
+  - description (string)
+  - icon (enum)
+  - shortcut (string)
+  - keywords (array)
+  - disabled (boolean, default false)
+  - onSelect (event)
+
+### Mega menu
+
+- React: `MegaMenu`
+- Use for: Large navigation panels with grouped links under a Nav item, from 1024 px.
+- Docs: https://monoschemes.salgadosomoza.com/?path=/docs/navigation-mega-menu--docs
+- Figma node: 2506:299
+
+Props:
+- id (string)
+- groups (array)
+- featured (slot)
+- open (boolean)
+- defaultOpen (boolean, default false)
+- onOpenChange (event)
+
+Parts:
+- Mega menu/Group
+  - heading (string)
+  - items (array)
+
+### Menu
+
+- React: `Menu`
+- Use for: A short list of actions opened from a trigger, such as a row's more button; put destructive actions last.
+- Docs: https://monoschemes.salgadosomoza.com/?path=/docs/navigation-menu--docs
+- Figma node: 2075:309
+
+Props:
+- children (slot)
+- aria-label (string)
+- width (number, default 240)
+
+Parts:
+- Menu/Item (`MenuItem`)
+  - label (string)
+  - icon (enum: "info-circle", "alert-circle", "alert-triangle", "user-circle", "plus", "chart-bar", "calendar", "square-check-filled", "square", "chevron-left", "chevron-right", "x", "box", "file-text", "download", "grip-vertical", "chevron-up", "chevron-down", "square-minus-filled", "link", "map-pin", "menu-2", "music", "photo", "player-play", "qrcode", "circle-dot-filled", "circle", "minus", "search", "movie", "video", "help-circle", "password", "dots", "upload", "star", "star-filled", "player-pause", "volume", "brand-x", "brand-instagram", "brand-linkedin", "brand-youtube", "brand-facebook", "brand-tiktok", "brand-github", "copy", "check", "external-link", "arrow-right", "adjustments", "palette", "brand-react", "brand-vue", "brand-svelte", "keyboard", "microphone", "player-stop", "paperclip", "tool", "pencil", "refresh", "thumb-up", "thumb-down", "eye", "eye-off", "clock", "arrow-up", "arrow-down", "arrows-sort", "bed", "bath", "ruler-measure", "heart", "share", "map")
+  - shortcut (string)
+  - variant (enum: "default", "danger", default "default")
+  - disabled (boolean, default false)
+  - onSelect (event)
+- Menu/Divider (`MenuDivider`)
+
+### Pagination
+
+- React: `Pagination`
+- Use for: Navigation between pages of a large result set or collection.
+- Docs: https://monoschemes.salgadosomoza.com/?path=/docs/navigation-pagination--docs
+- Figma node: 8:335
+
+Props:
+- page (number)
+- pageCount (number)
+- onPageChange (event)
+- siblingCount (number, default 1)
+- showPrev (boolean, default true)
+- showNext (boolean, default true)
+- prevLabel (string, default "Prev")
+- nextLabel (string, default "Next")
+- aria-label (string, default "Pagination")
+- pagesAriaLabel (string, default "Pages")
+- pageAriaLabel (string, default "Go to page {page}")
+- currentPageAriaLabel (string, default "Page {page}, current page")
+
+Parts:
+- Pagination/Item
+  - label (string, default "1")
+  - state (variant: "default", "current", "ellipsis", default "default")
+  - onClick (event)
+  - ariaLabel (string)
+
+### SideNav
+
+- React: `SideNav`
+- Use for: Vertical navigation for an app or a documentation section.
+- Docs: https://monoschemes.salgadosomoza.com/?path=/docs/navigation-side-nav--docs
+- Figma node: 2334:1613
+
+Props:
+- heading (string, default "Section")
+- showHeading (boolean, default true)
+- children (slot)
+
+Parts:
+- SideNav/Item (`SideNavItem`)
+  - label (string)
+  - count (union: "string", "number")
+  - showCount (boolean, default true)
+  - selected (boolean, default false)
+  - href (string)
+  - onClick (event)
+
+### Stepper
+
+- React: `Stepper`
+- Use for: Progress through a sequence of steps, such as a multi-step form or a checkout.
+- Docs: https://monoschemes.salgadosomoza.com/?path=/docs/navigation-stepper--docs
+- Figma node: 2505:345
+
+Props:
+- steps (array)
+- current (number)
+- orientation (variant: "horizontal", "vertical", default "horizontal")
+- compact (boolean-or-auto, default "auto")
+
+Parts:
+- Stepper/Step
+  - label (string)
+  - description (string)
+  - state (variant: "completed", "current", "upcoming", "error")
+  - href (string)
+  - onClick (event)
+
+### Tabs
+
+- React: `Tabs`
+- Use for: Switching between related panels of content in the same view, such as General and Notifications.
+- Docs: https://monoschemes.salgadosomoza.com/?path=/docs/navigation-tabs--docs
+- Figma node: 2284:1881
+
+Props:
+- value (string)
+- onChange (event)
+- aria-label (string)
+- children (slot)
+
+Parts:
+- Tabs/Tab (`Tab`)
+  - value (string)
+  - label (string)
+  - disabled (boolean, default false)
+- Tabs/Panel (`TabPanel`)
+  - value (string)
+  - children (slot)

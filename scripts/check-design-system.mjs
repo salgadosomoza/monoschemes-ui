@@ -1,5 +1,6 @@
 import { readFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
+import { renderLlms } from './build-llms.mjs';
 
 const root = new URL('../', import.meta.url);
 const failures = [];
@@ -110,6 +111,16 @@ for (const file of sourceFiles) {
       failures.push(`${location}:${line}: undefined design token ${match[1]}`);
     }
   }
+}
+
+try {
+  for (const [file, content] of Object.entries(await renderLlms())) {
+    if (await readFile(new URL(file, root), 'utf8') !== content) {
+      failures.push(`${file} is stale. Run npm run build:llms.`);
+    }
+  }
+} catch (error) {
+  failures.push(error.message);
 }
 
 if (failures.length) {

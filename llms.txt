@@ -7,7 +7,8 @@
 - [Public Storybook](https://monoschemes.salgadosomoza.com/): interactive component examples and API documentation.
 - [Consumer README](https://github.com/salgadosomoza/monoschemes-ui/blob/main/README.md): installation, stylesheet, themes, and fonts.
 - [Agent instructions](https://github.com/salgadosomoza/monoschemes-ui/blob/main/docs/agent-package/AGENTS.md): component selection, usage rules, accessibility, themes, and validation.
-- [Application recipes](https://github.com/salgadosomoza/monoschemes-ui/blob/main/docs/agent-package/recipes.md): login, settings, filtered dashboard, landing page, detail page (with `DescriptionList`), multi-step form, view states, listing cards, and a photo gallery.
+- [Application recipes](https://github.com/salgadosomoza/monoschemes-ui/blob/main/docs/agent-package/recipes.md): login, settings, dashboard with filters, landing page with a contrasting hero, detail page, multi-step form, view states, listing card, photo gallery, agent conversation, featured section, responsive card grid, experience entry, article content and cookie preferences.
+- [Full component reference](https://monoschemes.salgadosomoza.com/llms-full.txt): every component with its use, props, parts and Storybook page.
 - [Component-to-Figma map](https://github.com/salgadosomoza/monoschemes-ui/blob/main/src/tokens/components.json): component names, Figma node references, props, and agent guidance.
 - [Figma Community kit](https://www.figma.com/community/file/1706316593970846496/monoschemes-monochrome-ui-kit): the published Figma file with the same components and tokens, plus visual documentation and examples.
 - [TypeScript declarations](https://cdn.jsdelivr.net/npm/@monoschemes/ui@latest/dist/index.d.ts): authoritative React API and prop types.
@@ -24,50 +25,96 @@
 - Keep component styling in the library. Use consumer CSS for layout and responsive composition.
 - Load Inter and JetBrains Mono in the consuming app; the package does not bundle these fonts.
 - Kbd uses JetBrains Mono at 12/16 or 14/20; CodeBlock uses 14/20. Larger code examples can use the 16/24 mono/body 1 scale.
+- Use `Map` with a named `MapMarker` for locations. Show the address below in `Text` and hide zoom controls unless the provider supplies callbacks.
+- Use `ThemeSwitcher` in `AppHeader` actions, or `useTheme` for a custom control. Include `themeScript` in the document head to apply the choice before the first paint.
+- Use `MonoSchemesProvider` `locale` for package-supplied labels, dates and numbers. The app translates its own copy. Component labels take priority over provider labels.
+- Before building a part by hand, look for it in the component finder below and in the recipes. If nothing fits, say so and use the closest composition.
 
 ## Component finder
 
-| Component | Use for |
-|---|---|
-| `Stat` | Key figures, KPIs, metrics, property facts such as area, bedrooms and bathrooms, and prices. |
-| `Form/Field` | A form-field wrapper with a visible label, helper text and an error message, composed through the matching Form control props. |
-| `DescriptionList` | Detail data for one record; use Table when the same values should be compared across rows. |
-| `Card` | General content containers and grouped content; use a more specific card pattern when the content has a defined structure. |
-| `Card/Image` | Image-led listings and content cards with a photo, status, title, metadata, key facts, price and action. |
-| `Container`, `Grid`, `GridItem` | Centered content, responsive 4/8/12 columns and responsive spans. For cards, use `Grid minItemWidth`. |
-| `CookieBanner`, `CookiePreferences` | Nonmodal banner and dialog or inline preferences with consumer callbacks. |
-| `Prose` | Styles for rendered article HTML in a 680 px reading column. |
-| `Image` | An image or placeholder with `ratio` (default `16:9`). |
-| `Text` | Use `tone` for semantic text colors. Heading styles h1/h2 are 64/72 px and 56/64 px (size/line height). Display styles 1–3 scale to 112, 80, and 64 px below 768 px. |
-| `Gallery` | A property or product gallery with featured/grid layouts and a full-screen photo viewer. |
-| `Map` | A provider-independent map frame with semantic labeling, attribution and optional zoom callbacks. |
-| `Rating` | A read-only zero-to-five score with half stars and an optional count; use compact in lists. |
-| `Rating/Input` | An accessible one-to-five radio group for submitting a rating. |
-| `Container`, `Grid`, `GridItem` | Centered content, responsive 4/8/12 columns and responsive spans. For cards, use `Grid minItemWidth`. |
-| `CookieBanner`, `CookiePreferences` | Nonmodal banner and dialog or inline preferences with consumer callbacks. |
-| `Prose` | Styles for rendered article HTML in a 680 px reading column. |
-| `Image` | Photos and other image content with a defined aspect ratio or a semantic placeholder. |
-| `Tag` | Short status labels, categories and compact metadata; use TagGroup for a collection of tags with overflow. |
-| `TagGroup` | A collection of related tags that can wrap or collapse into an overflow count. |
-| `Avatar` | A person or account represented by a photo, initials or a system icon. |
-| `EmptyState` | A page or region with no content, no search results, or a recoverable full-view failure. |
-| `Notification/InlineNotification` | A concise status or error message placed alongside the content it describes. |
-| `Breadcrumb` | A hierarchical navigation trail showing the current location within a site or application. |
-| `Pagination` | Navigation between pages of a large result set or collection. |
-| `Divider` | A subtle line separating adjacent groups or sections without introducing a container. |
-| `Table` | Structured records with columns, sorting, selection or row actions, especially when values are compared across rows. |
-| `Form/Input` | A labeled single-line text, email, telephone, URL or search field. |
-| `Form/Select` | A labeled single-choice field for a short, fixed list of options. |
-| `Form/Combobox` | A searchable single-choice field, including long or asynchronously loaded option lists. |
-| `Button` | Actions that change state or submit work; use Link for navigation to another location. |
-| `Kbd` | A keyboard key or shortcut shown as supporting interface guidance. |
+| Component | React | Use for | Docs |
+| --- | --- | --- | --- |
+| Button | `Button` | Actions that change state or submit work; use Link for navigation to another location. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/actions-button--docs) |
+| Chip | `Chip` | Removable selections and filter toggles, such as active filters or chosen tags. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/actions-chip--docs) |
+| Link | `Link` | Navigation to another page or location, inline in text or on its own; use Button for actions. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/actions-link--docs) |
+| Agent/Mark | `AgentMark` | A compact visual identity and activity indicator for an AI agent; it is decorative and should be paired with a text status when the state matters. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/agents-agent-mark--docs) |
+| Agent/Status | `AgentStatus` | A concise status for an agent that is thinking, using a tool, waiting for approval, streaming, stopped or in error; provide Stop while work can be interrupted. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/agents-agent-status--docs) |
+| Approval request | `ApprovalRequest` | A consequential agent action that needs explicit user approval before it proceeds. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/agents-approval-request--docs) |
+| Composer | `Composer` | The message entry area for an agent thread, with text, attachment, stop and optional voice controls. Voice transcription is provided by the host application. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/agents-composer--docs) |
+| Message | `Message` | A user, agent or system turn in a conversation thread; keep readable message content within a 720 px measure. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/agents-message--docs) |
+| Message/Actions | `MessageActions` | Copy, retry or rate an agent response, or edit and copy a user message. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/agents-message-actions--docs) |
+| Suggestions | `Suggestions` | A short set of suggested next prompts shown when the composer is empty and the agent is idle. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/agents-suggestions--docs) |
+| AgentThread | `AgentThread` | A dedicated conversation surface for user messages, agent responses, tool calls and approvals. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/agents-thread-layout--docs) |
+| Tool call | `ToolCall` | A collapsible record of an agent tool call, including its status, input and result. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/agents-tool-call--docs) |
+| Avatar | `Avatar` | A person or account represented by a photo, initials or a system icon. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/data-display-avatar--docs) |
+| CodeBlock | `CodeBlock` | Multi-line code samples with a file name and a copy button. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/data-display-code-block--docs) |
+| DescriptionList | `DescriptionList` | Detail data for one record; use Table when the same values should be compared across rows. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/data-display-description-list--docs) |
+| Divider | `Divider` | A subtle line separating adjacent groups or sections without introducing a container. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/data-display-divider--docs) |
+| Gallery | `Gallery` | Present up to three photos in a featured or grid layout and let people browse the complete collection in a full-screen viewer. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/data-display-gallery--docs) |
+| IconTile | `IconTile` | A grid cell that shows an icon with its name, as in icon galleries and pickers. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/data-display-icon-tile--docs) |
+| Image | `Image` | Photos and other image content with a defined aspect ratio or a semantic placeholder. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/data-display-image--docs) |
+| Kbd | `Kbd` | A keyboard key or shortcut shown as supporting interface guidance. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/data-display-kbd--docs) |
+| Map | `Map` | Show where a place is, its address, neighbourhood or surroundings. Use in the location section of a property, hotel, shop, venue or event page. Supply a map provider and keep the address visible as text outside the map. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/data-display-map--docs) |
+| Prose | `Prose` | Render semantic HTML or Markdown in a 680 px reading column. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/data-display-prose--docs) |
+| Rating | `Rating` | Show a read-only average score for a product, film, book or place, with an optional review count. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/data-display-rating--docs) |
+| Stat | `Stat` | Key figures, KPIs, metrics, property facts such as area, bedrooms and bathrooms, and prices. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/data-display-stat--docs) |
+| Table | `Table` | Structured records with columns, sorting, selection or row actions, especially when values are compared across rows. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/data-display-table--docs) |
+| Tag | `Tag` | Short status labels, categories and compact metadata; use TagGroup for a collection of tags with overflow. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/data-display-tag--docs) |
+| TagGroup | `TagGroup` | A collection of related tags that can wrap or collapse into an overflow count. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/data-display-tag-group--docs) |
+| Notification/AnnouncementBar | `AnnouncementBar` | A full-width announcement above the header, such as a release or an event, with an optional link. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/feedback-announcement-bar--docs) |
+| Notification/Banner | `Banner` | Persistent messages at the top of a page or section about a system-wide condition. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/feedback-banner--docs) |
+| CookieBanner | `CookieBanner` | Cookie consent, cookie banner, privacy notice, GDPR consent, tracking permission. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/feedback-cookie-consent--docs) |
+| CookiePreferences | `CookiePreferences` | Cookie settings, consent preferences, privacy settings, withdrawing consent, cookie policy page. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/feedback-cookie-consent--docs) |
+| Drawer | `Drawer` | A modal side panel for details, editing, filters or mobile navigation without leaving the page. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/feedback-drawer--docs) |
+| EmptyState | `EmptyState` | A page or region with no content, no search results, or a recoverable full-view failure. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/feedback-empty-state--docs) |
+| Notification/InlineNotification | `InlineNotification` | A concise status or error message placed alongside the content it describes. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/feedback-inline-notification--docs) |
+| Notification/Modal | `Modal` | Confirming a decision or collecting focused input in a dialog that interrupts the flow. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/feedback-modal--docs) |
+| ProgressBar | `ProgressBar` | Progress of a measurable task, such as an upload or a multi-step process; use Spinner when the duration is unknown. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/feedback-progress-progress-bar--docs) |
+| Skeleton | `Skeleton` | Loading placeholders that match the layout about to appear. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/feedback-progress-skeleton--docs) |
+| Spinner | `Spinner` | Loading of unknown duration, in a button or a region. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/feedback-progress-spinner--docs) |
+| Notification/Toast | `Toast` | Short, temporary confirmation of an action, such as Changes saved. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/feedback-toast--docs) |
+| Tooltip | `Tooltip` | A short supplementary label on hover or focus, mainly for icon-only buttons. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/feedback-tooltip--docs) |
+| Form/Checkbox | `FormCheckbox` | Choosing zero, one or several options, consent, and row selection in tables. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/forms-checkbox--docs) |
+| Form/Color field | `FormColorField` | Showing and editing a color chosen by the user; not for theme colors. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/forms-color-field--docs) |
+| Form/Combobox | `FormCombobox` | A searchable single-choice field, including long or asynchronously loaded option lists. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/forms-combobox--docs) |
+| Form/Date | `FormDate` | Entering a single date in a form, with a calendar overlay. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/forms-date--docs) |
+| Calendar | `Calendar` | Choosing a date or a date range inline, such as availability or check-in and check-out. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/forms-date-picker--docs) |
+| Form/FileUpload | `FormFileUpload` | Attaching files with a button or a drop area; state the accepted formats and size limit in the helper text. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/forms-file-upload--docs) |
+| Form/Input | `FormInput` | A labeled single-line text, email, telephone, URL or search field. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/forms-input--docs) |
+| Form/Multi-select | `FormMultiSelect` | Choosing several options from a list, such as status filters. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/forms-multi-select--docs) |
+| Form/Number | `FormNumber` | Numeric values with step buttons, such as guests, quantity or nights. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/forms-number--docs) |
+| Form/Password | `FormPassword` | Password entry with a show and hide button, in login and sign-up forms. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/forms-password--docs) |
+| Form/Radio | `FormRadio` | Choosing exactly one option from a short, visible list (2-6 options). | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/forms-radio--docs) |
+| Form/Search | `FormSearch` | Searching or filtering the content placed directly below it. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/forms-search--docs) |
+| SearchTrigger | `SearchTrigger` | A button that looks like a search field and opens CommandPalette or a search view, with its keyboard shortcut. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/forms-search-trigger--docs) |
+| SegmentedControl | `SegmentedControl` | Switching between 2-4 mutually exclusive options or views, such as Light, Dark and System. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/forms-segmented-control--docs) |
+| Form/Select | `FormSelect` | A labeled single-choice field for a short, fixed list of options. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/forms-select--docs) |
+| Form/Slider | `FormSlider` | Choosing a value within a range by dragging, such as volume or a maximum price. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/forms-slider--docs) |
+| Form/Textarea | `FormTextarea` | Long answers, comments and descriptions; use Form/Input for short answers. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/forms-textarea--docs) |
+| Form/Time | `FormTime` | Entering a time of day (24 h). | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/forms-time--docs) |
+| Form/Toggle | `FormToggle` | Settings that take effect immediately, such as notifications on or off; use Form/Checkbox in forms with a submit step. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/forms-toggle--docs) |
+| Grid | `Grid` | Responsive 4/8/12-column layout or auto-fill cards with minItemWidth. GridItem supports responsive spans. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/foundations-grid--docs) |
+| Icon | `Icon` | Tabler pictograms inside buttons, links, tags and empty states; never as the body of a control. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/foundations-icons--docs) |
+| Text | `Text` | All typography: display, headings, body, captions and overlines, with a semantic tone. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/foundations-text--docs) |
+| Accordion | `Accordion` | Collapsible sections for FAQs, settings groups and other long, scannable content; not for primary content. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/layout-accordion--docs) |
+| Card | `Card` | General content containers and grouped content; use a more specific card pattern when the content has a defined structure. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/layout-card--docs) |
+| Card/Feature | `FeatureCard` | Feature highlights with an icon, title and description, as on landing pages; not interactive. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/layout-card-feature--docs) |
+| Card/Image | `CardImage` | Image-led listings and content cards with a photo, status, title, metadata, key facts, price and action. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/layout-card-image--docs) |
+| Card/Media | `MediaCard` | Compact cards with an avatar, title, meta and one action: people, voices, authors, accounts. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/layout-card-media--docs) |
+| Container | `Container` | Centering page content with the 1440 px maximum width and responsive margins (16/24/64 px). | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/layout-container--docs) |
+| Footer | `Footer` | Page footer with link columns, legal text and meta links; type minimal for one-page sites, CVs and landing pages. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/layout-footer--docs) |
+| AppHeader | `AppHeader` | The top bar of an app or site with logo, title, main navigation and actions; use App header/Tablet below 1024 px. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/navigation-app-header--docs) |
+| Logo | `Logo` | The site or brand mark in App header and Footer, as text, image or icon. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/navigation-app-header-logo--docs) |
+| Nav | `Nav` | The main horizontal site navigation inside App header. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/navigation-app-header-nav--docs) |
+| Breadcrumb | `Breadcrumb` | A hierarchical navigation trail showing the current location within a site or application. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/navigation-breadcrumb--docs) |
+| CommandPalette | `CommandPalette` | Searching and running commands or jumping to pages from the keyboard (Cmd/Ctrl+K); open it with SearchTrigger. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/navigation-command-palette--docs) |
+| Mega menu | `MegaMenu` | Large navigation panels with grouped links under a Nav item, from 1024 px. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/navigation-mega-menu--docs) |
+| Menu | `Menu` | A short list of actions opened from a trigger, such as a row's more button; put destructive actions last. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/navigation-menu--docs) |
+| Pagination | `Pagination` | Navigation between pages of a large result set or collection. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/navigation-pagination--docs) |
+| SideNav | `SideNav` | Vertical navigation for an app or a documentation section. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/navigation-side-nav--docs) |
+| Stepper | `Stepper` | Progress through a sequence of steps, such as a multi-step form or a checkout. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/navigation-stepper--docs) |
+| Tabs | `Tabs` | Switching between related panels of content in the same view, such as General and Notifications. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/navigation-tabs--docs) |
 
 ## More information
 
-- [Claude Code skill](https://github.com/salgadosomoza/monoschemes-ui/blob/main/skills/monoschemes-ui/SKILL.md)
-
-Use the Experience entry recipe for single and grouped roles in CVs and portfolios. See the Featured section recipe for contrast and always-dark hero examples, and the Cookie preferences recipe for both dialog and policy-page layouts.
-
-Use Map with a named MapMarker for locations. Show the address below in Text and hide zoom controls unless the provider supplies callbacks.
-
-Use ThemeSwitcher in AppHeader actions or useTheme for a custom control. Include themeScript in the document head to apply the choice before the first paint. Use MonoSchemesProvider locale for package-supplied labels, dates and numbers. App-provided copy is translated by the app. Component labels take priority over provider labels. Use Foundations / Languages to preview the Spanish pack.
+- [MonoSchemes UI agent skill](https://github.com/salgadosomoza/monoschemes-ui/blob/main/skills/monoschemes-ui/SKILL.md)

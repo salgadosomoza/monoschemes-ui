@@ -12,6 +12,8 @@ try {
   const filename = `${packageJson.name.replace(/^@/, '').replace('/', '-')}-${packageJson.version}.tgz`;
   execFileSync('npm', ['pack', '--pack-destination', temp], { cwd: root, stdio: 'inherit' });
   const tarball = join(temp, filename);
+  const packedFiles = execFileSync('tar', ['-tzf', tarball], { encoding: 'utf8' }).split('\n');
+  if (!packedFiles.includes('package/llms-full.txt')) throw new Error('llms-full.txt is missing from the package');
   const app = join(temp, 'app');
   await mkdir(join(app, 'src'), { recursive: true });
   await writeFile(join(app, 'package.json'), JSON.stringify({
