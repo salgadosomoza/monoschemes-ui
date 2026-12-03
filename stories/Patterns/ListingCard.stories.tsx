@@ -1,7 +1,7 @@
 import { desktopViewport, mobileViewport } from './recipe';
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { AppHeader, Button, CardImage, Container, Grid, Icon, Stat, Tag, Text } from '../../src/components';
+import { AppHeader, Button, CardImage, Container, Grid, Icon, Stat, Tag, Text, Inline, Stack } from '../../src/components';
 
 const meta = {
   title: 'Patterns/Listing card',
@@ -44,11 +44,11 @@ function ListingCardExample({ title = 'Casa Olivar', town = 'Santa Maria del Cam
         <Text as="h3" style="subtitle-1">{title}</Text>
         <Text style="body-2" tone="secondary">{town}, Mallorca</Text>
         <Text style="h6">{price}</Text>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, color: 'var(--color-text-secondary)' }}>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><Icon name="bed" size={16} /> <Text style="caption" as="span">3 bedrooms</Text></span>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><Icon name="bath" size={16} /> <Text style="caption" as="span">2 bathrooms</Text></span>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><Icon name="ruler-measure" size={16} /> <Text style="caption" as="span">240 m²</Text></span>
-        </div>
+        <Inline gap="sm" style={{ color: 'var(--color-text-secondary)' }}>
+          <Inline gap="xs" wrap={false}><Icon name="bed" size={16} /> <Text style="caption" as="span">3 bedrooms</Text></Inline>
+          <Inline gap="xs" wrap={false}><Icon name="bath" size={16} /> <Text style="caption" as="span">2 bathrooms</Text></Inline>
+          <Inline gap="xs" wrap={false}><Icon name="ruler-measure" size={16} /> <Text style="caption" as="span">240 m²</Text></Inline>
+        </Inline>
         <Button variant="secondary" label="View property" />
       </CardImage>
     </div>
@@ -58,19 +58,21 @@ function ListingCardExample({ title = 'Casa Olivar', town = 'Santa Maria del Cam
 export const Default: Story = { render: () => <ListingCardExample /> };
 
 export const WithStats: Story = {
-  render: () => <div style={{ display: 'flex', gap: 16 }}><Stat label="Bedrooms" value="3" /><Stat label="Bathrooms" value="2" /><Stat label="Area" value="240" unit="m²" /></div>,
+  render: () => <Inline><Stat label="Bedrooms" value="3" /><Stat label="Bathrooms" value="2" /><Stat label="Area" value="240" unit="m²" /></Inline>,
 };
 
 function ListingResults() {
   return <>
     <AppHeader logo={{ type: 'text', label: 'Studio' }} />
-    <Container style={{ display: 'grid', gap: 'var(--spacing-md)', paddingBlock: 'var(--spacing-lg)' }}>
+    <Container style={{ paddingBlock: 'var(--spacing-lg)' }}>
+      <Stack>
       <Text as="h1" style="h4">Homes in Mallorca</Text>
       <Grid minItemWidth="320px">
         <ListingCardExample />
         <ListingCardExample title="Villa Tramuntana" town="Valldemossa" price="980,000 €" />
         <ListingCardExample title="Casa Marés" town="Santanyí" price="875,000 €" />
       </Grid>
+      </Stack>
     </Container>
   </>;
 }

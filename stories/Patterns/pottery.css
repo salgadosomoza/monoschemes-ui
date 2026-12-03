@@ -1,8 +1,3 @@
-.pottery-heading {
-  display: grid;
-  gap: var(--gap-xs);
-}
-
 .pottery-login {
   min-height: 100vh;
   display: flex;
@@ -20,8 +15,6 @@
 .pottery-login__form {
   box-sizing: border-box;
   width: min(100%, 400px);
-  display: grid;
-  gap: var(--gap-lg);
   padding: var(--spacing-lg);
   border: 1px solid var(--color-border-default);
   background: var(--color-bg-page);
@@ -29,25 +22,9 @@
 
 .pottery-login__form > p { text-align: center; }
 
-.pottery-login__options,
-.pottery-notifications li {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--gap-md);
-}
-
 .pottery-settings {
-  display: grid;
-  gap: var(--gap-lg);
   max-inline-size: 560px;
   padding-block: var(--spacing-lg);
-}
-
-.pottery-settings__actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: var(--gap-sm);
 }
 
 .pottery-notifications { margin: 0; padding: 0; list-style: none; }
@@ -82,7 +59,6 @@
   .pottery-login { background: var(--color-bg-page); }
   .pottery-login main { place-items: start center; }
   .pottery-login__form { padding: 0; border: 0; }
-  .pottery-settings__actions { flex-direction: column-reverse; }
   .pottery-dashboard, .pottery-dashboard__compact-nav { display: block; }
   .pottery-dashboard > aside { display: none; }
   .pottery-dashboard__filters { grid-template-columns: minmax(0, 1fr); }

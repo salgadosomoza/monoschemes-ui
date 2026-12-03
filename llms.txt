@@ -104,6 +104,8 @@
 | Card/Media | `MediaCard` | Compact cards with an avatar, title, meta and one action: people, voices, authors, accounts. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/layout-card-media--docs) |
 | Container | `Container` | Centering page content with the 1440 px maximum width and responsive margins (16/24/64 px). | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/layout-container--docs) |
 | Footer | `Footer` | Page footer with link columns, legal text and meta links; type minimal for one-page sites, CVs and landing pages. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/layout-footer--docs) |
+| Inline | `Inline` | Components in a row: action buttons, a title with an action, tags. Wraps, and can stack below 768 px with stackBelow. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/layout-inline--docs) |
+| Stack | `Stack` | Vertical spacing between components: form fields, a title and its description, page sections. Use Inline for rows and Grid for aligned columns. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/layout-stack--docs) |
 | AppHeader | `AppHeader` | The top bar of an app or site with logo, title, main navigation and actions; use App header/Tablet below 1024 px. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/navigation-app-header--docs) |
 | Logo | `Logo` | The site or brand mark in App header and Footer, as text, image or icon. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/navigation-app-header-logo--docs) |
 | Nav | `Nav` | The main horizontal site navigation inside App header. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/navigation-app-header-nav--docs) |
