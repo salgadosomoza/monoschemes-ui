@@ -61,6 +61,7 @@ export * from './Rating';
 export * from './Skeleton';
 export * from './Spinner';
 export * from './Stepper';
+export * from './Chart';
 export * from './Stat';
 export * from './List';
 export * from './Table';

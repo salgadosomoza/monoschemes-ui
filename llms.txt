@@ -49,6 +49,8 @@
 | Tool call | `ToolCall` | A collapsible record of an agent tool call, including its status, input and result. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/agents-tool-call--docs) |
 | Avatar | `Avatar` | A person or account represented by a photo, initials or a system icon. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/data-display-avatar--docs) |
 | Badge | `Badge` | A count or dot on a tab, icon or nav item. To label a thing use Tag. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/data-display-badge--docs) |
+| BarChart | `BarChart` | Compare a few values by category, in ink only. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/data-display-charts--docs) |
+| LineChart | `LineChart` | Show up to three series over time, told apart by line style. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/data-display-charts--docs) |
 | CodeBlock | `CodeBlock` | Multi-line code samples with a file name and a copy button. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/data-display-code-block--docs) |
 | DescriptionList | `DescriptionList` | Detail data for one record; use Table when the same values should be compared across rows. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/data-display-description-list--docs) |
 | Divider | `Divider` | A subtle line separating adjacent groups or sections without introducing a container. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/data-display-divider--docs) |
