@@ -22,6 +22,7 @@ export interface TabProps {
   value: string;
   /** Visible tab label. */
   label: string;
+  badge?: ReactNode;
   /** Prevents selection and removes the tab from keyboard navigation. */
   disabled?: boolean;
 }
@@ -42,7 +43,7 @@ export interface TabsProps {
   children: ReactNode;
 }
 
-export function Tab({ value, label, disabled = false }: TabProps) {
+export function Tab({ value, label, badge, disabled = false }: TabProps) {
   const context = useTabsContext('Tab');
   const index = context.tabValues.indexOf(value);
   const selected = context.value === value;
@@ -83,7 +84,7 @@ export function Tab({ value, label, disabled = false }: TabProps) {
       onClick={() => { if (!disabled) context.onChange(value); }}
       onKeyDown={handleKeyDown}
     >
-      {label}
+      {label}{' '}{badge}
     </button>
   );
 }

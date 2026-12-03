@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import type { PointerEvent as ReactPointerEvent } from 'react';
 import './NavItem.css';
 import { Icon } from '../Icon';
@@ -10,6 +11,7 @@ export interface NavItemProps {
   status?: NavItemStatus;
   /** Text label displayed inside the nav item. */
   label?: string;
+  badge?: ReactNode;
   /** Callback fired when the item is clicked. */
   onClick?: () => void;
   /** When provided, renders an <a> tag instead of a <button>. */
@@ -25,6 +27,7 @@ export interface NavItemProps {
 export function NavItem({
   status = 'default',
   label = '',
+  badge,
   onClick,
   href,
   hasMenu = false,
@@ -49,7 +52,7 @@ export function NavItem({
     onPointerEnter: (event: ReactPointerEvent<HTMLElement>) => megaMenu?.scheduleOpen(event.currentTarget, menuId),
     onPointerLeave: () => megaMenu?.scheduleClose(),
   } : {};
-  const content = <><span className="nav-item__label">{label}</span>{hasMenu && <Icon className="nav-item__chevron" name="chevron-down" size={16} aria-hidden="true" />}</>;
+  const content = <><span className="nav-item__label">{label}</span>{' '}{badge}{hasMenu && <Icon className="nav-item__chevron" name="chevron-down" size={16} aria-hidden="true" />}</>;
 
   if (hasMenu) {
     return <button className="nav-item" data-status={status} type="button" {...menuProps} onClick={(event) => toggleMenu(event.currentTarget)}>{content}</button>;

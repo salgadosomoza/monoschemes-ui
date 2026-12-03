@@ -21,6 +21,9 @@
   transition: border-color var(--duration-instant) var(--ease-out);
 }
 
+.nav-item__label + .badge { margin-inline-start: var(--gap-xs); }
+.nav-item[data-has-menu] .nav-item__label + .badge { margin-inline-start: 0; }
+
 .nav-item__label { display: inline; border-bottom: 1px solid transparent; transition: border-color var(--duration-instant) var(--ease-out); }
 .nav-item__chevron { flex: 0 0 auto;transition:transform var(--duration-fast) var(--ease-out); }
 .nav-item[aria-expanded="true"] .nav-item__chevron { transform:rotate(180deg); }

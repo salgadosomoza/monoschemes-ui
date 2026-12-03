@@ -241,6 +241,19 @@ Props:
 - src (string)
 - alt (string, default "")
 
+### Badge
+
+- React: `Badge`
+- Use for: A count or dot on a tab, icon or nav item. To label a thing use Tag.
+- Docs: https://monoschemes.salgadosomoza.com/?path=/docs/data-display-badge--docs
+- Figma node: 66:3222
+
+Props:
+- count (number)
+- max (number, default 99)
+- dot (boolean, default false)
+- label (string)
+
 ### CodeBlock
 
 - React: `CodeBlock`
@@ -1227,6 +1240,7 @@ Props:
 
 Parts:
 - Nav/Item (`NavItem`)
+  - badge (slot)
   - label (string)
   - href (string)
   - status (variant: "default", "hover", "active", default "default")
@@ -1422,6 +1436,7 @@ Props:
 
 Parts:
 - Tabs/Tab (`Tab`)
+  - badge (slot)
   - value (string)
   - label (string)
   - disabled (boolean, default false)

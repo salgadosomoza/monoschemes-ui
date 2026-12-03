@@ -51,6 +51,18 @@
         "children": { "type": "slot" }
       }
     },
+    "Badge": {
+      "react": "Badge",
+      "figmaNode": "66:3222",
+      "storybook": "data-display-badge--docs",
+      "useFor": "A count or dot on a tab, icon or nav item. To label a thing use Tag.",
+      "props": {
+        "count": { "type": "number" },
+        "max": { "type": "number", "default": 99 },
+        "dot": { "type": "boolean", "default": false },
+        "label": { "type": "string", "required": true }
+      }
+    },
     "Avatar": {
       "react": "Avatar",
       "storybook": "data-display-avatar--docs",
@@ -1428,6 +1440,7 @@
       "storybook": "navigation-tabs--docs",
       "figmaNode": "2260:1167",
       "props": {
+        "badge": { "type": "slot" },
         "value": { "type": "string" },
         "label": { "type": "string" },
         "disabled": { "type": "boolean", "default": false }
@@ -1723,6 +1736,7 @@
       "storybook": "navigation-app-header-nav-item--docs",
       "figmaNode": "673:2099",
       "props": {
+        "badge": { "type": "slot" },
         "label": { "type": "string" },
         "href": { "type": "string" },
         "status": { "type": "variant", "values": ["default", "hover", "active"], "default": "default" },

@@ -75,3 +75,4 @@ export * from './ThemeSwitcher';
 export * from './Stack';
 export * from './Inline';
 export * from './PageHeader';
+export * from './Badge';

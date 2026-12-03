@@ -1,0 +1,32 @@
+.badge {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-inline-size: 16px;
+  block-size: 16px;
+  padding-inline: 6px;
+  border-radius: var(--radius-full);
+  background: var(--color-text-strong);
+  color: var(--color-bg-page);
+  font-family: var(--font-family);
+  font-size: 11px;
+  line-height: 16px;
+}
+
+.badge[data-dot] {
+  min-inline-size: 8px;
+  block-size: 8px;
+  padding: 0;
+}
+
+.badge__label {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
