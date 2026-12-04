@@ -28,4 +28,12 @@ export const Detail: Story = {
 };
 
 export const TitleOnly: Story = { args: { title: 'Projects' } };
-export const Mobile: Story = { ...Detail, globals: { viewport: { value: 'mobile375', isRotated: false } } };
+export const Mobile: Story = {
+  ...Detail,
+  globals: { viewport: { value: 'mobile375', isRotated: false } },
+  parameters: { design: { ...meta.parameters.design, url: meta.parameters.design.url.replace('3118-1912', '3154-1147') } },
+  play: ({ canvasElement }) => {
+    const title = canvasElement.querySelector('header h1');
+    if (title?.textContent !== Detail.args?.title) throw new Error('The mobile title must retain its h1 semantics.');
+  },
+};

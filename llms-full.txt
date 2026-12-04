@@ -1198,6 +1198,7 @@ Props:
 - meta (slot)
 
 Parts:
+- Footer/Mobile
 - Footer/Column (`FooterColumn`)
   - heading (string)
   - children (slot)
@@ -1395,6 +1396,9 @@ Props:
 - meta (slot)
 - actions (slot)
 - headingLevel (enum: 1, 2, default 1)
+
+Parts:
+- Page header/Mobile
 
 ### Pagination
 

@@ -103,6 +103,7 @@ export const Minimal: Story = {
 };
 
 export const Mobile: Story = {
+  parameters: { design: { type: 'figma', url: `${FIGMA_BASE}3155-457` } },
   args: { columns: null, legal: '© 2026 MonoSchemes. All rights reserved.' },
   globals: { viewport: { value: '375-812', isRotated: false } },
   render: (args) => (
