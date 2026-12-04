@@ -11,7 +11,7 @@ import './storybook-home.css';
 const sections = [
   { title: 'Foundations', icon: 'palette', description: 'Principles, color, type, spacing, grid, motion, icons and the inverse zone.', href: '/?path=/docs/foundations-principles--docs' },
   { title: 'Components', icon: 'box', description: 'Accessible React components for actions, forms, navigation, feedback, data, layout and agents.', href: '/?path=/docs/actions-button--docs' },
-  { title: 'Patterns', icon: 'file-text', description: 'Recipes that combine components into common screens, such as listings and detail pages.', href: '/?path=/docs/patterns-listing-card--docs' },
+  { title: 'Patterns', icon: 'file-text', description: 'Patterns that combine components into common screens and page sections, such as listings and detail pages.', href: '/?path=/docs/patterns-listing-card--docs' },
 ] satisfies { title: string; icon: IconName; description: string; href: string }[];
 
 const steps = [

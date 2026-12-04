@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Renamed recipes to patterns: `docs/agent-package/recipes.md` is now `patterns.md` and the `recipes` key in `components.json` is now `patterns`.
 - Added `Badge`; `Tabs` and `NavItem` accept a `badge`.
 - `FormDate` supports `type="date-range"`.
 - Added `PageHeader`: breadcrumb, title, optional subtitle, and a row for meta and actions.
