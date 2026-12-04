@@ -12,6 +12,10 @@
 - `Grid` `gap` accepts the same tokens; free CSS values are deprecated.
 - Added `List` and `ListItem`.
 - Added `Popover`.
+### Changed
+
+- PageHeader: the title uses the h4 size below 768 px, matching Page header/Mobile in Figma.
+
 
 ## 0.9.1 — 2026-12-03
 

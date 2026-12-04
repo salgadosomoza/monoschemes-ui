@@ -59,6 +59,7 @@ Referencias: [Roadmap FigJam](https://www.figma.com/board/5e0OseT7Eu8XjlEtpJofVx
 | Hecho | Herramientas para agentes (#102–#105) | Referencias generadas desde el contrato, finder en la skill, manifiestos de Storybook y comando `monoschemes check`. | Actualizar las referencias al cambiar el contrato. |
 | Hecho | Composición con Stack e Inline (#112) | Layout con espaciado por tokens y ejemplos de Patterns migrados. Grid admite los mismos tokens. | Migrar la plantilla Vite por separado. |
 | Hecho | PageHeader (#120) | Cabecera de página con breadcrumb, título, subtítulo y fila adaptable para meta y acciones. | |
+| Hecho | PageHeader y Footer en móvil (K-70, #137) | Título h4 en PageHeader por debajo de 768 px y enlaces al diseño móvil de ambos componentes. | |
 | Hecho | Badge (#123) | Contadores y puntos accesibles para pestañas y enlaces de navegación. | |
 
 ## Diseño y sistema de componentes

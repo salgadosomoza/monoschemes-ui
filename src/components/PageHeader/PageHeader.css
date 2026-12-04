@@ -1,3 +1,11 @@
 .page-header__actions {
   margin-inline-start: auto;
 }
+
+@media (max-width: 767px) {
+  .page-header > .layout-stack > .layout-stack > .text[data-style="h3"] {
+    font-size: var(--font-h4-size);
+    font-weight: var(--font-h4-weight);
+    line-height: var(--font-h4-line-height);
+  }
+}

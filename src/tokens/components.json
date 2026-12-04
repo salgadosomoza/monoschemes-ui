@@ -92,6 +92,7 @@
       },
       "useFor": "A person or account represented by a photo, initials or a system icon."
     },
+    "Page header/Mobile": { "subcomponentOf": "PageHeader", "storybook": "navigation-pageheader--docs", "figmaNode": "3154:1147" },
     "PageHeader": {
       "react": "PageHeader",
       "figmaNode": "3118:1912",
@@ -1040,6 +1041,7 @@
       },
       "useFor": "A subtle line separating adjacent groups or sections without introducing a container."
     },
+    "Footer/Mobile": { "subcomponentOf": "Footer", "storybook": "layout-footer--docs", "figmaNode": "3155:457" },
     "Footer": {
       "react": "Footer",
       "useFor": "Page footer with link columns, legal text and meta links; type minimal for one-page sites, CVs and landing pages.",
