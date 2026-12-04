@@ -21,7 +21,7 @@ Use this project as a starting point for a product prototype, not as a productio
 ## Work loop
 
 1. Inspect the existing screen and package declarations.
-2. Build the smallest complete version of the requested flow, reusing a recipe when one fits.
+2. Build the smallest complete version of the requested flow, reusing a pattern when one fits.
 3. Run `npm run typecheck` and `npm run build`.
 4. Check the screen in Light and Dark, including inverse sections, at desktop and mobile widths.
 5. Report what is implemented, what is mocked, and any component or pattern missing from MonoSchemes. Do not silently invent a reusable component API.

@@ -33,7 +33,7 @@ npm run check:dist
 npm pack --dry-run
 ```
 
-Revisa que el paquete contiene `dist/`, `README.md`, `LICENSE`, `docs/agent-package/AGENTS.md`, `docs/agent-package/recipes.md`, `skills/monoschemes-ui/SKILL.md`, `src/tokens/components.json`, `src/tokens/tokens.json` y `llms.txt`, además de `package.json`; comprueba que no arrastra pruebas, stories, secretos ni archivos de trabajo. Confirma que `package.json` declara `name: "@monoschemes/ui"`, `version: "0.1.0"`, `private: false` y `publishConfig.access: "public"`.
+Revisa que el paquete contiene `dist/`, `README.md`, `LICENSE`, `docs/agent-package/AGENTS.md`, `docs/agent-package/patterns.md`, `skills/monoschemes-ui/SKILL.md`, `src/tokens/components.json`, `src/tokens/tokens.json` y `llms.txt`, además de `package.json`; comprueba que no arrastra pruebas, stories, secretos ni archivos de trabajo. Confirma que `package.json` declara `name: "@monoschemes/ui"`, `version: "0.1.0"`, `private: false` y `publishConfig.access: "public"`.
 
 La versión se prepara en un cambio revisado por Carlos. No publiques hasta tener el commit y el push de esa versión.
 

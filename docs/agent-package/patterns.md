@@ -1,6 +1,6 @@
-# MonoSchemes application recipes
+# MonoSchemes application patterns
 
-These short recipes show how to compose the package for common screens. They focus on component choice and state; application-specific layout belongs in the consuming project.
+These short patterns show how to compose the package for common screens and page sections. They focus on component choice and state; application-specific layout belongs in the consuming project.
 
 ## Login
 
