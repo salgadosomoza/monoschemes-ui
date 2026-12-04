@@ -2,6 +2,18 @@
 
 These short patterns show how to compose the package for common screens and page sections. They focus on component choice and state; application-specific layout belongs in the consuming project.
 
+## App page
+
+The layout for screens inside an app. `AppHeader` across the top; below it, a row with a 256 px aside holding `SideNav` and a main area with 48 px horizontal and 40 px vertical padding. The main area always starts with `PageHeader` (breadcrumb, title, optional subtitle, then meta and up to two actions). What follows is free: `Stat`, `Tabs`, `Table`, forms or `List`. Dashboard with filters and Settings are App pages filled in.
+
+## Marketing page
+
+The layout for a public page that presents something: a club, a project, a place. `AppHeader` with one primary `Button`, a hero (overline, `Text style="display-3"`, a `body-1` lead, a primary and a secondary `Button size="lg"`, and an `Image ratio="4:3"`), as many sections as needed (an `h3` and their content: `Card/Feature`, `Stat`, `CardImage`, `Prose`), a closing call to action on `bg/surface` and the default `Footer`. Desktop margins are 64 px. Featured section and Responsive card grid fit inside its sections.
+
+## Docs page
+
+The layout for documentation and long reading. `AppHeader`, a 256 px aside with one `SideNav` per group, a 720 px article and a 240 px “On this page” index of `Link size="medium"` items, one per `h4`. The article starts with `PageHeader` showing only the breadcrumb, title and subtitle; the body follows the Prose rules, with `CodeBlock` for code and `InlineNotification` for notes. End with a `Divider` and previous and next links, then the minimal `Footer`.
+
 ## Login
 
 Use `FormInput` for email, `FormPassword` for a revealable password, `FormCheckbox` for “remember me”, `Button type="submit"` for the primary action, `Link` for password recovery, and `InlineNotification` for a failed sign-in.
@@ -40,11 +52,11 @@ Compose `AppHeader`, `SideNav`, `Stat`, `FormMultiSelect`, and `Table`. Table ca
 
 ```tsx
 <Table
-  aria-label="Campaigns"
+  aria-label="Workshops"
   columns={columns}
   data={filteredRows}
   searchable
-  searchPlaceholder="Search campaigns"
+  searchPlaceholder="Search workshops"
   selectable
   getRowKey={(row) => row.id}
   selectionActions={<Button variant="secondary" size="sm" label="Archive selected" onClick={archiveSelected} />}
