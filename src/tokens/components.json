@@ -2036,6 +2036,9 @@
       }
     },
     "patterns": [
+      { "name": "app-page", "file": "docs/agent-package/patterns.md", "uses": ["AppHeader", "SideNav", "PageHeader"] },
+      { "name": "marketing-page", "file": "docs/agent-package/patterns.md", "uses": ["AppHeader", "Text", "Button", "Image", "Stat", "Card/Feature", "Footer"] },
+      { "name": "docs-page", "file": "docs/agent-package/patterns.md", "uses": ["AppHeader", "SideNav", "PageHeader", "Prose", "CodeBlock", "Link", "Footer"] },
       { "name": "login", "file": "docs/agent-package/patterns.md", "uses": ["Form/Input", "Form/Password", "Form/Checkbox", "Button", "Link", "Notification/InlineNotification"] },
       { "name": "settings", "file": "docs/agent-package/patterns.md", "uses": ["Tabs", "Form/Input", "Form/Select", "SegmentedControl", "Form/Toggle", "Button"] },
       { "name": "filtered-dashboard", "file": "docs/agent-package/patterns.md", "uses": ["AppHeader", "SideNav", "Stat", "Form/Search", "Form/Multi-select", "Table", "Pagination", "EmptyState"] },
