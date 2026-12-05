@@ -818,7 +818,7 @@
     },
     "Stack": {
       "react": "Stack",
-      "figmaNode": "3092:457",
+      "figmaNode": "3160:4523",
       "useFor": "Vertical spacing between components: form fields, a title and its description, page sections. Use Inline for rows and Grid for aligned columns.",
       "storybook": "layout-stack--docs",
       "props": {
@@ -829,7 +829,7 @@
     },
     "Inline": {
       "react": "Inline",
-      "figmaNode": "3092:457",
+      "figmaNode": "3160:4554",
       "useFor": "Components in a row: action buttons, a title with an action, tags. Wraps, and can stack below 768 px with stackBelow.",
       "storybook": "layout-inline--docs",
       "props": {
@@ -1176,7 +1176,7 @@
     },
     "List": {
       "react": "List",
-      "figmaNode": "66:3180",
+      "figmaNode": "3124:2689",
       "storybook": "data-display-list--docs",
       "useFor": "Rows of the same kind of thing with a title, an optional line, a value and an action. Use Table for several columns to compare, Card for rich content.",
       "props": {
@@ -1186,6 +1186,7 @@
     },
     "ListItem": {
       "react": "ListItem",
+      "figmaNode": "3160:4381",
       "subcomponentOf": "List",
       "storybook": "data-display-list--docs",
       "props": {

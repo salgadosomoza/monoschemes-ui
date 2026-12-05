@@ -15,6 +15,7 @@
 - Added `Popover`.
 ### Changed
 
+- Stack, Inline, List and ListItem link to their own components in the Figma kit.
 - PageHeader: the title uses the h4 size below 768 px, matching Page header/Mobile in Figma.
 
 

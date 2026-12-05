@@ -58,6 +58,7 @@ Referencias: [Roadmap FigJam](https://www.figma.com/board/5e0OseT7Eu8XjlEtpJofVx
 | Hecho | Revisión de 0.9.0 (#97–#100) | Publicada en 0.9.1. | |
 | Hecho | Herramientas para agentes (#102–#105) | Referencias generadas desde el contrato, finder en la skill, manifiestos de Storybook y comando `monoschemes check`. | Actualizar las referencias al cambiar el contrato. |
 | Hecho | Composición con Stack e Inline (#112) | Layout con espaciado por tokens y ejemplos de Patterns migrados. Grid admite los mismos tokens. | Migrar la plantilla Vite por separado. |
+| Hecho | Referencias de Figma de Stack, Inline y List (#140) | Stack, Inline, List y ListItem enlazan a sus propios componentes de la librería. | |
 | Hecho | PageHeader (#120) | Cabecera de página con breadcrumb, título, subtítulo y fila adaptable para meta y acciones. | |
 | Hecho | PageHeader y Footer en móvil (K-70, #137) | Título h4 en PageHeader por debajo de 768 px y enlaces al diseño móvil de ambos componentes. | |
 | Hecho | Patterns de página (#135) | App page, Marketing page y Docs page en Storybook y en la guía del paquete. | |

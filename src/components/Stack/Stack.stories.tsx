@@ -5,7 +5,7 @@ import { FormSelect } from '../FormSelect';
 import { Inline } from '../Inline';
 import { Stack } from '.';
 
-const figma = 'https://www.figma.com/design/XZ8yMM8VJihEwmyFaW6sCB/MonoSchemes-kit?node-id=3092-457';
+const figma = 'https://www.figma.com/design/XZ8yMM8VJihEwmyFaW6sCB/MonoSchemes-kit?node-id=3160-4523';
 const meta = {
   title: 'Layout/Stack',
   component: Stack,

@@ -10,7 +10,7 @@ const meta = {
   component: Inline,
   tags: ['autodocs'],
   parameters: {
-    design: { type: 'figma', url: 'https://www.figma.com/design/XZ8yMM8VJihEwmyFaW6sCB/MonoSchemes-kit?node-id=3092-457' },
+    design: { type: 'figma', url: 'https://www.figma.com/design/XZ8yMM8VJihEwmyFaW6sCB/MonoSchemes-kit?node-id=3160-4554' },
   },
 } satisfies Meta<typeof Inline>;
 export default meta;
