@@ -376,7 +376,7 @@ Props:
 - React: `List`
 - Use for: Rows of the same kind of thing with a title, an optional line, a value and an action. Use Table for several columns to compare, Card for rich content.
 - Docs: https://monoschemes.salgadosomoza.com/?path=/docs/data-display-list--docs
-- Figma node: 66:3180
+- Figma node: 3124:2689
 
 Props:
 - as (enum: "ul", "ol", default "ul")
@@ -1208,7 +1208,7 @@ Parts:
 - React: `Inline`
 - Use for: Components in a row: action buttons, a title with an action, tags. Wraps, and can stack below 768 px with stackBelow.
 - Docs: https://monoschemes.salgadosomoza.com/?path=/docs/layout-inline--docs
-- Figma node: 3092:457
+- Figma node: 3160:4554
 
 Props:
 - gap (enum: "xs", "sm", "md", "lg", "xl", default "md")
@@ -1224,7 +1224,7 @@ Props:
 - React: `Stack`
 - Use for: Vertical spacing between components: form fields, a title and its description, page sections. Use Inline for rows and Grid for aligned columns.
 - Docs: https://monoschemes.salgadosomoza.com/?path=/docs/layout-stack--docs
-- Figma node: 3092:457
+- Figma node: 3160:4523
 
 Props:
 - gap (enum: "xs", "sm", "md", "lg", "xl", default "md")
