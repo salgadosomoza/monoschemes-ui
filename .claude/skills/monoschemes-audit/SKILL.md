@@ -2,6 +2,8 @@
 name: monoschemes-audit
 description: "Audita la coherencia entre los componentes de Figma, el contrato de la UI y React/Storybook. Úsala para revisar props, variantes, estados, nodos y enlaces de Storybook."
 disable-model-invocation: false
+metadata:
+  internal: true
 ---
 
 # MonoSchemes UI Audit

@@ -127,6 +127,14 @@ dist/           # Build output (gitignored)
 
 The npm package includes a consumer-focused [agent guide](docs/agent-package/AGENTS.md), a [component selection map](src/tokens/components.json), [application patterns](docs/agent-package/patterns.md), a [Claude Code skill](skills/monoschemes-ui/SKILL.md), and [`llms.txt`](llms.txt). The guide is separate from the repository's root `AGENTS.md`, which contains maintainer instructions.
 
+Install the skill in Claude Code, Codex, Cursor or any agent that reads `SKILL.md`:
+
+```bash
+npx skills add salgadosomoza/monoschemes-ui
+```
+
+Then ask your agent for a screen and check the result with `npx monoschemes check src`.
+
 For a new React + TypeScript prototype, copy the [Vite prototype starter](templates/vite-prototype/README.md):
 
 ```bash

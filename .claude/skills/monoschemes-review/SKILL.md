@@ -2,6 +2,8 @@
 name: monoschemes-review
 description: "Revisa cambios de MonoSchemes UI antes de integrarlos. Úsala para encontrar problemas de API, accesibilidad, tokens, Figma, Storybook o regresiones."
 disable-model-invocation: false
+metadata:
+  internal: true
 ---
 
 # MonoSchemes UI Review
