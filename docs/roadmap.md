@@ -1,6 +1,6 @@
 # MonoSchemes · roadmap de diseño, UI y agentes
 
-Actualizado: 29 de noviembre de 2026.
+Actualizado: 9 de diciembre de 2026.
 
 ## Cómo usar este roadmap
 
@@ -27,6 +27,13 @@ Referencias: [Roadmap FigJam](https://www.figma.com/board/5e0OseT7Eu8XjlEtpJofVx
 
 | Estado | Trabajo | Situación | Siguiente acción |
 |---|---|---|---|
+| Hecho | FormDate con rango (#121) | FormDate admite `type="date-range"`. | |
+| Hecho | List (#122) | List y ListItem agrupan filas del mismo tipo. | |
+| Hecho | Popover (#124) | Panel anclado con texto corto y hasta dos acciones. | |
+| Hecho | ConfirmDialog (#125) | Diálogo de confirmación para acciones destructivas. | |
+| Hecho | Gráficos (#126) | BarChart y LineChart para gráficos monocromos sencillos. | |
+| Hecho | Renombrado a patterns (#134) | La guía y el contrato usan `patterns`. | |
+| En curso | Publicación 0.10.0 (#142) | Release preparada para distribuir el CLI, los patrones y los componentes nuevos. | Verificar la publicación en npm y actualizar la plantilla. |
 | Hecho | Combobox y escala mono (#20, #23) | FormCombobox y la escala JetBrains Mono para Kbd y CodeBlock están implementados y probados. | Mantener contrato, documentación y estilos alineados con Figma. |
 | Hecho | Pendientes #13, #14 y #16 | CommandPalette (#13, PR #19), plantilla Vite (#14, PR #14) y Drawer (#16, PR #21) están integrados en `main`. | Mantener las stories y el contrato alineados con el sistema. |
 | Hecho | EmptyState y publicación 0.2.0 (#17) | Título y descripción centrados con prueba de regresión; el paquete incluye CommandPalette, Drawer y la plantilla actualizada. npm publica 0.2.0 como `latest` mediante Trusted Publishing. | Mantener la versión de la plantilla alineada con futuros releases. |
@@ -82,7 +89,7 @@ Referencias: [Roadmap FigJam](https://www.figma.com/board/5e0OseT7Eu8XjlEtpJofVx
 | Hecho | Toast | Diseño de Figma implementado (K-27, C-08, I-04): iconos y semántica por tipo, tratamiento visual de error y presentación en Light, Dark e `inverse`. |
 | Hecho | Decisiones de color C-05 | C-05 queda cerrado según el Sheet: D2 usa `border/default`, D3 usa `bg/inverse` y D4 usa el color del texto para el subrayado y `border-focused` para el foco. No hacen falta tokens nuevos; Divider, Modal, ProgressBar y Button ya cumplen. |
 | Hecho | Tooltip | Diseñado e implementado según K-28, con acceso por teclado, posición adaptativa y soporte Light, Dark e `inverse`. |
-| Aplazado | Popover | Esperar a que exista un caso real antes de diseñarlo o implementarlo (K-29). |
+| Hecho | Popover | Implementado en #124 con un caso real: panel anclado con texto corto y hasta dos acciones. |
 | Hecho | CommandPalette y Drawer | CommandPalette (#13, PR #19) y Drawer (#16, PR #21) están implementados y en `main`. |
 | Hecho | FormCombobox (#20) | Selector de una opción con búsqueda sin acentos, lista accesible y estados para resultados, vacío y carga remota. |
 | Hecho | Escala mono (#23) | Añadidos mono/caption, mono/body 2 y mono/body 1; Kbd y CodeBlock usan JetBrains Mono. |

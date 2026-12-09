@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.10.0 — 2026-12-09
 
 - Added the App page, Marketing page and Docs page patterns.
 - Renamed recipes to patterns: `docs/agent-package/recipes.md` is now `patterns.md` and the `recipes` key in `components.json` is now `patterns`.
@@ -13,11 +13,8 @@
 - `Grid` `gap` accepts the same tokens; free CSS values are deprecated.
 - Added `List` and `ListItem`.
 - Added `Popover`.
-### Changed
-
 - Stack, Inline, List and ListItem link to their own components in the Figma kit.
 - PageHeader: the title uses the h4 size below 768 px, matching Page header/Mobile in Figma.
-
 
 ## 0.9.1 — 2026-12-03
 

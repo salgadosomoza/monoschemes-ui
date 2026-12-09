@@ -54,7 +54,7 @@ export function App() {
                   Use this page to explore a product flow with real MonoSchemes components.
                 </Text>
               </div>
-              <Button label="Create project" iconLeft="plus" />
+              <Button variant="secondary" label="Create project" iconLeft="plus" />
             </div>
 
             <Card>

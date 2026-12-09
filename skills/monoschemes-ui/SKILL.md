@@ -7,7 +7,7 @@ description: Build application screens with the installed @monoschemes/ui React 
 
 ## Workflow
 
-1. Read the consumer `README.md`, `docs/agent-package/AGENTS.md`, `docs/agent-package/patterns.md` and `llms.txt` shipped with the package. The patterns cover login, settings, dashboard with filters, landing page with a contrasting hero, detail page, multi-step form, view states, listing card, photo gallery, agent conversation, featured section, responsive card grid, experience entry, article content and cookie preferences. `llms-full.txt` lists every component with its props and parts.
+1. Read the consumer `README.md`, `docs/agent-package/AGENTS.md`, `docs/agent-package/patterns.md` and `llms.txt` shipped with the package. The patterns cover app page, marketing page, docs page, login, settings, dashboard with filters, landing page with a contrasting hero, detail page, multi-step form, view states, listing card, photo gallery, agent conversation, featured section, responsive card grid, experience entry, article content and cookie preferences. `llms-full.txt` lists every component with its props and parts.
 2. Inspect the installed package declarations at `node_modules/@monoschemes/ui/dist/index.d.ts`. Use the exact component names, prop names, and union values from these types.
 3. Use `src/tokens/components.json` to find the matching design-system component and its Figma node. Use Storybook docs for rendered examples and interaction states.
 4. Import `@monoschemes/ui/style.css` once. Load Inter and JetBrains Mono from the application; they are not included in the package.
@@ -19,6 +19,10 @@ description: Build application screens with the installed @monoschemes/ui React 
 10. Validate types and production build, then check both page themes and any inverse zone.
 
 ## Component selection reminders
+
+- Layout: `Stack` for vertical spacing, `Inline` for rows, `Grid` for aligned columns, `Container` for page width. Set spacing with the `gap` tokens.
+- Top of an app page: `PageHeader`. Rows of the same kind of thing: `List` and `ListItem`.
+- Destructive confirmation: `ConfirmDialog`. Small anchored panel: `Popover`. Counts on tabs or nav items: `Badge`. Simple charts: `BarChart` and `LineChart`.
 
 - Actions: `Button`. Navigation: `Link`, `NavItem`, or `SideNavItem`.
 - Form controls: use the matching `Form*` component; `FormCombobox` searches a single-choice list, `FormMultiSelect` supports several choices, and `FormPassword` includes show/hide behavior.
