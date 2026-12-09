@@ -1,6 +1,6 @@
 # MonoSchemes · roadmap de diseño, UI y agentes
 
-Actualizado: 29 de noviembre de 2026.
+Actualizado: 9 de diciembre de 2026.
 
 ## Cómo usar este roadmap
 
@@ -27,6 +27,13 @@ Referencias: [Roadmap FigJam](https://www.figma.com/board/5e0OseT7Eu8XjlEtpJofVx
 
 | Estado | Trabajo | Situación | Siguiente acción |
 |---|---|---|---|
+| Hecho | FormDate con rango (#121) | FormDate admite `type="date-range"`. | |
+| Hecho | List (#122) | List y ListItem agrupan filas del mismo tipo. | |
+| Hecho | Popover (#124) | Panel anclado con texto corto y hasta dos acciones. | |
+| Hecho | ConfirmDialog (#125) | Diálogo de confirmación para acciones destructivas. | |
+| Hecho | Gráficos (#126) | BarChart y LineChart para gráficos monocromos sencillos. | |
+| Hecho | Renombrado a patterns (#134) | La guía y el contrato usan `patterns`. | |
+| Hecho | Publicación 0.10.0 (#142) | npm publica 0.10.0 como `latest` con el CLI, los patrones y los componentes nuevos. | Mantener la plantilla alineada con cada release. |
 | Hecho | Combobox y escala mono (#20, #23) | FormCombobox y la escala JetBrains Mono para Kbd y CodeBlock están implementados y probados. | Mantener contrato, documentación y estilos alineados con Figma. |
 | Hecho | Pendientes #13, #14 y #16 | CommandPalette (#13, PR #19), plantilla Vite (#14, PR #14) y Drawer (#16, PR #21) están integrados en `main`. | Mantener las stories y el contrato alineados con el sistema. |
 | Hecho | EmptyState y publicación 0.2.0 (#17) | Título y descripción centrados con prueba de regresión; el paquete incluye CommandPalette, Drawer y la plantilla actualizada. npm publica 0.2.0 como `latest` mediante Trusted Publishing. | Mantener la versión de la plantilla alineada con futuros releases. |
@@ -41,7 +48,7 @@ Referencias: [Roadmap FigJam](https://www.figma.com/board/5e0OseT7Eu8XjlEtpJofVx
 | Hecho | Recetas y DescriptionList | Las siete recetas y DescriptionList están integrados; la receta de dashboard usa búsqueda, selección y paginación de Table. Detail incluye Map y dirección en el bloque Location (#43). | Mantener los ejemplos alineados con futuras APIs. |
 | Hecho | Foundations T-04 y T-05 (#49) | Separadores con borde suave, bordes y foco de controles con contraste y alturas de línea en múltiplos de 4 px. | Mantener los tokens CSS y JSON alineados con Figma. |
 | Hecho | Descargas con Link (#44) | Link admite `href` y `download` para descargas nativas. | Adoptar el enlace de descarga del CV cuando la web actualice el paquete. |
-| Hecho | Plantilla de arranque Vite | PR #14 integrada; la dependencia y su lockfile apuntan a `@monoschemes/ui` 0.9.1. Usa `DescriptionList` y la escala adaptable de `Text`. | Mantener la versión de la plantilla alineada con cada release. |
+| Hecho | Plantilla de arranque Vite | PR #14 integrada; la dependencia y su lockfile apuntan a `@monoschemes/ui` 0.10.0. Usa `DescriptionList` y la escala adaptable de `Text`. | Mantener la versión de la plantilla alineada con cada release. |
 | Hecho | Verificación automática de tokens y contrato | `npm run check:design-system` valida referencias a primitivos y tokens CSS, y estructura básica del contrato sin pretender comparar datos con Figma. CI corre lint, tipos, tests, builds, `check:dist`, smoke test y esta validación en PR y push a `main`. | Ampliar solo ante una regla concreta y verificable; Figma y accesibilidad visual siguen requiriendo revisión explícita. |
 | Hecho | [Storybook público](https://monoschemes.salgadosomoza.com/) (#45) | Workers Builds sirve Storybook y /llms.txt. Start here, metadatos de marca y cuatro Docs incorporados en #54. | Ampliar las Docs con ejemplos y pautas de uso. Agents incorpora los seis marcos de Figma en ocho páginas de Docs (#64). |
 | Bloqueado | Code Connect (#69) | La API rechazó la conexión de Button en el plan Professional y solicitó Organization o Enterprise. Las historias y el contrato conservan los enlaces de Figma. | Repetir una conexión simple si cambia el plan o Figma anuncia soporte para Professional. |
@@ -82,7 +89,7 @@ Referencias: [Roadmap FigJam](https://www.figma.com/board/5e0OseT7Eu8XjlEtpJofVx
 | Hecho | Toast | Diseño de Figma implementado (K-27, C-08, I-04): iconos y semántica por tipo, tratamiento visual de error y presentación en Light, Dark e `inverse`. |
 | Hecho | Decisiones de color C-05 | C-05 queda cerrado según el Sheet: D2 usa `border/default`, D3 usa `bg/inverse` y D4 usa el color del texto para el subrayado y `border-focused` para el foco. No hacen falta tokens nuevos; Divider, Modal, ProgressBar y Button ya cumplen. |
 | Hecho | Tooltip | Diseñado e implementado según K-28, con acceso por teclado, posición adaptativa y soporte Light, Dark e `inverse`. |
-| Aplazado | Popover | Esperar a que exista un caso real antes de diseñarlo o implementarlo (K-29). |
+| Hecho | Popover | Implementado en #124 con un caso real: panel anclado con texto corto y hasta dos acciones. |
 | Hecho | CommandPalette y Drawer | CommandPalette (#13, PR #19) y Drawer (#16, PR #21) están implementados y en `main`. |
 | Hecho | FormCombobox (#20) | Selector de una opción con búsqueda sin acentos, lista accesible y estados para resultados, vacío y carga remota. |
 | Hecho | Escala mono (#23) | Añadidos mono/caption, mono/body 2 y mono/body 1; Kbd y CodeBlock usan JetBrains Mono. |
@@ -131,7 +138,7 @@ Las páginas de prueba de Figma son referencias de exploración, no entregas ind
 |---|---|---|
 | Hecho | Registro de resultados | Las rondas y auditorías están consolidadas en Sheets; este roadmap y `docs/agent-test/results.md` conservan prioridades e interpretación. |
 | Hecho | Recetas y DescriptionList | Las siete recetas y DescriptionList ya están integrados. La receta de dashboard usa las capacidades propias de búsqueda, selección y paginación de Table. | Mantener ejemplos alineados con cambios de API. |
-| Hecho | Plantilla inicial Vite | PR #14 integrada y actualizada para `@monoschemes/ui` 0.8.0. |
+| Hecho | Plantilla inicial Vite | PR #14 integrada y actualizada para `@monoschemes/ui` 0.10.0. |
 | Hecho | Verificación automática de contrato y tokens | Valida referencias locales y forma del JSON; no compara con Figma ni reemplaza la revisión accesible de Storybook. |
 | Después de cambios sustantivos | Nueva prueba comparativa | Repetir las mismas tareas y métricas solo cuando cambien de forma material las instrucciones, recetas o APIs. La muestra seguirá siendo pequeña y debe presentarse como tal. |
 
