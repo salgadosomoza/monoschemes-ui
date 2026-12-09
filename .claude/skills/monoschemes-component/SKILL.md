@@ -2,6 +2,8 @@
 name: monoschemes-component
 description: "Prepara una especificación de diseño y API para componentes MonoSchemes. Úsala para proponer componentes nuevos, revisar una API o analizar cambios y estados."
 disable-model-invocation: false
+metadata:
+  internal: true
 ---
 
 # MonoSchemes Component Spec
