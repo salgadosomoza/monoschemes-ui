@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.11.0 — 2026-12-15
+
+### Added
+
+- Link accepts short sizes and JSX children.
+- FormCheckbox and FormToggle accept controlled and default boolean checked states.
+- Text forwards HTML attributes. Stack, Inline, and Container support semantic layout tags.
+
+### Changed
+
+- The CLI checks primary actions within each view, including overlay views, and reports the names and lines of both conflicting buttons.
+- Consumer examples use the new APIs and explain the layout and form defaults.
+
+### Deprecated
+
+- Link sizes `small`, `medium`, and `large`. Use `sm`, `md`, and `lg`.
+- FormToggle `status` and the binary FormCheckbox `status` values. Use `checked`. Keep using `status="indeterminate"` for mixed checkboxes.
+
 ## 0.10.2 — 2026-12-15
 
 - Make narrow tab lists scroll horizontally and keep keyboard focus visible.

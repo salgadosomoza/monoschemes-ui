@@ -486,6 +486,8 @@
           ],
           "default": "label"
         },
+        "checked": { "type": "boolean", "description": "Controlled state. Takes precedence over status." },
+        "defaultChecked": { "type": "boolean", "default": false, "description": "Initial uncontrolled state." },
         "status": {
           "type": "variant",
           "values": [
@@ -493,8 +495,9 @@
             "active",
             "indeterminate"
           ],
-          "default": "inactive"
+          "description": "Use indeterminate for the mixed state. The binary values are deprecated in favor of checked."
         },
+        "onChange": { "type": "function", "description": "Receives the next checked state as a boolean." },
         "error": { "type": "boolean", "default": false },
         "disabled": { "type": "boolean", "default": false }
       }
@@ -797,15 +800,17 @@
           "description": "Use `type=\"icon\"` to hide the label text when the row already shows its title, for example in a ListItem action."
         },
         "label": { "type": "string", "description": "Accessible name, visible only with `type=\"label\"`." },
+        "checked": { "type": "boolean", "description": "Controlled state. Takes precedence over status." },
+        "defaultChecked": { "type": "boolean", "default": false, "description": "Initial uncontrolled state." },
         "status": {
           "type": "variant",
           "values": [
             "inactive",
             "active"
           ],
-          "default": "inactive"
+          "description": "Deprecated. Use checked instead."
         },
-        "onChange": { "type": "function", "description": "Receives the next active state as a boolean. Pair it with status for controlled behavior." },
+        "onChange": { "type": "function", "description": "Receives the next active state as a boolean. Pair it with checked for controlled behavior." },
         "aria-describedby": { "type": "string", "description": "ID of descriptive text associated with the toggle." },
         "error": { "type": "boolean", "default": false },
         "disabled": { "type": "boolean", "default": false }
@@ -817,6 +822,7 @@
       "storybook": "layout-container--docs",
       "figmaNode": "2701:3632",
       "props": {
+        "as": { "type": "enum", "values": ["div", "ul", "ol", "li", "section", "form", "fieldset", "nav", "main", "article", "aside", "header", "footer"], "default": "div" },
         "size": { "type": "variant", "values": ["default", "full"], "default": "default" }
       }
     },
@@ -828,7 +834,7 @@
       "props": {
         "gap": { "type": "enum", "values": ["xs", "sm", "md", "lg", "xl"], "default": "md" },
         "align": { "type": "enum", "values": ["start", "center", "end", "stretch"], "default": "stretch" },
-        "as": { "type": "enum", "values": ["div", "ul", "ol", "li", "section", "form", "fieldset", "nav"], "default": "div" }
+        "as": { "type": "enum", "values": ["div", "ul", "ol", "li", "section", "form", "fieldset", "nav", "main", "article", "aside", "header", "footer"], "default": "div" }
       }
     },
     "Inline": {
@@ -843,7 +849,7 @@
         "wrap": { "type": "boolean", "default": true },
         "stackBelow": { "type": "enum", "values": [768, 1024] },
         "reverse": { "type": "boolean", "default": false },
-        "as": { "type": "enum", "values": ["div", "ul", "ol", "li", "section", "form", "fieldset", "nav"], "default": "div" }
+        "as": { "type": "enum", "values": ["div", "ul", "ol", "li", "section", "form", "fieldset", "nav", "main", "article", "aside", "header", "footer"], "default": "div" }
       }
     },
     "Grid": {
@@ -927,12 +933,16 @@
         "size": {
           "type": "variant",
           "values": [
-            "small",
-            "medium",
-            "large"
+            "sm",
+            "md",
+            "lg"
           ],
-          "default": "medium"
+          "default": "md",
+          "deprecatedValues": ["small", "medium", "large"],
+          "description": "The long size names are deprecated. Use sm, md, or lg."
         },
+        "label": { "type": "string" },
+        "children": { "type": "ReactNode", "description": "Link content. Takes precedence over label." },
         "icon": { "type": "ReactNode", "default": { "component": "Icon", "props": { "name": "download", "size": 16 } } },
         "download": { "type": "boolean | string", "description": "Download a same-origin resource. Use true for the default filename or a string to suggest one." }
       }
@@ -1139,7 +1149,8 @@
             "display"
           ],
           "deprecatedValues": ["display"],
-          "default": "body-1"
+          "default": "body-1",
+          "description": "Typography style. Standard HTML attributes such as id, role, and aria-* are forwarded."
         },
         "tone": { "type": "variant", "values": ["default", "strong", "secondary", "muted", "error"], "default": "default" },
         "color": { "type": "string", "deprecated": true },
@@ -1864,7 +1875,7 @@
         "avoidWhen": "Do not use as a substitute for an action button.",
         "composition": "Place inline links in explanatory text or use them as secondary navigation.",
         "accessibility": "Use a meaningful label and a real href. Keep the built-in focus-visible treatment.",
-        "example": "<Link label=\"View documentation\" href=\"/docs\" />"
+        "example": "<Link size=\"sm\" href=\"/docs\">View documentation</Link>"
       },
       "Text": {
         "intent": "Apply the system's type scale and semantic text colors.",
@@ -1904,7 +1915,7 @@
         "avoidWhen": "Use Form/Radio or SegmentedControl for mutually exclusive choices; use Form/Toggle for an immediate on/off setting.",
         "composition": "Group related choices under a visible fieldset label when there is more than one.",
         "accessibility": "Associate each checkbox with its label and expose the checked state through the component API.",
-        "example": "<FormCheckbox label=\"Remember me\" status={remember ? 'active' : 'inactive'} onChange={setRemember} />"
+        "example": "<FormCheckbox label=\"Remember me\" checked={remember} onChange={setRemember} />"
       },
       "Form/Toggle": {
         "intent": "Set an independent on/off preference.",
@@ -1912,7 +1923,7 @@
         "avoidWhen": "Use Checkbox for form consent or a choice that is submitted with other fields.",
         "composition": "Place the label beside the control and group related preferences vertically.",
         "accessibility": "Keep a persistent label and expose the current boolean state; do not indicate state using color alone.",
-        "example": "<FormToggle label=\"Email notifications\" status={enabled ? 'active' : 'inactive'} onChange={setEnabled} />"
+        "example": "<FormToggle label=\"Email notifications\" checked={enabled} onChange={setEnabled} />"
       },
       "Tabs": {
         "intent": "Switch between related panels within the same view.",

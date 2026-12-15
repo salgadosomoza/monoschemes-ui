@@ -4,7 +4,7 @@ import { Icon } from '../Icon';
 import type { LinkType, LinkSize } from './Link';
 
 const TYPES: LinkType[] = ['default', 'icon'];
-const SIZES: LinkSize[] = ['small', 'medium', 'large'];
+const SIZES: LinkSize[] = ['sm', 'md', 'lg'];
 
 const meta = {
   title: 'Actions/Link',

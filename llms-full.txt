@@ -78,7 +78,9 @@ Props:
 
 Props:
 - type (variant: "default", "icon", default "default")
-- size (variant: "small", "medium", "large", default "medium")
+- size (variant: "sm", "md", "lg", default "md"): The long size names are deprecated. Use sm, md, or lg.
+- label (string)
+- children (ReactNode): Link content. Takes precedence over label.
 - icon (ReactNode, default {"component":"Icon","props":{"name":"download","size":16}})
 - download (boolean | string): Download a same-origin resource. Use true for the default filename or a string to suggest one.
 
@@ -739,7 +741,10 @@ Props:
 
 Props:
 - type (variant: "label", "icon", default "label")
-- status (variant: "inactive", "active", "indeterminate", default "inactive")
+- checked (boolean): Controlled state. Takes precedence over status.
+- defaultChecked (boolean, default false): Initial uncontrolled state.
+- status (variant: "inactive", "active", "indeterminate"): Use indeterminate for the mixed state. The binary values are deprecated in favor of checked.
+- onChange (function): Receives the next checked state as a boolean.
 - error (boolean, default false)
 - disabled (boolean, default false)
 
@@ -1051,8 +1056,10 @@ Props:
 Props:
 - type (variant: "label", "icon", default "label"): Use `type="icon"` to hide the label text when the row already shows its title, for example in a ListItem action.
 - label (string): Accessible name, visible only with `type="label"`.
-- status (variant: "inactive", "active", default "inactive")
-- onChange (function): Receives the next active state as a boolean. Pair it with status for controlled behavior.
+- checked (boolean): Controlled state. Takes precedence over status.
+- defaultChecked (boolean, default false): Initial uncontrolled state.
+- status (variant: "inactive", "active"): Deprecated. Use checked instead.
+- onChange (function): Receives the next active state as a boolean. Pair it with checked for controlled behavior.
 - aria-describedby (string): ID of descriptive text associated with the toggle.
 - error (boolean, default false)
 - disabled (boolean, default false)
@@ -1087,7 +1094,7 @@ Props:
 - Figma node: 130:1708
 
 Props:
-- style (variant: "h1", "h2", "h3", "h4", "h5", "h6", "subtitle-1", "subtitle-2", "body-1", "body-2", "caption", "overline", "display-1", "display-2", "display-3", "display", default "body-1")
+- style (variant: "h1", "h2", "h3", "h4", "h5", "h6", "subtitle-1", "subtitle-2", "body-1", "body-2", "caption", "overline", "display-1", "display-2", "display-3", "display", default "body-1"): Typography style. Standard HTML attributes such as id, role, and aria-* are forwarded.
 - tone (variant: "default", "strong", "secondary", "muted", "error", default "default")
 - color (string)
 - align (enum: "left", "center", "right", default "left")
@@ -1182,6 +1189,7 @@ Props:
 - Figma node: 2701:3632
 
 Props:
+- as (enum: "div", "ul", "ol", "li", "section", "form", "fieldset", "nav", "main", "article", "aside", "header", "footer", default "div")
 - size (variant: "default", "full", default "default")
 
 ### Footer
@@ -1220,7 +1228,7 @@ Props:
 - wrap (boolean, default true)
 - stackBelow (enum: 768, 1024)
 - reverse (boolean, default false)
-- as (enum: "div", "ul", "ol", "li", "section", "form", "fieldset", "nav", default "div")
+- as (enum: "div", "ul", "ol", "li", "section", "form", "fieldset", "nav", "main", "article", "aside", "header", "footer", default "div")
 
 ### Stack
 
@@ -1232,7 +1240,7 @@ Props:
 Props:
 - gap (enum: "xs", "sm", "md", "lg", "xl", default "md")
 - align (enum: "start", "center", "end", "stretch", default "stretch")
-- as (enum: "div", "ul", "ol", "li", "section", "form", "fieldset", "nav", default "div")
+- as (enum: "div", "ul", "ol", "li", "section", "form", "fieldset", "nav", "main", "article", "aside", "header", "footer", default "div")
 
 ### AppHeader
 

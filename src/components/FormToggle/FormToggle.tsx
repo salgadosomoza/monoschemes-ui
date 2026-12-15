@@ -9,11 +9,15 @@ export interface FormToggleProps {
   labels?: Partial<Labels['selection']>;
   /** Shows a text label or icon slot alongside the control. */
   type?: FormToggleType;
-  /** Controlled active state. */
+  /** @deprecated Use checked. */
   status?: FormToggleStatus;
+  /** Controlled active state. Takes precedence over status. */
+  checked?: boolean;
+  /** Initial active state when uncontrolled. */
+  defaultChecked?: boolean;
   /** Accessible name; also rendered as text when type="label". */
   label?: string;
-  /** Callback fired on change. Providing this makes the component controlled. */
+  /** Callback fired on change. Pair it with checked for controlled behavior. */
   onChange?: (active: boolean) => void;
   /** Renders the toggle in a disabled state. */
   disabled?: boolean;
@@ -21,9 +25,15 @@ export interface FormToggleProps {
   'aria-describedby'?: string;
 }
 
+// Library builds preserve NODE_ENV for the consuming app's bundler.
+declare const process: { env: { NODE_ENV?: string } } | undefined;
+let warnedAboutStatus = false;
+
 export function FormToggle({ labels,
   type = 'label',
   status: controlledStatus,
+  checked: controlledChecked,
+  defaultChecked = false,
   label: labelOverride,
   onChange,
   disabled = false,
@@ -35,16 +45,22 @@ export function FormToggle({ labels,
   // No htmlFor on <label> — input is a child so implicit association applies.
   // Using htmlFor + child input causes double-firing in browsers.
   const id = useId();
-  const isControlled = controlledStatus !== undefined;
-  const [internalStatus, setInternalStatus] = useState<FormToggleStatus>('inactive');
-  const status = isControlled ? controlledStatus : internalStatus;
-  const isActive = status === 'active';
+  const isControlled = controlledChecked !== undefined || controlledStatus !== undefined;
+  const [internalChecked, setInternalChecked] = useState(defaultChecked);
+  const isActive = controlledChecked ?? (controlledStatus === undefined ? internalChecked : controlledStatus === 'active');
+  const status = isActive ? 'active' : 'inactive';
+
+  if (controlledStatus !== undefined && !warnedAboutStatus && (
+    import.meta.env?.DEV ||
+    (typeof process !== 'undefined' && process.env.NODE_ENV === 'development')
+  )) {
+    warnedAboutStatus = true;
+    // eslint-disable-next-line no-console
+    console.warn('Toggle status is deprecated. Use checked.');
+  }
 
   function handleChange(checked: boolean) {
-    if (!isControlled) {
-      const next: FormToggleStatus = checked ? 'active' : 'inactive';
-      setInternalStatus(next);
-    }
+    if (!isControlled) setInternalChecked(checked);
     onChange?.(checked);
   }
 
