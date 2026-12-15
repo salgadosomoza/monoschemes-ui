@@ -90,16 +90,16 @@ export function useToast() {
     message: string;
     type: ToastType;
     duration: number;
-    visible: boolean;
-  }>({ message: '', type: 'default', duration: 3000, visible: false });
+    isVisible: boolean;
+  }>({ message: '', type: 'default', duration: 3000, isVisible: false });
 
   const show = useCallback((message: string, options?: UseToastOptions) => {
-    setState({ message, type: options?.type ?? 'default', duration: options?.duration ?? 3000, visible: true });
+    setState({ message, type: options?.type ?? 'default', duration: options?.duration ?? 3000, isVisible: true });
   }, []);
 
   const hide = useCallback(() => {
-    setState(s => ({ ...s, visible: false }));
+    setState(s => ({ ...s, isVisible: false }));
   }, []);
 
-  return { show, hide, toastProps: { ...state, isVisible: state.visible, onClose: hide } };
+  return { show, hide, toastProps: { ...state, onClose: hide } };
 }
