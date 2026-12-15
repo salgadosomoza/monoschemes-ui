@@ -45,6 +45,7 @@ componente enlaza al nodo exacto de Figma mediante `parameters.design`.
 ## Flujo de trabajo
 
 - Codex gestiona autónomamente ramas, commits, push, roadmap y publicación en npm, siguiendo las condiciones de revisión y release de [CONTRIBUTING.md](CONTRIBUTING.md).
+- Después de publicar, trae `origin/main` y la etiqueta a la copia habitual de desarrollo. Si está limpia, deja su rama `main` al día mediante fast-forward y sincroniza las dependencias si cambió el árbol del lockfile. Si hay trabajo local, consérvalo y comunica el bloqueo. Si Storybook está corriendo localmente, verifica que «Start here» muestre la versión publicada en `http://localhost:6006/` y reinicia el servidor si sigue sirviendo la anterior.
 - Los cambios visuales van en una rama y un PR. Codex los integra tras las comprobaciones; la revisión de Claude es opcional y solo se espera si Carlos la solicita. Los cambios internos o de proceso no necesitan revisión visual previa.
 - Al empezar una sesión, revisa las issues abiertas con `design`. Los encargos de Claude llevan `design` y `from:claude`; enlázalos al PR con `Closes #N` y ciérralos al entregar.
 - Al empezar una sesión, revisa también tus PR abiertos y responde a los comentarios nuevos. Si Carlos pide cambios, corrígelos en la misma rama y responde en el hilo; si no hay revisión solicitada, integra tras verificar.
