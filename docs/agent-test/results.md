@@ -1,20 +1,28 @@
-# Pruebas de adopción con agentes · resumen
+<a name="pruebas-de-adopción-con-agentes--resumen"></a>
 
-Los registros por intento, tiempos, puntuaciones, incidencias de la librería y el seguimiento de fricciones están en la pestaña [Prueba agentes de Google Sheets](https://docs.google.com/spreadsheets/d/1ikcrIwANXxgAbemlEyYaduw7WdIrOqd1jYdNTBLUR5w/edit#gid=1506660771). Este archivo conserva la metodología y la interpretación para que las rondas no se lean fuera de contexto.
+# Agent adoption tests · Summary
 
-## Rondas
+Per-attempt records, times, scores, library issues, and friction tracking are in the [agent test tab in Google Sheets](https://docs.google.com/spreadsheets/d/1ikcrIwANXxgAbemlEyYaduw7WdIrOqd1jYdNTBLUR5w/edit#gid=1506660771). This file records the method and interpretation for each round.
 
-- **R1 · diagnóstico histórico, paquete 0.0.1:** 8 intentos contaminados por memoria compartida y por acceso accidental a archivos externos. El paquete no incluía las definiciones de tokens en el CSS publicado; no sirve como comparación limpia.
-- **R2 · línea base válida, tarball 0.0.2:** 4/4 aplicaciones completas; build, lint y TypeScript pasan; fidelidad 47/48. El único error de sistema está en T4: se fijó `data-theme="dark"` donde correspondía una zona `inverse`.
-- **R3 · comparativa, npm 0.1.1 con guía, recetas y skill:** 4/4 completas; build, lint y TypeScript pasan; fidelidad 47/48. Se repite el mismo error en T4. Las fricciones de API observadas se corrigieron después en `2c09750`; la regla de zona `inverse` también se aclaró, pero la repetición demuestra que la documentación por sí sola no evitó el error en esa muestra.
-- **R4 · comprobación focalizada de `inverse`, 19 nov 2026:** T4 se repitió con el requisito visual explícito —hero oscuro en una página Light y claro en Dark— sin nombrar la implementación. Claude Code consultó README, `llms.txt`, la guía y la receta; eligió `data-theme="inverse"`. Build y lint pasan, y Codex confirmó el resultado en ambos temas. Es una sola ejecución, con un prompt distinto: no es comparable con R2/R3 ni permite atribuir el resultado solo a la documentación.
+<a name="rondas"></a>
 
-## Lectura y límites
+## Rounds
 
-R2 y R3 son cuatro tareas únicas cada una, no repeticiones suficientes para estimar variación entre agentes. La muestra no muestra mejora entre versiones y no permite concluir que la guía no ayude en general. Los recuentos de pasos no son fiables en el formato TUI y quedan como N/D; los tiempos son los comunicados al final de cada tarea. La prueba mide integración, comprobaciones y fidelidad de implementación, no una revisión visual independiente de todas las pantallas.
+- **R1 · Historical diagnostic, package 0.0.1:** Shared memory and accidental access to external files contaminated 8 attempts. The published CSS omitted token definitions, so the round cannot serve as a clean comparison.
+- **R2 · Valid baseline, tarball 0.0.2:** 4/4 completed apps. Build, lint, and TypeScript passed. Fidelity was 47/48. The only system error was in T4, where the agent used fixed `data-theme="dark"` for a zone that required `inverse`.
+- **R3 · Comparison, npm 0.1.1 with guide, recipes, and skill:** 4/4 completed apps. Build, lint, and TypeScript passed. Fidelity was 47/48. The T4 error recurred. Commit `2c09750` later addressed the reported API friction. The inverse-zone guidance also became clearer, but documentation alone did not prevent the error in this sample.
+- **R4 · Focused `inverse` check, 19 Nov 2026:** The repeated T4 prompt stated the intended visuals explicitly: a dark hero on a Light page and a light hero on a Dark page. It did not name the implementation. Claude Code consulted the README, `llms.txt`, the guide, and the recipe and chose `data-theme="inverse"`. Build and lint passed, and Codex confirmed the results in both themes. This is one run with a different prompt, so it cannot be compared directly to R2/R3 or attributed to documentation alone.
 
-En R3, npm avisó de cinco vulnerabilidades altas en el árbol heredado de la plantilla. No se cambiaron dependencias durante la prueba para preservar la comparación.
+<a name="lectura-y-límites"></a>
 
-## Próximo uso
+## Interpretation and limits
 
-No repetir las mismas cuatro tareas hasta que cambien materialmente el paquete, las instrucciones o las recetas. R4 aclara que, con el resultado visual esperado explícito, el agente encontró y aplicó `inverse`; por ser un solo caso y cambiar el prompt, no demuestra causalidad ni invalida los resultados históricos. El siguiente trabajo de agentes es revisar las recetas pendientes y decidir si la plantilla inicial Vite sigue siendo útil; nuevas mediciones van a Sheets y aquí se resumen con sus límites.
+R2 and R3 each ran four distinct tasks, too few repetitions to estimate variation between agents. The sample shows no improvement between versions and cannot establish that the guide is generally ineffective. Step counts are unreliable in the TUI format and remain N/D. Times are those reported at the end of each task. The test measures integration, checks, and implementation fidelity. It does not independently review every screen visually.
+
+In R3, npm reported five high-severity vulnerabilities in dependencies inherited from the template. Dependencies were kept fixed to preserve the comparison.
+
+<a name="próximo-uso"></a>
+
+## Next use
+
+Repeat the same four tasks only after material changes to the package, instructions, or recipes. R4 shows that the agent found and applied `inverse` when the expected visual result was explicit. As one case with a changed prompt, it neither establishes causality nor invalidates the historical results. Next, review the pending recipes and decide whether the initial Vite template remains useful. Record new measurements in Sheets and summarize them and their limits here.

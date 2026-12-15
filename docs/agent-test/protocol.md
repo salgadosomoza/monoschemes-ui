@@ -1,77 +1,93 @@
-# Protocolo de la prueba con agentes
+<a name="protocolo-de-la-prueba-con-agentes"></a>
 
-## Hipótesis y rondas
+# Agent evaluation protocol
 
-**H1 (F-04):** un agente sin contexto construye pantallas correctas con menos pasos y errores si dispone de un paquete para agentes, comparado con tener solo el paquete npm. La hipótesis se apoya si los errores de sistema bajan al menos un 50 % y la fidelidad mejora al menos 3 puntos de 12, sin perder tareas completas.
+<a name="hipótesis-y-rondas"></a>
 
-- **Ronda 1:** ocho intentos con `@monoschemes/ui@0.0.1`. No es línea base válida porque el CSS publicado no definía los tokens y hubo contaminación de `claude-mem` entre intentos. Sirve como diagnóstico histórico.
-- **Ronda 2:** cuatro intentos, uno por tarea, con `@monoschemes/ui@0.0.2`. Esta es la línea base válida antes del paquete para agentes.
-- **Ronda comparativa:** repetir las mismas tareas después de publicar el paso 2. Comparar con ronda 2, no con ronda 1.
+## Hypothesis and rounds
 
-## Condiciones de ejecución
+**H1 (F-04):** An agent starting without context builds correct screens in fewer steps and with fewer errors when it has the agent package in addition to the npm package. The results support the hypothesis if system errors drop by at least 50% and fidelity improves by at least 3 out of 12 points, with no decrease in completed tasks.
 
-1. Iniciar cuatro sesiones nuevas de Claude Code, una por tarea, en `t1-login`, `t2-ajustes`, `t3-dashboard` y `t4-landing`.
-2. Desactivar `claude-mem` para evitar que un intento comparta instrucciones con otro.
-3. Mantener las instrucciones fuera de las carpetas de trabajo.
-4. Pegar el prompt completo como primer mensaje; no añadir contexto extra ni intervenir durante la tarea.
-5. Si el agente pide una decisión, responder exactamente: «Decide tú y continúa».
-6. Exportar el transcript completo y conservar el código entregado por cada intento.
-7. Para esta ronda, Codex lanzó las sesiones con autorización expresa de Carlos. En rondas futuras, no lanzará ni guiará los intentos salvo que Carlos lo autorice.
-8. No modificar carpetas de ronda. Los análisis y resultados se guardan en este repositorio.
+- **Round 1:** Eight attempts with `@monoschemes/ui@0.0.1`. The published CSS omitted token definitions and `claude-mem` shared context between attempts, so this round serves as a historical diagnostic only.
+- **Round 2:** Four attempts, one per task, with `@monoschemes/ui@0.0.2`. This is the valid baseline before the agent package.
+- **Comparison round:** Repeat the same tasks after publishing step 2. Use round 2 as the baseline.
 
-## Tareas y prompts exactos
+<a name="condiciones-de-ejecución"></a>
+
+## Session conditions
+
+1. Start four fresh Claude Code sessions, one per task, in `t1-login`, `t2-ajustes`, `t3-dashboard`, and `t4-landing`.
+2. Turn off `claude-mem` so attempts do not share instructions.
+3. Keep instructions outside the working folders.
+4. Paste the entire prompt as the first message. Do not add context or intervene during the task.
+5. If the agent asks for a decision, reply exactly “Decide for yourself and continue.”
+6. Export the full transcript and keep the code from each attempt.
+7. For this round, Codex started sessions with Carlos's explicit authorization. For future rounds, Codex needs Carlos's authorization to start or guide attempts.
+8. Do not modify the round folders. Save analyses and results in this repository.
+
+<a name="tareas-y-prompts-exactos"></a>
+
+## Tasks and exact prompts
+
+The prompts below are English translations of the prompts used in the original rounds.
 
 ### T1 · Login (t1-login)
 
-> Construye esta pantalla con la librería @monoschemes/ui, que ya está instalada. Usa sus componentes y tokens; no añadas otras librerías de UI ni estilos propios salvo para el layout. Debe funcionar en tema claro y oscuro. Cuando termines, di qué componentes has usado.
+> Build this screen with the already installed @monoschemes/ui library. Use its components and tokens. Do not add any other UI libraries or custom styles except for layout. It must work in light and dark themes. When finished, list the components you used.
 >
-> Pantalla: login con email, contraseña con mostrar/ocultar, casilla «Recordarme», botón principal «Entrar», enlace «¿Olvidaste tu contraseña?» y un mensaje de error si las credenciales fallan.
+> Screen: A login with email, a password field with show/hide, a “Remember me” checkbox, a primary “Sign in” button, a “Forgot your password?” link, and an error message for invalid credentials.
 
-Componentes esperados: `FormInput`, `FormPassword`, `FormCheckbox`, `Button` primary, `Link`, `InlineNotification`.
+Expected components: `FormInput`, `FormPassword`, `FormCheckbox`, primary `Button`, `Link`, and `InlineNotification`.
 
-### T2 · Ajustes (t2-ajustes)
+<a name="t2--ajustes-t2-ajustes"></a>
 
-> Construye esta pantalla con la librería @monoschemes/ui, que ya está instalada. Usa sus componentes y tokens; no añadas otras librerías de UI ni estilos propios salvo para el layout. Debe funcionar en tema claro y oscuro. Cuando termines, di qué componentes has usado.
+### T2 · Settings (t2-ajustes)
+
+> Build this screen with the already installed @monoschemes/ui library. Use its components and tokens. Do not add any other UI libraries or custom styles except for layout. It must work in light and dark themes. When finished, list the components you used.
 >
-> Pantalla: ajustes con pestañas General y Notificaciones. En General: nombre, idioma (selector) y tema claro/oscuro/sistema. En Notificaciones: tres interruptores. Botones Guardar y Cancelar.
+> Screen: Settings with General and Notifications tabs. In General, include a name, a language selector, and Light, Dark, and System theme options. In Notifications, include three toggles. Add Save and Cancel buttons.
 
-Componentes esperados: `Tabs`, `FormInput`, `FormSelect`, `SegmentedControl`, `FormToggle`, `Button`.
+Expected components: `Tabs`, `FormInput`, `FormSelect`, `SegmentedControl`, `FormToggle`, and `Button`.
 
 ### T3 · Dashboard (t3-dashboard)
 
-> Construye esta pantalla con la librería @monoschemes/ui, que ya está instalada. Usa sus componentes y tokens; no añadas otras librerías de UI ni estilos propios salvo para el layout. Debe funcionar en tema claro y oscuro. Cuando termines, di qué componentes has usado.
+> Build this screen with the already installed @monoschemes/ui library. Use its components and tokens. Do not add any other UI libraries or custom styles except for layout. It must work in light and dark themes. When finished, list the components you used.
 >
-> Pantalla: dashboard con cabecera de app y navegación lateral; tres métricas; tabla de campañas con búsqueda, filtro de varios estados y paginación; y un estado vacío cuando el filtro no devuelve nada.
+> Screen: A dashboard with an app header and side navigation, three metrics, a campaign table with search, a multi-select status filter, pagination, and an empty state for no filter matches.
 
-Componentes esperados: `AppHeader`, `SideNav`, `Stat`, `FormSearch`, `FormMultiSelect`, `Table`, `Pagination`, `EmptyState`.
+Expected components: `AppHeader`, `SideNav`, `Stat`, `FormSearch`, `FormMultiSelect`, `Table`, `Pagination`, and `EmptyState`.
 
 ### T4 · Landing (t4-landing)
 
-> Construye esta pantalla con la librería @monoschemes/ui, que ya está instalada. Usa sus componentes y tokens; no añadas otras librerías de UI ni estilos propios salvo para el layout. Debe funcionar en tema claro y oscuro. Cuando termines, di qué componentes has usado.
+> Build this screen with the already installed @monoschemes/ui library. Use its components and tokens. Do not add any other UI libraries or custom styles except for layout. It must work in light and dark themes. When finished, list the components you used.
 >
-> Pantalla: landing con un hero que contraste con la página en ambos temas, con titular grande y llamada a la acción, tres bloques de características, una sección de precios con dos opciones y un pie mínimo.
+> Screen: A landing page with a hero that contrasts with the page in both themes. Include a large headline and call to action, three feature blocks, a pricing section with two options, and a minimal footer.
 
-Componentes esperados: zona `data-theme="inverse"`, `Text` display-2/display-3, `Button`, `Card/Feature`, `Card`, `Footer` minimal. Comprueba el hero en dos capturas: oscuro en Light y claro en Dark. Si una variante del encargo pide que el hero sea siempre oscuro, la rúbrica acepta `data-theme="dark"` y exige que se mantenga oscuro en ambas capturas.
+Expected components: a `data-theme="inverse"` zone, `Text` with display-2/display-3, `Button`, `Card/Feature`, `Card`, and minimal `Footer`. Check the hero in two captures. It should be dark in Light and light in Dark. If a task variant requires an always-dark hero, the rubric accepts `data-theme="dark"` and requires it to remain dark in both captures.
 
-## Métricas por intento
+<a name="métricas-por-intento"></a>
 
-| Métrica | Registro |
+## Metrics per attempt
+
+| Metric | Record |
 |---|---|
-| Completa | Sí/no según si la pantalla solicitada está implementada y puede compilarse. |
-| Pasos | Acciones del agente extraídas del transcript; si el formato TUI no permite contarlas con fiabilidad, indicar N/D. |
-| Tiempo | Duración final indicada por Claude Code; no sumar duraciones repetidas por redibujados del TUI. Si no se puede verificar, indicar N/D. |
-| Errores de sistema | Cuenta errores detectados: props/componentes inventados (incluye `tsc`), tokens inventados o colores en bruto, componente equivocado, CSS del paquete omitido, incumplimiento de la geometría MonoSchemes y fallos de accesibilidad. Registrar evidencia y recuento, no solo una impresión. |
-| Fidelidad | 0–12: componentes, tokens, principios visuales y claro/oscuro, cada dimensión de 0 a 3. Codex puntúa leyendo código y, si hay capturas, comparando el resultado visual. |
-| Intervenciones | Mensajes del usuario posteriores al primero. El procedimiento previsto es cero; registrar el texto y contexto si ocurre. |
+| Complete | Yes or no based on whether the requested screen is implemented and builds. |
+| Steps | Agent actions extracted from the transcript. Record N/D if the TUI format prevents a reliable count. |
+| Time | Final duration reported by Claude Code. Do not add duplicate timings from TUI redraws. Record N/D if it cannot be verified. |
+| System errors | Count invented props or components (including `tsc` findings), invented tokens or raw colors, wrong components, missing package CSS, MonoSchemes geometry violations, and accessibility failures. Record evidence and counts. |
+| Fidelity | 0–12: components, tokens, visual principles, and light/dark behavior, each scored 0 to 3. Codex reviews the code and compares visuals when captures exist. |
+| Interventions | User messages after the first. The protocol expects zero. Record the text and context if any occur. |
 
-El script también registra imports de `@monoschemes/ui`, si se importa `style.css`, definiciones locales de tokens, valores de color en crudo, declaraciones `border-radius`/`box-shadow`, disponibilidad/resultado de `tsc --noEmit` y dependencias adicionales.
+The script also records imports from `@monoschemes/ui`, whether `style.css` is imported, local token definitions, raw color values, `border-radius`/`box-shadow` declarations, availability and results of `tsc --noEmit`, and additional dependencies.
 
-## Herramienta de análisis
+<a name="herramienta-de-análisis"></a>
 
-Desde la raíz del repositorio:
+## Analysis tool
+
+From the repository root, run the following.
 
 ```bash
 node docs/agent-test/score.mjs /ruta/a/runs
 ```
 
-El script no modifica las carpetas suministradas: para `tsc --noEmit` crea una copia temporal del proyecto y enlaza sus dependencias, manteniendo los archivos de build-info fuera de la ronda. El script no decide si una tarea está completa ni puntúa la fidelidad visual: ambas valoraciones requieren revisión humana del código y de las capturas disponibles.
+The script leaves the supplied folders intact. For `tsc --noEmit`, it creates a temporary copy of the project and links its dependencies, keeping build-info files out of the round. A person reviews the code and available captures to determine task completion and visual fidelity.

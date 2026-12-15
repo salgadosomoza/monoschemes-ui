@@ -87,26 +87,28 @@ npm run build:storybook
 npm run lint
 ```
 
-### Validar el sitio estático
+<a name="validar-el-sitio-estático"></a>
+
+### Validate the static site
 
 ```bash
 npm run build:storybook
 npx wrangler deploy --config wrangler.toml --dry-run
 ```
 
-El build copia `llms.txt` a la raíz de `storybook-static`.
+The build copies `llms.txt` to the root of `storybook-static`.
 
 ### Storybook 10
 
-Este proyecto usa **Storybook 10**. Ten en cuenta:
+This project uses **Storybook 10**.
 
-- Las utilidades de test se importan desde `storybook/test` (no desde `@storybook/test`).
-- Los *doc blocks* vienen incluidos en `@storybook/addon-docs`; no hace falta `@storybook/blocks`.
-- No añadas `@storybook/blocks` ni `@storybook/test` en su versión 8 — son incompatibles con Storybook 10 y rompen la resolución de dependencias (`ERESOLVE`).
+- Import test utilities from `storybook/test`. The `@storybook/test` import is unsupported here.
+- `@storybook/addon-docs` includes the doc blocks. There is no need to install `@storybook/blocks`.
+- Avoid version 8 of `@storybook/blocks` and `@storybook/test`. They are incompatible with Storybook 10 and break dependency resolution (`ERESOLVE`).
 
 ## Troubleshooting
 
-**`Cannot find module @rollup/rollup-<plataforma>` al arrancar** (p. ej. `@rollup/rollup-darwin-arm64`): es el [bug conocido de npm](https://github.com/npm/cli/issues/4828) con las dependencias opcionales nativas. Suele pasar al copiar un `node_modules` instalado en otra arquitectura. Solución: reinstalar limpio para que baje el binario nativo de tu máquina.
+**`Cannot find module @rollup/rollup-<platform>` on startup** (for example, `@rollup/rollup-darwin-arm64`) is a [known npm bug](https://github.com/npm/cli/issues/4828) involving native optional dependencies. It often happens when `node_modules` was copied from another architecture. Do a clean install to fetch the native binary for your machine.
 
 ```bash
 rm -rf node_modules package-lock.json

@@ -1,28 +1,36 @@
-# Guía de primera publicación en npm
+<a name="guía-de-primera-publicación-en-npm"></a>
 
-Esta guía prepara la publicación pública de `@monoschemes/ui@0.1.0`, después de completar y revisar el paquete para agentes. La versión debe estar committeada y subida al repositorio antes de publicar. No publiques desde una sesión de trabajo no revisada.
+# First npm release guide
 
-## 1. Preparar la cuenta y la organización
+This guide prepares the public release of `@monoschemes/ui@0.1.0` after the agent package has been completed and reviewed. Commit and push the release before publishing. Do not publish from an unreviewed working session.
 
-1. Crea o verifica una cuenta en [npmjs.com](https://www.npmjs.com/signup) y confirma el correo asociado.
-2. Activa la autenticación de dos factores (2FA) para autorización y escrituras. npm requiere 2FA o un token granular con bypass 2FA para publicar; se recomienda publicación interactiva con 2FA.
-3. En npmjs.com, crea la organización `monoschemes` con el plan gratuito de paquetes públicos, o comprueba que ya tienes acceso a ella.
-4. No generes ni guardes tokens de npm en el repositorio. Para la primera publicación, usa el flujo interactivo.
+<a name="1-preparar-la-cuenta-y-la-organización"></a>
 
-## 2. Iniciar sesión y comprobar el acceso
+## 1. Prepare the account and organization
 
-Desde Terminal:
+1. Create or verify an account on [npmjs.com](https://www.npmjs.com/signup) and confirm its email address.
+2. Enable two-factor authentication (2FA) for authorization and writes. npm requires 2FA or a granular token with 2FA bypass to publish. Prefer interactive publishing with 2FA.
+3. On npmjs.com, create the `monoschemes` organization on the free public package plan or confirm that you already have access.
+4. Do not create or store npm tokens in the repository. Use the interactive flow for the first release.
+
+<a name="2-iniciar-sesión-y-comprobar-el-acceso"></a>
+
+## 2. Sign in and verify access
+
+In Terminal, run the following.
 
 ```sh
 npm login --auth-type=web
 npm whoami
 ```
 
-Completa el inicio de sesión en el navegador y el desafío 2FA. Confirma que `npm whoami` muestra la cuenta esperada y que esa cuenta pertenece a `monoschemes`.
+Complete the browser sign-in and 2FA challenge. Confirm that `npm whoami` shows the expected account and that the account belongs to `monoschemes`.
 
-## 3. Preparar la versión
+<a name="3-preparar-la-versión"></a>
 
-Antes de publicar `0.1.0`, confirma que el paso 2 está completo y revisado: documentación de agentes y `llms.txt` incluidos en el paquete, contrato de componentes enriquecido y skill de consumo preparada. Después:
+## 3. Prepare the release
+
+Before releasing `0.1.0`, confirm that step 2 is complete and reviewed. Verify that the package includes the agent docs and `llms.txt`, that the component contract has been expanded, and that the consumer skill is ready. Then run the following.
 
 ```sh
 npm run lint
@@ -33,21 +41,25 @@ npm run check:dist
 npm pack --dry-run
 ```
 
-Revisa que el paquete contiene `dist/`, `README.md`, `LICENSE`, `docs/agent-package/AGENTS.md`, `docs/agent-package/patterns.md`, `skills/monoschemes-ui/SKILL.md`, `src/tokens/components.json`, `src/tokens/tokens.json` y `llms.txt`, además de `package.json`; comprueba que no arrastra pruebas, stories, secretos ni archivos de trabajo. Confirma que `package.json` declara `name: "@monoschemes/ui"`, `version: "0.1.0"`, `private: false` y `publishConfig.access: "public"`.
+Check that the package contains `dist/`, `README.md`, `LICENSE`, `docs/agent-package/AGENTS.md`, `docs/agent-package/patterns.md`, `skills/monoschemes-ui/SKILL.md`, `src/tokens/components.json`, `src/tokens/tokens.json`, `llms.txt`, and `package.json`. Check that tests, stories, secrets, and working files are excluded. Confirm that `package.json` declares `name: "@monoschemes/ui"`, `version: "0.1.0"`, `private: false`, and `publishConfig.access: "public"`.
 
-La versión se prepara en un cambio revisado por Carlos. No publiques hasta tener el commit y el push de esa versión.
+Prepare the release in a change reviewed by Carlos. Publish only after committing and pushing that release.
 
-## 4. Publicar la primera versión pública
+<a name="4-publicar-la-primera-versión-pública"></a>
 
-Desde la raíz del repositorio, después de confirmar que la versión y el paquete están listos:
+## 4. Publish the first public release
+
+Once the release and package are ready, run this from the repository root.
 
 ```sh
 npm publish --access public
 ```
 
-Responde al desafío 2FA interactivo. El flag `--access public` es necesario para que el primer publish de un paquete con scope organizativo sea público.
+Complete the interactive 2FA challenge. The `--access public` flag is required to make the first publication of an organization-scoped package public.
 
-## 5. Comprobar la publicación
+<a name="5-comprobar-la-publicación"></a>
+
+## 5. Verify the release
 
 ```sh
 npm view @monoschemes/ui version
@@ -55,12 +67,14 @@ npm view @monoschemes/ui dist.tarball
 npm install @monoschemes/ui@0.1.0
 ```
 
-Comprueba que la versión publicada es `0.1.0`, instala el paquete en un proyecto limpio y verifica los imports de componentes y `@monoschemes/ui/style.css`. Revisa también la ficha pública en `https://www.npmjs.com/package/@monoschemes/ui`.
+Check that the published version is `0.1.0`, install it in a clean project, and verify component imports and `@monoschemes/ui/style.css`. Also check the public package page at `https://www.npmjs.com/package/@monoschemes/ui`.
 
-## Referencias oficiales
+<a name="referencias-oficiales"></a>
 
-- [Crear una organización npm](https://docs.npmjs.com/creating-an-organization/)
-- [Crear y publicar un paquete público con scope](https://docs.npmjs.com/creating-and-publishing-scoped-public-packages/)
-- [Inicio de sesión de npm](https://docs.npmjs.com/cli/login/)
-- [Autenticación de dos factores y publicación](https://docs.npmjs.com/requiring-2fa-for-package-publishing-and-settings-modification/)
-- [Revisar el contenido del paquete con `npm pack --dry-run`](https://docs.npmjs.com/cli/pack/)
+## Official references
+
+- [Creating an npm organization](https://docs.npmjs.com/creating-an-organization/)
+- [Creating and publishing a public scoped package](https://docs.npmjs.com/creating-and-publishing-scoped-public-packages/)
+- [npm login](https://docs.npmjs.com/cli/login/)
+- [Two-factor authentication and publishing](https://docs.npmjs.com/requiring-2fa-for-package-publishing-and-settings-modification/)
+- [Reviewing package contents with `npm pack --dry-run`](https://docs.npmjs.com/cli/pack/)

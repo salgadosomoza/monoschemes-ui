@@ -1,6 +1,6 @@
 ---
 name: monoschemes-review
-description: "Revisa cambios de MonoSchemes UI antes de integrarlos. Úsala para encontrar problemas de API, accesibilidad, tokens, Figma, Storybook o regresiones."
+description: "Review MonoSchemes UI changes before merging. Find API, accessibility, token, Figma, and Storybook issues and regressions."
 disable-model-invocation: false
 metadata:
   internal: true
@@ -8,23 +8,24 @@ metadata:
 
 # MonoSchemes UI Review
 
-Realiza una revisión de solo lectura. Lee `docs/review-checklist.md` y los archivos afectados antes
-de emitir hallazgos.
+Perform a read-only review. Read `docs/review-checklist.md` and the affected files before reporting findings.
 
-## Revisión
+<a name="revisión"></a>
 
-- Prioriza errores que puedan causar comportamiento incorrecto, regresiones o problemas de
-  accesibilidad.
-- Comprueba consistencia de props y valores sin transformar nombres ni inventar equivalencias.
-- Revisa uso de tokens y coherencia con Figma cuando haya datos disponibles.
-- Revisa historias y documentación de Storybook para los estados relevantes.
-- Comprueba cambios de configuración o dependencias que afecten build, lint o pruebas, sin ejecutar
-  comandos salvo que el usuario lo pida.
-- Separa los hallazgos confirmados de preguntas o áreas no verificables.
+## Review
 
-## Salida
+- Prioritize bugs that can cause incorrect behavior, regressions, or accessibility problems.
+- Check prop and value consistency without transforming names or inventing equivalences.
+- Review token usage and alignment with Figma when data is available.
+- Review Storybook stories and documentation for the relevant states.
+- Check configuration and dependency changes that affect builds, lint, or tests. Run commands only if the user requests it.
+- Separate confirmed findings from questions and unverifiable areas.
 
-Lista primero cada hallazgo con severidad, archivo y línea aproximada, efecto observable y motivo.
-Después resume los aspectos revisados y las limitaciones. Si no hay hallazgos, dilo explícitamente.
+<a name="salida"></a>
 
-No edites archivos ni Figma. No conviertas la revisión en una propuesta de reescritura completa.
+## Output
+
+List findings first with severity, approximate file and line, observable effect, and reason.
+Then summarize what you reviewed and any limitations. Explicitly say if there are no findings.
+
+Keep files and Figma read-only. Keep the review focused on findings instead of proposing a full rewrite.

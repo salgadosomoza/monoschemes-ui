@@ -1,39 +1,44 @@
-# Contribuir a MonoSchemes UI
+<a name="contribuir-a-monoschemes-ui"></a>
 
-Esta guía describe el flujo público para proponer cambios a `@monoschemes/ui`.
+# Contributing to MonoSchemes UI
 
-## Antes de cambiar
+This guide describes the public workflow for proposing changes to `@monoschemes/ui`.
 
-1. Lee las [instrucciones del repositorio](AGENTS.md) y las [reglas de diseño](docs/design-principles.md).
-2. Busca componentes y patrones equivalentes antes de añadir una abstracción.
-3. Decide qué autoridad aplica: Figma para apariencia y tokens; React para comportamiento y
-   accesibilidad; Storybook para documentación y validación visual.
-4. Si una decisión afecta el API de un componente, registra los nombres, tipos, valores y defaults
-   acordados en el contrato del componente.
+<a name="antes-de-cambiar"></a>
 
-## Flujo de trabajo
+## Before making changes
 
-- Cambios visuales y tokens: actualiza primero Figma Variables y el diseño pertinente; después
-  actualiza el JSON de tokens y la implementación React.
-- Cambios de comportamiento o accesibilidad: implementa en React y documenta los estados en
-  Storybook. Actualiza Figma cuando la interacción o apariencia diseñada también cambie.
-- No conviertas nombres ni valores automáticamente entre Figma y React. Si no coinciden, resuelve
-  explícitamente la decisión antes de propagar el cambio.
-- Mantén las historias enlazadas al nodo de Figma pertinente mediante `parameters.design`.
+1. Read the [repository instructions](AGENTS.md) and [design rules](docs/design-principles.md).
+2. Look for matching components and patterns before adding an abstraction.
+3. Identify the source of authority. Figma governs appearance and tokens, React governs behavior and accessibility, and Storybook governs documentation and visual validation.
+4. If a decision affects a component API, record the agreed names, types, values, and defaults in the component contract.
 
-### Revisión, integración y publicación (F-05)
+<a name="flujo-de-trabajo"></a>
 
-- Desarrolla cambios visuales en una rama dedicada y abre un PR. Codex puede integrarlos tras las comprobaciones; solicita revisión visual solo si Carlos la pide.
-- Los cambios internos o de proceso —CI, scripts, documentación, tests y refactors sin efecto visual— no necesitan revisión visual previa; Codex puede integrarlos según el roadmap.
-- Formato de encargos (F-34), con la plantilla `.github/ISSUE_TEMPLATE/encargo.md`: un entregable por issue y una lista «Hecho cuando»; especificación cerrada, sin decisiones abiertas ni tareas de investigación. Dentro del alcance, deja limpio lo que tocas. Fuera de él, no cambies API, contrato ni aspecto visual: abre una issue `from:codex` con una línea de motivo. Ejecuta solo las comprobaciones que aplican al cambio; la batería completa, al publicar. Si la issue trae textos de docs, roadmap o CHANGELOG, cópialos tal cual. Un PR por issue.
-- Los encargos de diseño de Claude se gestionan como issues `design` + `from:claude`. Los PR llevan `Closes #N`; las correcciones se hacen en la misma rama, respondiendo a los comentarios. Al iniciar una sesión, Codex revisa las issues abiertas con `design`.
-- Claude y Codex no firman issues, PR ni comentarios. La procedencia se indica únicamente con las etiquetas `from:claude` y `from:codex`. Los mensajes sin etiqueta `from:` son de Carlos. Los commits no llevan trailers `Co-authored-by`.
-- No publiques si falla cualquiera de estas comprobaciones: tests, lint, typecheck, build, `check:dist` o smoke test de instalación del paquete. Cada release usa una versión semver nueva y una entrada en `CHANGELOG.md`.
-- La vía prevista de npm es GitHub Actions con Trusted Publishing mediante OIDC; para este paquete público en un repositorio público, npm genera provenance automáticamente. En npmjs.com registra el publisher de GitHub con owner `salgadosomoza`, repository `monoschemes-ui` y el nombre exacto del workflow bajo `.github/workflows/`; el environment es opcional. El job necesita `id-token: write`, runner hospedado por GitHub y npm CLI ≥ 11.5.1 con Node ≥ 22.14.0. Hasta validar OIDC, no publiques con una credencial persistente. Si una publicación urgente lo exigiera, crea un token granular limitado al paquete y a publicar, guárdalo solo como secreto de GitHub, evita incluirlo en `.npmrc` o el repo y revócalo al terminar.
+## Workflow
 
-## Comprobaciones locales
+- For visual or token changes, update Figma Variables and the relevant design first. Then update the token JSON and React implementation.
+- Implement behavior or accessibility changes in React and document the states in Storybook. Update Figma when the designed interaction or appearance also changes.
+- Do not automatically convert names or values between sources. When they differ, settle the decision explicitly before applying the change elsewhere.
+- Keep stories linked to the relevant Figma node through `parameters.design`.
 
-Desde la raíz del repositorio:
+<a name="revisión-integración-y-publicación-f-05"></a>
+
+### Review, integration, and publishing (F-05)
+
+- Develop visual changes on a dedicated branch and open a PR. Codex can merge after checks pass. Request visual review only if Carlos asks for it.
+- Internal or process changes such as CI, scripts, docs, tests, and refactors without visual effects need no prior visual review. Codex can merge them according to the roadmap.
+- Follow the task format (F-34) in `.github/ISSUE_TEMPLATE/task.md`. Each issue has one deliverable and a “Done when” checklist. The specification must settle all decisions and exclude research tasks. Clean up the parts you touch within scope. For API, contract, or visual changes outside scope, open a `from:codex` issue with a one-line reason. Run the checks that apply to the change. Run the full suite when publishing. Copy any docs, roadmap, or CHANGELOG text supplied in the issue verbatim. Open one PR per issue.
+- Handle Claude's design tasks as issues labeled `design` and `from:claude`. Include `Closes #N` in the PR. Make corrections on the same branch and reply to comments. At the start of a session, Codex reviews open issues labeled `design`.
+- Claude and Codex do not sign issues, PRs, or comments. Use only `from:claude` and `from:codex` labels to identify authorship. Messages without a `from:` label are from Carlos. Commits must omit `Co-authored-by` trailers.
+- Publish only after tests, lint, typecheck, build, `check:dist`, and the package installation smoke test pass. Each release needs a new semver version and a `CHANGELOG.md` entry.
+- Use npm Trusted Publishing through OIDC in GitHub Actions. npm generates provenance automatically for this public package in a public repository. Register the GitHub publisher on npmjs.com with owner `salgadosomoza`, repository `monoschemes-ui`, and the exact workflow name under `.github/workflows/`. The environment is optional. The job needs `id-token: write`, a GitHub-hosted runner, and npm CLI ≥ 11.5.1 with Node ≥ 22.14.0. Do not publish with persistent credentials before validating OIDC. If an urgent release requires one, create a granular token scoped to this package and publication only. Store it only as a GitHub secret, keep it out of `.npmrc` and the repository, and revoke it when finished.
+
+<a name="comprobaciones-locales"></a>
+
+## Local checks
+
+From the repository root, run the applicable checks.
 
 ```bash
 npm install
@@ -43,12 +48,13 @@ npm run build
 npm run build:storybook
 ```
 
-Ejecuta las comprobaciones relevantes para el cambio y describe cualquier limitación al abrir una
-solicitud de cambio.
+Describe any limitations when opening a pull request.
 
-## Documentación de referencia
+<a name="documentación-de-referencia"></a>
 
-- [Contexto del proyecto](docs/project-context.md)
-- [Contrato de componentes](docs/component-contract.md)
-- [Reglas de Figma](docs/figma-rules.md)
-- [Checklist de revisión](docs/review-checklist.md)
+## Reference documentation
+
+- [Project context](docs/project-context.md)
+- [Component contract](docs/component-contract.md)
+- [Figma rules](docs/figma-rules.md)
+- [Review checklist](docs/review-checklist.md)

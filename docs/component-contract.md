@@ -1,41 +1,45 @@
-# Contrato de componentes
+<a name="contrato-de-componentes"></a>
 
-El contrato recoge las decisiones acordadas para la API pública de cada componente. Una historia de
-Storybook documenta su uso y sus estados; no sustituye el contrato.
+# Component contract
 
-## Responsabilidades
+The contract records the decisions agreed for each component's public API. A Storybook story documents usage and states. The contract remains the reference for API decisions.
+
+<a name="responsabilidades"></a>
+
+## Responsibilities
 
 ### Figma
 
-- Define la anatomía visual, composición, variantes y propiedades de diseño.
-- Usa nombres de props en `lowerCamelCase` y valores de diseño en `lowercase-kebab-case`.
-- Representa `disabled` como booleano.
+- Defines visual anatomy, composition, variants, and design properties.
+- Uses `lowerCamelCase` for prop names and `lowercase-kebab-case` for design values.
+- Represents `disabled` as a boolean.
 
 ### React
 
-- Implementa el comportamiento y expone una API tipada en TypeScript.
-- Conserva literalmente los nombres y valores acordados; no aplica alias ni transformaciones
-  automáticas.
-- Incluye semántica y estados accesibles.
+- Implements behavior and exposes a typed TypeScript API.
+- Keeps agreed names and values verbatim, without automatic aliases or conversions.
+- Provides semantics and accessible states.
 
 ### Storybook
 
-- Documenta props, valores, estados, ejemplos y casos límite pertinentes.
-- Incluye historias con `parameters.design` enlazado al nodo de Figma correspondiente.
+- Documents props, values, states, examples, and relevant edge cases.
+- Includes stories whose `parameters.design` links to the corresponding Figma node.
 
-## Datos que registra el contrato
+<a name="datos-que-registra-el-contrato"></a>
 
-Para cada componente, el contrato acordado debe poder describir:
+## What the contract records
 
-- nombre del componente y referencia a su nodo de Figma;
-- props, tipos, valores permitidos y defaults;
-- estados relevantes y comportamiento observable.
+The agreed contract must describe each component's:
 
-El contrato vigente está en [`src/tokens/components.json`](../src/tokens/components.json), junto a los tokens de la UI.
-Hasta entonces, trata esta página como la definición de los criterios, no como prueba de que el archivo
-ya existe en este repositorio.
+- name and Figma node reference
+- props, types, allowed values, and defaults
+- relevant states and observable behavior
 
-## Definición de terminado
+The current contract is in [`src/tokens/components.json`](../src/tokens/components.json), alongside the UI tokens. Until the file is available in your checkout, use this page to define the criteria. Check the file itself to confirm it exists in the repository.
 
-Un componente está listo cuando su diseño y API están acordados, React implementa el comportamiento
-con accesibilidad, Storybook documenta los estados relevantes y las comprobaciones aplicables pasan.
+<a name="definición-de-terminado"></a>
+
+## Definition of done
+
+A component is ready when its design and API are agreed, React implements accessible behavior,
+Storybook documents the relevant states, and the applicable checks pass.
