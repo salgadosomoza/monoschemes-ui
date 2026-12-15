@@ -48,3 +48,25 @@ function TabsExample() {
 
 export const Default: Story = { render: () => <TabsExample /> };
 export const Dark: Story = { globals: { theme: 'dark' }, render: () => <TabsExample /> };
+
+function NarrowTabsExample() {
+  const [value, setValue] = useState('Profile');
+  const sections = ['Profile', 'Email notifications', 'Appearance', 'Account'];
+  return (
+    <div style={{ width: 320, maxWidth: '100%' }}>
+      <Tabs value={value} onChange={setValue} aria-label="Settings sections">
+        {sections.map(label => <Tab key={label} value={label} label={label} />)}
+        {sections.map(label => <TabPanel key={label} value={label}>{label} settings</TabPanel>)}
+      </Tabs>
+    </div>
+  );
+}
+
+export const Mobile320: Story = {
+  parameters: {
+    layout: 'fullscreen',
+    viewport: { options: { mobile320: { name: '320 px', styles: { width: '320px', height: '640px' } } } },
+  },
+  globals: { viewport: { value: 'mobile320', isRotated: false } },
+  render: () => <NarrowTabsExample />,
+};

@@ -1,6 +1,6 @@
-import { cleanup, render, screen } from '@testing-library/react';
+import { act, cleanup, render, renderHook, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
-import { Toast, type ToastType } from './Toast';
+import { Toast, useToast, type ToastType } from './Toast';
 
 afterEach(cleanup);
 
@@ -28,4 +28,21 @@ describe('Toast', () => {
       expect(renderedIcon).toBeNull();
     }
   });
+});
+
+it('exposes only the documented visibility prop when showing and hiding a toast', () => {
+  const { result } = renderHook(() => useToast());
+  expect(result.current.toastProps.isVisible).toBe(false);
+
+  act(() => result.current.show('Profile saved', { type: 'success' }));
+  expect(result.current.toastProps).toEqual({
+    message: 'Profile saved',
+    type: 'success',
+    duration: 3000,
+    isVisible: true,
+    onClose: result.current.hide,
+  });
+
+  act(() => result.current.toastProps.onClose());
+  expect(result.current.toastProps.isVisible).toBe(false);
 });

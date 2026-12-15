@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.10.2 — 2026-12-15
+
+- Make narrow tab lists scroll horizontally and keep keyboard focus visible.
+- Document the compact app header, shared Settings width, save feedback, and account deletion success state.
+- Clarify where to find installed agent guidance and when to run the CLI check.
+- Return only `isVisible` from `useToast().toastProps`, matching the documented Toast prop.
+
 ## 0.10.1 — 2026-12-15
 
 ### Fixed

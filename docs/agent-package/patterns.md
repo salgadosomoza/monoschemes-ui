@@ -6,6 +6,20 @@ These short patterns show how to compose the package for common screens and page
 
 The layout for screens inside an app. `AppHeader` across the top; below it, a row with a 256 px aside holding `SideNav` and a main area with 48 px horizontal and 40 px vertical padding. The main area always starts with `PageHeader` (breadcrumb, title, optional subtitle, then meta and up to two actions). What follows is free: `Stat`, `Tabs`, `Table`, forms or `List`. Dashboard with filters and Settings are App pages filled in.
 
+For a compact app header with a text brand and an avatar, disable the unused title, tagline, and navigation slots:
+
+```tsx
+import { AppHeader, Avatar } from '@monoschemes/ui';
+
+<AppHeader
+  logo={{ type: 'text', label: 'Acme' }}
+  hasSiteTitle={false}
+  hasTagline={false}
+  hasNav={false}
+  actions={<Avatar type="initials" size="sm" initials="AM" />}
+/>
+```
+
 ## Marketing page
 
 The layout for a public page that presents something: a club, a project, a place. `AppHeader` with one primary `Button`, a hero (overline, `Text style="display-3"`, a `body-1` lead, a primary and a secondary `Button size="lg"`, and an `Image ratio="4:3"`), as many sections as needed (an `h3` and their content: `Card/Feature`, `Stat`, `CardImage`, `Prose`), a closing call to action on `bg/surface` and the default `Footer`. Desktop margins are 64 px. Featured section and Responsive card grid fit inside its sections.
@@ -33,29 +47,33 @@ Do not create a password input from a plain `FormInput`; `FormPassword` already 
 
 ## Settings
 
-Start with `PageHeader` and use `Tabs` with matching panels for Profile, Notifications, Appearance, and Account. Keep settings content within about 640 px. Give each notification a `ListItem` and put a `FormToggle type="icon"` in its action slot, with an accessible `label` that matches the row title.
+Start with `PageHeader` and use `Tabs` with matching panels for Profile, Notifications, Appearance, and Account. Keep the tab list and its panels in the same container, about 640 px wide. Give each notification a `ListItem` and put a `FormToggle type="icon"` in its action slot, with an accessible `label` that matches the row title.
 
 For a two-option theme setting, use `SegmentedControl` with `useTheme` inside `Inline`. Use `ThemeSwitcher` if you also offer System. Inline `themeScript` in the document head before the app loads and set `MonoSchemesProvider locale` for translated built-in text. See the README for Vite setup.
+
+Confirm a successful save with `useToast` and `Toast`. If saving fails, show an `InlineNotification type="error"` next to the form.
 
 Place the danger zone at the end of Account. Explain what will be deleted and require the confirmation text in `ConfirmDialog`. After a successful deletion, navigate away or show an `EmptyState`.
 
 ```tsx
 import { useState } from 'react';
 import {
-  Button, Card, ConfirmDialog, EmptyState, FormInput, FormToggle, Inline,
+  Button, Card, ConfirmDialog, EmptyState, FormInput, FormToggle, Inline, InlineNotification,
   List, ListItem, PageHeader, SegmentedControl, Stack, Tab, TabPanel, Tabs,
-  Text, useTheme,
+  Text, Toast, useTheme, useToast,
 } from '@monoschemes/ui';
 
 interface SettingsProps {
   initialName: string;
-  saveProfile: (name: string) => void;
+  saveProfile: (name: string) => Promise<void>;
   deleteAccount: () => Promise<void>;
 }
 
 export function Settings({ initialName, saveProfile, deleteAccount }: SettingsProps) {
   const [tab, setTab] = useState('profile');
   const [name, setName] = useState(initialName);
+  const [saveError, setSaveError] = useState(false);
+  const { show, toastProps } = useToast();
   const [productUpdates, setProductUpdates] = useState(true);
   const [weeklySummary, setWeeklySummary] = useState(false);
   const [confirmOpen, setConfirmOpen] = useState(false);
@@ -63,12 +81,12 @@ export function Settings({ initialName, saveProfile, deleteAccount }: SettingsPr
   const { resolvedTheme, setTheme } = useTheme();
 
   if (deleted) {
-    return <EmptyState title="Account deleted" description="Your profile and preferences have been removed." />;
+    return <EmptyState icon="circle-check" title="Account deleted" description="Your profile and preferences have been removed." />;
   }
 
   return (
     <main>
-      <Stack gap="lg">
+      <Stack gap="lg" style={{ maxWidth: 640 }}>
         <PageHeader title="Settings" subtitle="Manage your profile, preferences, and account." />
         <Tabs value={tab} onChange={setTab} aria-label="Settings sections">
           <Tab value="profile" label="Profile" />
@@ -77,11 +95,18 @@ export function Settings({ initialName, saveProfile, deleteAccount }: SettingsPr
           <Tab value="account" label="Account" />
 
           <TabPanel value="profile">
-            <form onSubmit={event => {
+            <form onSubmit={async event => {
               event.preventDefault();
-              saveProfile(name);
+              setSaveError(false);
+              try {
+                await saveProfile(name);
+                show('Profile saved', { type: 'success' });
+              } catch {
+                setSaveError(true);
+              }
             }}>
-              <Stack gap="md" style={{ maxWidth: 640 }}>
+              <Stack gap="md">
+                {saveError && <InlineNotification type="error" message="Could not save your profile. Try again." />}
                 <FormInput label="Display name" value={name} onChange={setName} />
                 <Inline><Button type="submit" label="Save profile" /></Inline>
               </Stack>
@@ -89,18 +114,16 @@ export function Settings({ initialName, saveProfile, deleteAccount }: SettingsPr
           </TabPanel>
 
           <TabPanel value="notifications">
-            <div style={{ maxWidth: 640 }}>
-              <List>
-                <ListItem title="Product updates" action={
-                  <FormToggle type="icon" label="Product updates"
-                    status={productUpdates ? 'active' : 'inactive'} onChange={setProductUpdates} />
-                } />
-                <ListItem title="Weekly summary" action={
-                  <FormToggle type="icon" label="Weekly summary"
-                    status={weeklySummary ? 'active' : 'inactive'} onChange={setWeeklySummary} />
-                } />
-              </List>
-            </div>
+            <List>
+              <ListItem title="Product updates" action={
+                <FormToggle type="icon" label="Product updates"
+                  status={productUpdates ? 'active' : 'inactive'} onChange={setProductUpdates} />
+              } />
+              <ListItem title="Weekly summary" action={
+                <FormToggle type="icon" label="Weekly summary"
+                  status={weeklySummary ? 'active' : 'inactive'} onChange={setWeeklySummary} />
+              } />
+            </List>
           </TabPanel>
 
           <TabPanel value="appearance">
@@ -117,15 +140,13 @@ export function Settings({ initialName, saveProfile, deleteAccount }: SettingsPr
           </TabPanel>
 
           <TabPanel value="account">
-            <div style={{ maxWidth: 640 }}>
-              <Card>
-                <Stack gap="md" align="start">
-                  <Text as="h2" style="h4">Danger zone</Text>
-                  <Text>Deleting your account permanently removes your profile and saved preferences.</Text>
-                  <Button variant="danger" label="Delete account" onClick={() => setConfirmOpen(true)} />
-                </Stack>
-              </Card>
-            </div>
+            <Card>
+              <Stack gap="md" align="start">
+                <Text as="h2" style="h4">Danger zone</Text>
+                <Text>Deleting your account permanently removes your profile and saved preferences.</Text>
+                <Button variant="danger" label="Delete account" onClick={() => setConfirmOpen(true)} />
+              </Stack>
+            </Card>
             <ConfirmDialog
               open={confirmOpen}
               onOpenChange={setConfirmOpen}
@@ -141,6 +162,7 @@ export function Settings({ initialName, saveProfile, deleteAccount }: SettingsPr
           </TabPanel>
         </Tabs>
       </Stack>
+      <Toast {...toastProps} />
     </main>
   );
 }

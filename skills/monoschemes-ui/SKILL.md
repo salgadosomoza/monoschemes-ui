@@ -7,7 +7,7 @@ description: Build application screens with the installed @monoschemes/ui React 
 
 ## Workflow
 
-1. Read the consumer `README.md`, `docs/agent-package/AGENTS.md`, `docs/agent-package/patterns.md` and `llms.txt` shipped with the package. The patterns cover app page, marketing page, docs page, login, settings, dashboard with filters, landing page with a contrasting hero, detail page, multi-step form, view states, listing card, photo gallery, agent conversation, featured section, responsive card grid, experience entry, article content and cookie preferences. `llms-full.txt` lists every component with its props and parts.
+1. If node_modules is missing, run the project's install command first. Start with the pattern closest to the requested screen and the declarations of its components; read the rest only when needed. The installed package ships `node_modules/@monoschemes/ui/README.md`, `node_modules/@monoschemes/ui/docs/agent-package/AGENTS.md`, `node_modules/@monoschemes/ui/docs/agent-package/patterns.md` and `node_modules/@monoschemes/ui/llms.txt`. The patterns cover app page, marketing page, docs page, login, settings, dashboard with filters, landing page with a contrasting hero, detail page, multi-step form, view states, listing card, photo gallery, agent conversation, featured section, responsive card grid, experience entry, article content and cookie preferences. `node_modules/@monoschemes/ui/llms-full.txt` lists every component with its props and parts.
 2. Inspect the installed package declarations at `node_modules/@monoschemes/ui/dist/index.d.ts`. Use the exact component names, prop names, and union values from these types.
 3. Use `src/tokens/components.json` to find the matching design-system component and its Figma node. Use Storybook docs for rendered examples and interaction states.
 4. Import `@monoschemes/ui/style.css` once. Load Inter and JetBrains Mono from the application; they are not included in the package.
@@ -16,7 +16,7 @@ description: Build application screens with the installed @monoschemes/ui React 
 7. Use semantic tokens for layout styling. Do not add hex/RGB colors, local copies of design tokens, replacement controls, or another UI library.
 8. Use `data-theme="light"`/`"dark"` on `<html>` and `data-theme="inverse"` on a region that needs the opposite theme. Never nest inverse regions or substitute a fixed dark zone for an inverse zone.
 9. Preserve labels, native semantics, built-in keyboard behavior, and focus-visible styles.
-10. Validate types and production build, then check both page themes and any inverse zone.
+10. Run `npx monoschemes check src` and fix every error and warning. Then validate types and the production build, and check both page themes and any inverse zone.
 
 ## Component selection reminders
 

@@ -134,6 +134,11 @@ export function Tabs({ value, onChange, 'aria-label': ariaLabel, children }: Tab
       const listRect = list.getBoundingClientRect();
       const tabRect = selected.getBoundingClientRect();
       setIndicator({ x: tabRect.left - listRect.left + list.scrollLeft, width: tabRect.width, ready: indicatorInitialized.current });
+      if (document.activeElement === selected && list.scrollWidth > list.clientWidth) {
+        // Native focus scrolling can leave a partially visible tab clipped.
+        if (tabRect.left < listRect.left) list.scrollLeft += tabRect.left - listRect.left;
+        else if (tabRect.right > listRect.right) list.scrollLeft += tabRect.right - listRect.right;
+      }
       if (!indicatorInitialized.current) {
         indicatorInitialized.current = true;
         window.requestAnimationFrame(() => setIndicator((current) => ({ ...current, ready: true })));
