@@ -33,18 +33,118 @@ Do not create a password input from a plain `FormInput`; `FormPassword` already 
 
 ## Settings
 
-Use `Tabs` with matching `TabPanel` values for sections. Use `FormInput` and `FormSelect` for General settings, `SegmentedControl` for the mutually exclusive theme choice, and `FormToggle` for independent notification preferences. Keep draft state separate from saved state if Cancel must revert edits.
+Start with `PageHeader` and use `Tabs` with matching panels for Profile, Notifications, Appearance, and Account. Keep settings content within about 640 px. Give each notification a `ListItem` and put a `FormToggle type="icon"` in its action slot, with an accessible `label` that matches the row title.
+
+For a two-option theme setting, use `SegmentedControl` with `useTheme` inside `Inline`. Use `ThemeSwitcher` if you also offer System. Inline `themeScript` in the document head before the app loads and set `MonoSchemesProvider locale` for translated built-in text. See the README for Vite setup.
+
+Place the danger zone at the end of Account. Explain what will be deleted and require the confirmation text in `ConfirmDialog`. After a successful deletion, navigate away or show an `EmptyState`.
 
 ```tsx
-<Tabs value={tab} onChange={setTab} aria-label="Settings sections">
-  <Tab value="general" label="General" />
-  <Tab value="notifications" label="Notifications" />
-  <TabPanel value="general">{/* FormInput, FormSelect, SegmentedControl */}</TabPanel>
-  <TabPanel value="notifications">{/* FormToggle items */}</TabPanel>
-</Tabs>
-```
+import { useState } from 'react';
+import {
+  Button, Card, ConfirmDialog, EmptyState, FormInput, FormToggle, Inline,
+  List, ListItem, PageHeader, SegmentedControl, Stack, Tab, TabPanel, Tabs,
+  Text, useTheme,
+} from '@monoschemes/ui';
 
-Use a toggle for an independent on/off setting; use a segmented control when exactly one option must be selected.
+interface SettingsProps {
+  initialName: string;
+  saveProfile: (name: string) => void;
+  deleteAccount: () => Promise<void>;
+}
+
+export function Settings({ initialName, saveProfile, deleteAccount }: SettingsProps) {
+  const [tab, setTab] = useState('profile');
+  const [name, setName] = useState(initialName);
+  const [productUpdates, setProductUpdates] = useState(true);
+  const [weeklySummary, setWeeklySummary] = useState(false);
+  const [confirmOpen, setConfirmOpen] = useState(false);
+  const [deleted, setDeleted] = useState(false);
+  const { resolvedTheme, setTheme } = useTheme();
+
+  if (deleted) {
+    return <EmptyState title="Account deleted" description="Your profile and preferences have been removed." />;
+  }
+
+  return (
+    <main>
+      <Stack gap="lg">
+        <PageHeader title="Settings" subtitle="Manage your profile, preferences, and account." />
+        <Tabs value={tab} onChange={setTab} aria-label="Settings sections">
+          <Tab value="profile" label="Profile" />
+          <Tab value="notifications" label="Notifications" />
+          <Tab value="appearance" label="Appearance" />
+          <Tab value="account" label="Account" />
+
+          <TabPanel value="profile">
+            <form onSubmit={event => {
+              event.preventDefault();
+              saveProfile(name);
+            }}>
+              <Stack gap="md" style={{ maxWidth: 640 }}>
+                <FormInput label="Display name" value={name} onChange={setName} />
+                <Inline><Button type="submit" label="Save profile" /></Inline>
+              </Stack>
+            </form>
+          </TabPanel>
+
+          <TabPanel value="notifications">
+            <div style={{ maxWidth: 640 }}>
+              <List>
+                <ListItem title="Product updates" action={
+                  <FormToggle type="icon" label="Product updates"
+                    status={productUpdates ? 'active' : 'inactive'} onChange={setProductUpdates} />
+                } />
+                <ListItem title="Weekly summary" action={
+                  <FormToggle type="icon" label="Weekly summary"
+                    status={weeklySummary ? 'active' : 'inactive'} onChange={setWeeklySummary} />
+                } />
+              </List>
+            </div>
+          </TabPanel>
+
+          <TabPanel value="appearance">
+            <Inline>
+              <SegmentedControl
+                aria-label="Color theme"
+                options={[{ value: 'light', label: 'Light' }, { value: 'dark', label: 'Dark' }]}
+                value={resolvedTheme}
+                onChange={value => {
+                  if (value === 'light' || value === 'dark') setTheme(value);
+                }}
+              />
+            </Inline>
+          </TabPanel>
+
+          <TabPanel value="account">
+            <div style={{ maxWidth: 640 }}>
+              <Card>
+                <Stack gap="md" align="start">
+                  <Text as="h2" style="h4">Danger zone</Text>
+                  <Text>Deleting your account permanently removes your profile and saved preferences.</Text>
+                  <Button variant="danger" label="Delete account" onClick={() => setConfirmOpen(true)} />
+                </Stack>
+              </Card>
+            </div>
+            <ConfirmDialog
+              open={confirmOpen}
+              onOpenChange={setConfirmOpen}
+              title="Delete your account?"
+              description="Your profile and preferences will be permanently deleted."
+              confirmLabel="Delete account"
+              confirmText="DELETE"
+              onConfirm={async () => {
+                await deleteAccount();
+                setDeleted(true);
+              }}
+            />
+          </TabPanel>
+        </Tabs>
+      </Stack>
+    </main>
+  );
+}
+```
 
 ## Dashboard with filters
 

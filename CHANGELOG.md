@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.10.1 — 2026-12-15
+
+### Fixed
+
+- Published TypeScript declarations resolve with NodeNext and Bundler module resolution.
+
+### Docs
+
+- Documented theme initialization, localization, compact settings layouts, and icon-only toggles.
+- Expanded the Settings pattern with profile, notifications, appearance, and account deletion.
+
 ## 0.10.0 — 2026-12-09
 
 - Added the App page, Marketing page and Docs page patterns.

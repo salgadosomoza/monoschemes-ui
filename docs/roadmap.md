@@ -1,6 +1,6 @@
 # MonoSchemes · roadmap de diseño, UI y agentes
 
-Actualizado: 9 de diciembre de 2026.
+Actualizado: 15 de diciembre de 2026.
 
 ## Cómo usar este roadmap
 
@@ -33,6 +33,7 @@ Referencias: [Roadmap FigJam](https://www.figma.com/board/5e0OseT7Eu8XjlEtpJofVx
 | Hecho | ConfirmDialog (#125) | Diálogo de confirmación para acciones destructivas. | |
 | Hecho | Gráficos (#126) | BarChart y LineChart para gráficos monocromos sencillos. | |
 | Hecho | Renombrado a patterns (#134) | La guía y el contrato usan `patterns`. | |
+| Hecho | Tipos y guía de ajustes (#146) | 0.10.1 corrige la resolución NodeNext y documenta tema, idioma y ajustes. | Repetir la prueba cerrada de la fase 1 con el paquete publicado. |
 | Hecho | Publicación 0.10.0 (#142) | npm publica 0.10.0 como `latest` con el CLI, los patrones y los componentes nuevos. | Mantener la plantilla alineada con cada release. |
 | Hecho | Combobox y escala mono (#20, #23) | FormCombobox y la escala JetBrains Mono para Kbd y CodeBlock están implementados y probados. | Mantener contrato, documentación y estilos alineados con Figma. |
 | Hecho | Pendientes #13, #14 y #16 | CommandPalette (#13, PR #19), plantilla Vite (#14, PR #14) y Drawer (#16, PR #21) están integrados en `main`. | Mantener las stories y el contrato alineados con el sistema. |

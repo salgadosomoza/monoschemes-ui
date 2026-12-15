@@ -783,7 +783,7 @@
     },
     "Form/Toggle": {
       "react": "FormToggle",
-      "useFor": "Settings that take effect immediately, such as notifications on or off; use Form/Checkbox in forms with a submit step.",
+      "useFor": "Settings that take effect immediately, such as notifications on or off. Use the icon type when a row already shows the setting name. Use Form/Checkbox in forms with a submit step.",
       "storybook": "forms-toggle--docs",
       "figmaNode": "444:3173",
       "props": {
@@ -793,8 +793,10 @@
             "label",
             "icon"
           ],
-          "default": "label"
+          "default": "label",
+          "description": "Use `type=\"icon\"` to hide the label text when the row already shows its title, for example in a ListItem action."
         },
+        "label": { "type": "string", "description": "Accessible name, visible only with `type=\"label\"`." },
         "status": {
           "type": "variant",
           "values": [
@@ -803,6 +805,8 @@
           ],
           "default": "inactive"
         },
+        "onChange": { "type": "function", "description": "Receives the next active state as a boolean. Pair it with status for controlled behavior." },
+        "aria-describedby": { "type": "string", "description": "ID of descriptive text associated with the toggle." },
         "error": { "type": "boolean", "default": false },
         "disabled": { "type": "boolean", "default": false }
       }

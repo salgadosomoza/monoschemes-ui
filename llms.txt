@@ -97,7 +97,7 @@
 | Form/Slider | `FormSlider` | Choosing a value within a range by dragging, such as volume or a maximum price. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/forms-slider--docs) |
 | Form/Textarea | `FormTextarea` | Long answers, comments and descriptions; use Form/Input for short answers. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/forms-textarea--docs) |
 | Form/Time | `FormTime` | Entering a time of day (24 h). | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/forms-time--docs) |
-| Form/Toggle | `FormToggle` | Settings that take effect immediately, such as notifications on or off; use Form/Checkbox in forms with a submit step. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/forms-toggle--docs) |
+| Form/Toggle | `FormToggle` | Settings that take effect immediately, such as notifications on or off. Use the icon type when a row already shows the setting name. Use Form/Checkbox in forms with a submit step. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/forms-toggle--docs) |
 | Grid | `Grid` | Responsive 4/8/12-column layout or auto-fill cards with minItemWidth. GridItem supports responsive spans. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/foundations-grid--docs) |
 | Icon | `Icon` | Tabler pictograms inside buttons, links, tags and empty states; never as the body of a control. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/foundations-icons--docs) |
 | Text | `Text` | All typography: display, headings, body, captions and overlines, with a semantic tone. | [Docs](https://monoschemes.salgadosomoza.com/?path=/docs/foundations-text--docs) |
