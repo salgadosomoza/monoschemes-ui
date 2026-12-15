@@ -9,11 +9,15 @@ export interface FormCheckboxProps {
   labels?: Partial<Labels['selection']>;
   /** Shows a text label or icon slot alongside the control. */
   type?: FormCheckboxType;
-  /** Controlled checked state. */
+  /** Legacy controlled state. Use checked for active/inactive. Use indeterminate for a mixed state. */
   status?: FormCheckboxStatus;
+  /** Controlled checked state. Takes precedence over status. */
+  checked?: boolean;
+  /** Initial checked state when uncontrolled. */
+  defaultChecked?: boolean;
   /** Accessible name; also rendered as text when type="label". */
   label?: string;
-  /** Callback fired on change. Providing this makes the component controlled. */
+  /** Callback fired on change. Pair it with checked for controlled behavior. */
   onChange?: (checked: boolean) => void;
   /** Renders the checkbox in a disabled state. */
   disabled?: boolean;
@@ -23,10 +27,13 @@ export interface FormCheckboxProps {
 // Library builds preserve NODE_ENV for the consuming app's bundler.
 declare const process: { env: { NODE_ENV?: string } } | undefined;
 let warnedAboutStatus = false;
+let warnedAboutBinaryStatus = false;
 
 export function FormCheckbox({ labels,
   type = 'label',
   status: controlledStatus,
+  checked: controlledChecked,
+  defaultChecked = false,
   label: labelOverride,
   onChange,
   disabled = false,
@@ -37,9 +44,10 @@ export function FormCheckbox({ labels,
   // useId for the input — used only for aria, NOT on <label htmlFor> to avoid
   // the double-click bug (input inside label + htmlFor = two click events).
   const id = useId();
-  const isControlled = controlledStatus !== undefined;
-  const [internalStatus, setInternalStatus] = useState<FormCheckboxStatus>('inactive');
-  const selection = controlledStatus ?? internalStatus;
+  const isControlled = controlledChecked !== undefined || controlledStatus !== undefined;
+  const [internalChecked, setInternalChecked] = useState(defaultChecked);
+  const booleanStatus = (controlledChecked ?? internalChecked) ? 'active' : 'inactive';
+  const selection = controlledChecked === undefined ? controlledStatus ?? booleanStatus : booleanStatus;
   const status = selection === 'indeterminated' ? 'indeterminate' : selection;
 
   if (controlledStatus === 'indeterminated' && !warnedAboutStatus && (
@@ -51,6 +59,15 @@ export function FormCheckbox({ labels,
     console.warn('Checkbox status "indeterminated" is deprecated. Use "indeterminate".');
   }
 
+  if ((controlledStatus === 'active' || controlledStatus === 'inactive') && !warnedAboutBinaryStatus && (
+    import.meta.env?.DEV ||
+    (typeof process !== 'undefined' && process.env.NODE_ENV === 'development')
+  )) {
+    warnedAboutBinaryStatus = true;
+    // eslint-disable-next-line no-console
+    console.warn('Checkbox status "active" and "inactive" are deprecated. Use checked.');
+  }
+
   const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -60,10 +77,7 @@ export function FormCheckbox({ labels,
   }, [status]);
 
   function handleChange(checked: boolean) {
-    if (!isControlled) {
-      const next = status === 'indeterminate' ? 'active' : checked ? 'active' : 'inactive';
-      setInternalStatus(next);
-    }
+    if (!isControlled) setInternalChecked(checked);
     if (isControlled && status === 'indeterminate' && inputRef.current) inputRef.current.indeterminate = true;
     onChange?.(checked);
   }

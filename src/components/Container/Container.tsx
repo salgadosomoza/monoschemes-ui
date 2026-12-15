@@ -1,10 +1,16 @@
-import type { HTMLAttributes } from 'react';
+import { createElement, type ComponentPropsWithoutRef } from 'react';
+import type { LayoutTag } from '../Stack/Stack';
 import './Container.css';
 
-export interface ContainerProps extends HTMLAttributes<HTMLDivElement> {
+export type ContainerProps<T extends LayoutTag = 'div'> = {
+  as?: T;
   size?: 'default' | 'full';
-}
+} & Omit<ComponentPropsWithoutRef<T>, 'as' | 'size'>;
 
-export function Container({ size = 'default', className, ...props }: ContainerProps) {
-  return <div {...props} className={['layout-container', className].filter(Boolean).join(' ')} data-size={size} />;
+export function Container<T extends LayoutTag = 'div'>({ as, size = 'default', className, ...props }: ContainerProps<T>) {
+  return createElement(as ?? 'div', {
+    ...props,
+    className: ['layout-container', className].filter(Boolean).join(' '),
+    'data-size': size,
+  });
 }

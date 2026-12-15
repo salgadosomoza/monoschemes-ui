@@ -1,4 +1,4 @@
-import type { ElementType, ReactNode } from 'react';
+import type { ElementType, HTMLAttributes, ReactNode } from 'react';
 import './Text.css';
 
 export type TextStyle =
@@ -9,8 +9,8 @@ export type TextStyle =
 export type TextTone = 'default' | 'strong' | 'secondary' | 'muted' | 'error';
 export type TextAlign = 'left' | 'center' | 'right';
 
-export interface TextProps {
-  /** Typography style — maps directly to Figma style variants. */
+export interface TextProps extends Omit<HTMLAttributes<HTMLElement>, 'style'> {
+  /** Typography style mapped to Figma variants. This prop does not accept CSS styles. */
   style?: TextStyle;
   /** Content rendered inside the element. */
   children: ReactNode;
@@ -61,6 +61,7 @@ export function Text({
   fullWidth = false,
   as,
   className,
+  ...attributes
 }: TextProps) {
   if (style === 'display' && import.meta.env?.DEV && !warnedAboutDisplayAlias) {
     warnedAboutDisplayAlias = true;
@@ -81,6 +82,7 @@ export function Text({
 
   return (
     <Tag
+      {...attributes}
       className={['text', className].filter(Boolean).join(' ')}
       data-style={style}
       data-tone={tone ?? 'default'}

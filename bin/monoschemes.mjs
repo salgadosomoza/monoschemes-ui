@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { parse } from '@babel/parser';
 import { realpathSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { readFile, readdir } from 'node:fs/promises';
@@ -22,6 +23,69 @@ async function* sourceFiles(directory) {
 
 function withoutBlockComments(source) {
   return source.replace(/\/\*[\s\S]*?\*\//g, match => match.replace(/[^\n]/g, ' '));
+}
+
+const overlayTags = new Set(['Modal', 'Drawer', 'ConfirmDialog', 'Popover']);
+const functionTypes = new Set(['FunctionDeclaration', 'FunctionExpression', 'ArrowFunctionExpression']);
+
+function staticJsxValue(attribute) {
+  const value = attribute?.value;
+  const literal = value?.type === 'JSXExpressionContainer' ? value.expression : value;
+  return literal?.type === 'StringLiteral' ? literal.value : undefined;
+}
+
+function checkPrimaryActions(file, code, report) {
+  let ast;
+  try {
+    ast = parse(code, {
+      sourceType: 'unambiguous',
+      plugins: extname(file) === '.tsx' ? ['jsx', 'typescript', 'decorators-legacy'] : ['jsx'],
+    });
+  } catch (error) {
+    // The other source checks still run on incomplete JSX.
+    if (!(error instanceof SyntaxError)) throw error;
+    return;
+  }
+
+  function visit(node, view, parent) {
+    if (!node?.type) return;
+    if (functionTypes.has(node.type) && (
+      node.id || parent?.type === 'VariableDeclarator' || parent?.type === 'ExportDefaultDeclaration'
+    )) view = [];
+
+    if (node.type === 'JSXElement') {
+      const opening = node.openingElement;
+      const name = opening.name.name;
+      if (name === 'Button') {
+        const prop = key => opening.attributes.find(attribute => attribute.name?.name === key);
+        const variant = prop('variant');
+        if (!variant || staticJsxValue(variant) === 'primary') {
+          const content = node.children.filter(child => child.type === 'JSXText').map(child => child.value).join(' ').trim();
+          const label = staticJsxValue(prop('label')) ?? staticJsxValue(prop('aria-label')) ?? (content || 'Button');
+          view.push(`"${label}" (line ${opening.loc.start.line})`);
+          if (view.length === 2) {
+            report(opening.start, 'warning', 'primary-count', `Use one primary action per view. Found ${view[0]} and ${view[1]}.`);
+          }
+        }
+      }
+
+      // Props such as a Popover trigger belong to the parent view.
+      for (const attribute of opening.attributes) visit(attribute, view, opening);
+      const childView = overlayTags.has(name) ? [] : view;
+      for (const child of node.children) visit(child, childView, node);
+      return;
+    }
+
+    for (const value of Object.values(node)) {
+      if (Array.isArray(value)) {
+        for (const child of value) visit(child, view, node);
+      } else if (value?.type) {
+        visit(value, view, node);
+      }
+    }
+  }
+
+  visit(ast, []);
 }
 
 export function inspectSources(files, stylesheet) {
@@ -65,7 +129,6 @@ export function inspectSources(files, stylesheet) {
 
     if (/\.[jt]sx$/.test(file)) {
       const openTags = [];
-      let primaryCount = 0;
       const tags = /<(\/?)([\w.:-]+)(?=[\s/>])((?:"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\{(?:[^{}]|\{[^{}]*\})*\}|[^"'{}<>])*)>/g;
       for (const match of code.matchAll(tags)) {
         const [, closing, name, attributes] = match;
@@ -85,16 +148,13 @@ export function inspectSources(files, stylesheet) {
             && !hasLabel && !/(?:^|\s)aria-label\s*=/.test(names)) {
           report(match.index, 'error', 'icon-button-label', 'Give the icon button an accessible name.');
         }
-        if (name === 'Button' && (!/(?:^|\s)variant\s*=/.test(names) || /\bvariant\s*=\s*\{?\s*(['"])primary\1/.test(attributes))) {
-          primaryCount += 1;
-          if (primaryCount === 2) report(match.index, 'warning', 'primary-count', 'Use one primary action per view.');
-        }
         const inverse = /\bdata-theme\s*=\s*\{?\s*(['"])inverse\1/.test(attributes);
         if (inverse && openTags.some(tag => tag.inverse)) {
           report(match.index, 'warning', 'nested-inverse', 'Keep inverse regions as siblings.');
         }
         if (!attributes.trimEnd().endsWith('/')) openTags.push({ name, inverse });
       }
+      checkPrimaryActions(file, source, report);
     }
     return diagnostics.sort((a, b) => a.line - b.line || a.id.localeCompare(b.id, 'en'));
   });
@@ -119,6 +179,7 @@ async function main(args) {
       console.log(`${file}:${line}  ${level}  ${id}  ${message}`);
     }
     console.log(`${files.length} files checked, ${errors} errors, ${diagnostics.length - errors} warnings.`);
+    if (!errors) console.log('Types are not checked here; run your TypeScript build as well.');
   }
   process.exitCode = Number(errors > 0);
 }

@@ -26,7 +26,7 @@ The layout for a public page that presents something: a club, a project, a place
 
 ## Docs page
 
-The layout for documentation and long reading. `AppHeader`, a 256 px aside with one `SideNav` per group, a 720 px article and a 240 px “On this page” index of `Link size="medium"` items, one per `h4`. The article starts with `PageHeader` showing only the breadcrumb, title and subtitle; the body follows the Prose rules, with `CodeBlock` for code and `InlineNotification` for notes. End with a `Divider` and previous and next links, then the minimal `Footer`.
+The layout for documentation and long reading. `AppHeader`, a 256 px aside with one `SideNav` per group, a 720 px article and a 240 px “On this page” index of `Link size="md"` items, one per `h4`. The article starts with `PageHeader` showing only the breadcrumb, title and subtitle; the body follows the Prose rules, with `CodeBlock` for code and `InlineNotification` for notes. End with a `Divider` and previous and next links, then the minimal `Footer`.
 
 ## Login
 
@@ -37,8 +37,8 @@ Use `FormInput` for email, `FormPassword` for a revealable password, `FormCheckb
   {error && <InlineNotification message={error} />}
   <FormInput label="Email" inputType="email" name="email" autoComplete="email" required />
   <FormPassword label="Password" name="password" autoComplete="current-password" required />
-  <FormCheckbox label="Remember me" status={remember ? 'active' : 'inactive'} onChange={setRemember} />
-  <Link label="Forgot password?" href="/reset-password" size="small" />
+  <FormCheckbox label="Remember me" checked={remember} onChange={setRemember} />
+  <Link href="/reset-password" size="sm">Forgot password?</Link>
   <Button type="submit" label="Sign in" loading={loading} />
 </form>
 ```
@@ -58,7 +58,7 @@ Place the danger zone at the end of Account. Explain what will be deleted and re
 ```tsx
 import { useState } from 'react';
 import {
-  Button, Card, ConfirmDialog, EmptyState, FormInput, FormToggle, Inline, InlineNotification,
+  Button, Card, ConfirmDialog, Container, EmptyState, FormInput, FormToggle, Inline, InlineNotification,
   List, ListItem, PageHeader, SegmentedControl, Stack, Tab, TabPanel, Tabs,
   Text, Toast, useTheme, useToast,
 } from '@monoschemes/ui';
@@ -85,7 +85,7 @@ export function Settings({ initialName, saveProfile, deleteAccount }: SettingsPr
   }
 
   return (
-    <main>
+    <Container as="main">
       <Stack gap="lg" style={{ maxWidth: 640 }}>
         <PageHeader title="Settings" subtitle="Manage your profile, preferences, and account." />
         <Tabs value={tab} onChange={setTab} aria-label="Settings sections">
@@ -117,11 +117,11 @@ export function Settings({ initialName, saveProfile, deleteAccount }: SettingsPr
             <List>
               <ListItem title="Product updates" action={
                 <FormToggle type="icon" label="Product updates"
-                  status={productUpdates ? 'active' : 'inactive'} onChange={setProductUpdates} />
+                  checked={productUpdates} onChange={setProductUpdates} />
               } />
               <ListItem title="Weekly summary" action={
                 <FormToggle type="icon" label="Weekly summary"
-                  status={weeklySummary ? 'active' : 'inactive'} onChange={setWeeklySummary} />
+                  checked={weeklySummary} onChange={setWeeklySummary} />
               } />
             </List>
           </TabPanel>
@@ -163,7 +163,7 @@ export function Settings({ initialName, saveProfile, deleteAccount }: SettingsPr
         </Tabs>
       </Stack>
       <Toast {...toastProps} />
-    </main>
+    </Container>
   );
 }
 ```

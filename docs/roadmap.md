@@ -33,6 +33,7 @@ Referencias: [Roadmap FigJam](https://www.figma.com/board/5e0OseT7Eu8XjlEtpJofVx
 | Hecho | ConfirmDialog (#125) | Diálogo de confirmación para acciones destructivas. | |
 | Hecho | Gráficos (#126) | BarChart y LineChart para gráficos monocromos sencillos. | |
 | Hecho | Renombrado a patterns (#134) | La guía y el contrato usan `patterns`. | |
+| Hecho | API y chequeo por pantalla (#151) | 0.11.0 añade props coherentes y mantiene compatibles las anteriores. | Actualizar la documentación de mantenimiento al inglés (#152). |
 | Hecho | Ajustes tras la prueba cerrada (#148) | 0.10.2 corrige las pestañas en móvil y mejora Settings y la skill. | Continuar con la fase 2. |
 | Hecho | Tipos y guía de ajustes (#146) | 0.10.1 corrige la resolución NodeNext y documenta tema, idioma y ajustes. | Repetir la prueba cerrada de la fase 1 con el paquete publicado. |
 | Hecho | Publicación 0.10.0 (#142) | npm publica 0.10.0 como `latest` con el CLI, los patrones y los componentes nuevos. | Mantener la plantilla alineada con cada release. |

@@ -22,11 +22,12 @@ description: Build application screens with the installed @monoschemes/ui React 
 
 - Theme setting: `useTheme` with `SegmentedControl`, or `ThemeSwitcher` to include System. Spanish or other built-in text: `MonoSchemesProvider locale`. Danger zone: `Card` + `Button variant="danger"` + `ConfirmDialog`.
 - Inline `themeScript` in the document head before the app loads. See the Vite example in the README.
-- Layout: `Stack` for vertical spacing, `Inline` for rows, `Grid` for aligned columns, `Container` for page width. Set spacing with the `gap` tokens.
+- Selection: use `checked` with `onChange` for `FormCheckbox` and `FormToggle`. Use `status="indeterminate"` on `FormCheckbox` for a mixed state.
+- Layout: use `Container as="main"` or `Stack as="main"` for the main region. Use `Stack` for vertical spacing, `Inline` for rows, `Grid` for aligned columns, `Container` for page width. Set spacing with the `gap` tokens.
 - Top of an app page: `PageHeader`. Rows of the same kind of thing: `List` and `ListItem`.
 - Destructive confirmation: `ConfirmDialog`. Small anchored panel: `Popover`. Counts on tabs or nav items: `Badge`. Simple charts: `BarChart` and `LineChart`.
 
-- Actions: `Button`. Navigation: `Link`, `NavItem`, or `SideNavItem`.
+- Actions: `Button`. Navigation: `Link`, `NavItem`, or `SideNavItem`. Use `<Link size="sm" href="/docs">Read the docs</Link>` for compact links.
 - Form controls: use the matching `Form*` component; `FormCombobox` searches a single-choice list, `FormMultiSelect` supports several choices, and `FormPassword` includes show/hide behavior.
 - Mutually exclusive short choices: `SegmentedControl`. Content sections with associated panels: `Tabs` and `TabPanel`.
 - Result sets: `FormSearch`/`FormMultiSelect` + `Table` + `Pagination`; use `EmptyState` when there are no results.

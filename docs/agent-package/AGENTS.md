@@ -14,7 +14,7 @@ These instructions are for agents building a consumer application with the insta
 
 4. Load Inter and JetBrains Mono in the application. The package does not bundle fonts.
 5. Build the screen with the closest exported components. Use application CSS for layout and semantic tokens for any necessary layout styling.
-6. Before delivering, run `npx monoschemes check src` and fix every error. Warnings point to principle breaks (one primary action per view, square corners, no nested inverse zones); fix them unless the brief asks otherwise.
+6. Before delivering, run `npx monoschemes check src` and fix every error. The check does not validate props or types; run your TypeScript build as well. Warnings point to principle breaks (one primary action per view, square corners, no nested inverse zones); fix them unless the brief asks otherwise.
 
 For a new React + TypeScript prototype, start from the [Vite prototype template](../../templates/vite-prototype/README.md) instead of rebuilding the package setup:
 
@@ -43,7 +43,7 @@ Wrap the app in `<MonoSchemesProvider locale="es">` to translate built-in compon
 
 ## Layout
 
-Use `Stack` for elements one below the other, `Inline` for elements in a row, `Grid` for columns that align across rows, and `Container` for page width and margins. Set spacing with `gap` (`xs`, `sm`, `md`, `lg`, `xl`), never with raw values. Write CSS only for layouts these cannot express. `Stack` stretches its children to full width by default; wrap a control that should keep its own width, such as `SegmentedControl`, in `Inline`, or use `align="start"`. Keep forms and settings content within about 640 px; do not let fields span a wide screen.
+Use `Stack as="main"` for a vertically spaced main region or `Container as="main"` for a centered main region. Use `Stack` for elements one below the other, `Inline` for elements in a row, `Grid` for columns that align across rows, and `Container` for page width and margins. Set spacing with `gap` (`xs`, `sm`, `md`, `lg`, `xl`), never with raw values. Write CSS only for layouts these cannot express. `Stack` stretches its children to full width by default; wrap a control that should keep its own width, such as `SegmentedControl`, in `Inline`, or use `align="start"`. Keep forms and settings content within about 640 px; do not let fields span a wide screen.
 
 ## MonoSchemes geometry and layout
 
@@ -55,8 +55,9 @@ Use `Stack` for elements one below the other, `Inline` for elements in a row, `G
 ## Component selection
 
 - In `AppHeader` and other compact rows, use `Avatar size="sm"`; the default `lg` is for profile headers.
-- Use `Button` for actions and `Link` for navigation. Use `NavItem` or `SideNavItem` for navigation menus.
+- Use `Button` for actions and `Link` for navigation. Write `<Link size="sm" href="/docs">Read the docs</Link>` for a compact link. Use `NavItem` or `SideNavItem` for navigation menus.
 - Use `FormInput`, `FormPassword`, `FormSelect`, `FormCombobox`, `FormCheckbox`, `FormToggle`, `FormRadio`, `FormDate`, `FormTime`, `FormNumber`, `FormMultiSelect`, and `FormSearch` for their matching input roles. Use `FormCombobox` for searchable single-choice lists and `FormMultiSelect` when several values are allowed. Keep labels visible and pass the available `name`, `id`, `required`, and `autoComplete` props where appropriate.
+- Use `checked` with `onChange` for controlled `FormCheckbox` and `FormToggle`, or `defaultChecked` for an uncontrolled starting value. `checked` takes precedence over `status`. Use `FormCheckbox status="indeterminate"` for a mixed state.
 - Use `Tabs` for switching between associated panels. Use `SegmentedControl` for a small mutually exclusive choice such as a theme setting.
 - Use `AppHeader` and `SideNav` for application navigation. Pass navigation and actions explicitly; do not add a second copy of built-in controls.
 - Use `Stat` for a prominent metric, `Table` for structured rows and columns, `Pagination` for large result sets, and `EmptyState` when filtering produces no results.

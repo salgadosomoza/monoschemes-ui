@@ -8,6 +8,7 @@ export interface FormNumberProps {
   labels?: Partial<Labels['formNumber']>;
   value?: number | null;
   defaultValue?: number | null;
+  /** Receives null when the field is cleared. */
   onChange?: (value: number | null) => void;
   min?: number;
   max?: number;

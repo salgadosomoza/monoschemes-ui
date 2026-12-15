@@ -8,6 +8,7 @@ export type InlineProps<T extends LayoutTag = 'div'> = {
   gap?: Gap;
   align?: 'start' | 'center' | 'end' | 'baseline';
   justify?: 'start' | 'center' | 'end' | 'between';
+  /** Wraps items onto additional rows. Defaults to true. */
   wrap?: boolean;
   stackBelow?: 768 | 1024;
   reverse?: boolean;
