@@ -1,18 +1,13 @@
-# Comprobaciones del sistema de diseño
+<a name="comprobaciones-del-sistema-de-diseño"></a>
 
-`npm run check:design-system` valida invariantes locales que pueden comprobarse sin comparar
-automáticamente React con Figma:
+# Design system checks
 
-- Los aliases semánticos de color en `tokens.json` apuntan a primitivos existentes.
-- Los tokens de diseño usados en CSS y TypeScript (`color`, `spacing`, `gap`, tipografía,
-  movimiento, radios y medidas relacionadas) están declarados en `src/styles/tokens.css`.
-- Las entradas de `components.json` tienen una forma válida, nodos de Figma bien formados cuando
-  se proporcionan, descriptores de props con tipo y valores para props `variant`/`enum`.
+`npm run check:design-system` validates the following local invariants without automatically comparing React and Figma.
 
-La comprobación no afirma que nombres, valores, props o nodos coincidan con Figma: esa comparación
-requiere consultar la fuente visual y resolver explícitamente las diferencias. Tampoco sustituye las
-pruebas de interacción, la revisión de accesibilidad ni la comprobación visual de Storybook. El addon
-de accesibilidad de Storybook sigue disponible para esa revisión.
+- Semantic color aliases in `tokens.json` point to existing primitives.
+- Design tokens used in CSS and TypeScript (`color`, `spacing`, `gap`, typography, motion, radii, and related measurements) are declared in `src/styles/tokens.css`.
+- Entries in `components.json` have a valid structure, well-formed Figma nodes where provided, typed prop descriptors, and values for `variant`/`enum` props.
 
-El flujo de CI ejecuta esta comprobación junto con lint, TypeScript, tests, builds, `check:dist` y
-el smoke test del paquete en cada pull request y push a `main`.
+To verify names, values, props, and nodes against Figma, consult the visual source and resolve any differences explicitly. Run interaction tests, accessibility review, and visual Storybook checks separately. The Storybook accessibility addon remains available for that review.
+
+CI runs this check alongside lint, TypeScript, tests, builds, `check:dist`, and the package smoke test on every pull request and push to `main`.

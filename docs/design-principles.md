@@ -1,44 +1,48 @@
-# Principios de diseño
+<a name="principios-de-diseño"></a>
 
-MonoSchemes es un sistema de diseño mantenible, accesible y coherente, no solo una colección de
-componentes.
+# Design principles
 
-## Autoridad por dominio
+MonoSchemes is a design system that keeps its components maintainable, accessible, and consistent.
 
-- Figma decide la apariencia y los tokens visuales.
-- React decide el comportamiento, la API y la accesibilidad.
-- Storybook documenta y valida la implementación React.
+<a name="autoridad-por-dominio"></a>
 
-Las discrepancias se describen y se resuelven explícitamente. No se elige automáticamente un
-ganador fuera del dominio de autoridad de cada superficie.
+## Authority by domain
 
-## Geometría MonoSchemes
+- Figma decides appearance and visual tokens.
+- React decides behavior, the API, and accessibility.
+- Storybook documents and validates the React implementation.
 
-El layout no llama la atención; el contenido sí. La estructura se expresa con espaciado, divisiones
-de 1 px, tipografía y tonos, nunca con esquinas redondeadas.
+Describe and resolve discrepancies explicitly. Respect each source's domain of authority when resolving conflicts.
 
-El token --radius-full solo se usa en:
+<a name="geometría-monoschemes"></a>
 
-- Avatar con shape="round" para personas.
-- FormRadio y su anillo de foco.
-- El pulgar de FormSlider; su anillo de foco conserva la forma circular del pulgar.
+## MonoSchemes geometry
 
-El resto de los componentes y anillos de foco usa --radius-none.
+Keep layouts understated and let the content stand out. Use spacing, 1 px dividers, typography, and tones to show structure. Keep corners square.
+
+The --radius-full token is reserved for these uses:
+
+- Avatar with shape="round" for people.
+- FormRadio and its focus ring.
+- The FormSlider thumb. Its focus ring follows the circular thumb.
+
+All other components and focus rings use --radius-none.
 
 ## Token first
 
-Usa los tokens existentes antes de proponer otros. Evita valores hardcodeados para color, espacio,
-radio o tipografía cuando exista un token equivalente. Los nuevos tokens se definen como Figma
-Variables y luego se reflejan en el archivo de tokens de la UI.
+Use existing tokens before proposing new ones. Avoid hard-coded values for color, spacing, radius, or typography when an equivalent token exists. Define new tokens as Figma Variables, then reflect them in the UI token file.
 
-## Composición y simplicidad
+<a name="composición-y-simplicidad"></a>
 
-- Prefiere componentes pequeños que se compongan frente a componentes monolíticos.
-- Sigue los patrones existentes cuando encajen.
-- Añade flexibilidad o abstracciones cuando haya una necesidad concreta.
-- Mantén las APIs consistentes sin impedir los requisitos reales de cada componente.
+## Composition and simplicity
 
-## Accesibilidad
+- Prefer small components that compose well over monolithic components.
+- Follow existing patterns when they fit.
+- Add flexibility or abstractions when there is a specific need.
+- Keep APIs consistent while supporting each component's actual requirements.
 
-La accesibilidad es un requisito del componente. Considera teclado, foco visible, semántica,
-nombres accesibles, contraste y soporte para lectores de pantalla según corresponda.
+<a name="accesibilidad"></a>
+
+## Accessibility
+
+Accessibility is a component requirement. Consider keyboard use, visible focus, semantics, accessible names, contrast, and screen reader support where applicable.

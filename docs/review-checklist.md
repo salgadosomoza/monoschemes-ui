@@ -1,34 +1,46 @@
-# Checklist de revisión
+<a name="checklist-de-revisión"></a>
 
-Usa los puntos pertinentes al cambio. No marques como validada una superficie que no se haya revisado.
+# Review checklist
 
-## Arquitectura
+Use the items that apply to the change. Mark a source as validated only after reviewing it.
 
-- ¿Se reutilizaron componentes y patrones existentes?
-- ¿La composición es simple y evita duplicación?
-- ¿El API nuevo está justificado y tipado?
+<a name="arquitectura"></a>
 
-## Tokens y Figma
+## Architecture
 
-- ¿Los tokens existentes se reutilizaron?
-- Si se añadió o modificó un token, ¿se actualizó Figma Variables y su representación en la UI?
-- ¿Los nombres y valores coinciden literalmente entre Figma, contrato y React?
-- ¿Los bindings y modos de variables son correctos?
+- Did the change reuse existing components and patterns?
+- Is the composition simple and free of duplication?
+- Is the new API justified and typed?
 
-## Accesibilidad y comportamiento
+<a name="tokens-y-figma"></a>
 
-- ¿Se puede usar con teclado y se ve el foco?
-- ¿Los controles tienen nombres y roles adecuados?
-- ¿Los estados disabled, error y otros estados relevantes se comportan correctamente?
-- ¿El contraste es suficiente en los estados relevantes?
+## Tokens and Figma
 
-## Storybook y pruebas
+- Did the change reuse existing tokens?
+- For new or modified tokens, were Figma Variables and the UI representation both updated?
+- Do the names and values match exactly across Figma, the contract, and React?
+- Are variable bindings and modes correct?
 
-- ¿Las historias cubren el uso, estados y casos límite relevantes?
-- ¿Cada historia enlaza al nodo de Figma pertinente?
-- ¿Pasan lint, pruebas, build y build de Storybook cuando aplican?
+<a name="accesibilidad-y-comportamiento"></a>
 
-## Documentación
+## Accessibility and behavior
 
-- ¿Se actualizaron las guías afectadas?
-- ¿Quedaron claras las limitaciones y decisiones relevantes?
+- Does it work with a keyboard, and is focus visible?
+- Do controls have appropriate names and roles?
+- Do disabled, error, and other relevant states behave correctly?
+- Is contrast sufficient in the relevant states?
+
+<a name="storybook-y-pruebas"></a>
+
+## Storybook and tests
+
+- Do stories cover usage, states, and relevant edge cases?
+- Does each story link to the relevant Figma node?
+- Do lint, tests, the build, and the Storybook build pass when applicable?
+
+<a name="documentación"></a>
+
+## Documentation
+
+- Were affected guides updated?
+- Are relevant limitations and decisions clear?

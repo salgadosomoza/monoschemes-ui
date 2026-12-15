@@ -1,28 +1,28 @@
-# Contexto de MonoSchemes UI
+<a name="contexto-de-monoschemes-ui"></a>
 
-MonoSchemes es un sistema de diseño. Este repositorio contiene su biblioteca pública de componentes
-React, tipada con TypeScript y documentada en Storybook 10.
+# MonoSchemes UI context
 
-## Superficies y autoridad
+MonoSchemes is a design system. This repository contains its public React component library, typed with TypeScript and documented in Storybook 10.
 
-- **Figma**: anatomía, composición y decisiones visuales. Figma Variables es la fuente canónica de
-  los design tokens.
-- **React**: comportamiento, API de los componentes y accesibilidad.
-- **Storybook**: documentación y validación visual de la implementación React; forma parte de este
-  repositorio.
+<a name="superficies-y-autoridad"></a>
 
-El flujo se decide por dominio. Para un cambio visual, define primero la decisión en Figma y luego
-propágala a tokens y UI. Para comportamiento y accesibilidad, resuelve la implementación en React y
-valídala y documéntala en Storybook. No hay una superficie que prevalezca fuera de su dominio.
+## Sources and authority
 
-## Repositorio
+- **Figma** governs anatomy, composition, and visual decisions. Figma Variables are the canonical source for design tokens.
+- **React** governs behavior, component APIs, and accessibility.
+- **Storybook** documents and visually validates the React implementation. It lives in this repository.
 
-- Paquete: `@monoschemes/ui`
-- Stack: React, TypeScript, Vite y Storybook 10.
-- Componentes: `src/components/`
-- Tokens para la UI: `src/tokens/tokens.json` y `src/styles/tokens.css`
-- Historias: `stories/` y junto a algunos componentes.
-- Archivo de diseño: [MonoSchemes en Figma](https://www.figma.com/design/XZ8yMM8VJihEwmyFaW6sCB)
+The workflow follows the domain. For a visual change, first decide in Figma, then update the tokens and UI. For behavior and accessibility, implement the change in React, then validate and document it in Storybook. Each source's authority is limited to its domain.
 
-Storybook es la documentación interactiva del paquete, no un producto ni una superficie de diseño
-separados.
+<a name="repositorio"></a>
+
+## Repository
+
+- Package: `@monoschemes/ui`
+- Stack: React, TypeScript, Vite, and Storybook 10.
+- Components: `src/components/`
+- UI tokens: `src/tokens/tokens.json` and `src/styles/tokens.css`
+- Stories: `stories/` and alongside some components.
+- Design file: [MonoSchemes in Figma](https://www.figma.com/design/XZ8yMM8VJihEwmyFaW6sCB)
+
+Storybook is the package's interactive documentation. Product and design decisions follow the sources above.
