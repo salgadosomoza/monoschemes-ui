@@ -27,6 +27,9 @@ npm run dev
 
 ## Theme and color
 
+- For a light/dark setting, use `useTheme()`: `resolvedTheme` is the theme on screen and `setTheme('light' | 'dark' | 'system')` writes `data-theme` on `<html>` and remembers the choice. Use `ThemeSwitcher` when the user should also be able to pick System; use `SegmentedControl` with `useTheme` for a two-option Light/Dark choice.
+- To avoid a flash of the wrong theme, inline `themeScript` in the document head before the app loads. In Vite, add it with `transformIndexHtml` in `vite.config.ts` (see the README).
+- Paint the page background yourself: `body { background: var(--color-bg-page); color: var(--color-text-primary); margin: 0; }`.
 - Set `data-theme="light"` or `data-theme="dark"` on `<html>`.
 - For a card layout, use `Grid minItemWidth` with a minimum card width. Use `Container` for responsive page margins and `GridItem span` for explicit column spans.
 - Use `data-theme="inverse"` on a section that needs the opposite theme from its surrounding page. It adapts when the page theme changes. Inverse zones cannot be nested.
@@ -34,9 +37,13 @@ npm run dev
 - Use the package's semantic color properties such as `--color-bg-page`, `--color-bg-surface`, `--color-text-primary`, `--color-text-secondary`, `--color-text-strong`, `--color-border-default`, `--color-border-strong`, and `--color-border-focused`. Use default borders for separators and decorative outlines, strong borders for controls, and focused borders for focus indicators. Check the installed stylesheet for the full list.
 - Do not add component colors as hex, RGB, or copied local token definitions.
 
+## Language
+
+Wrap the app in `<MonoSchemesProvider locale="es">` to translate built-in component text (Cancel, close buttons, confirmation hints). Without it the built-in text stays in English.
+
 ## Layout
 
-Use `Stack` for elements one below the other, `Inline` for elements in a row, `Grid` for columns that align across rows, and `Container` for page width and margins. Set spacing with `gap` (`xs`, `sm`, `md`, `lg`, `xl`), never with raw values. Write CSS only for layouts these cannot express.
+Use `Stack` for elements one below the other, `Inline` for elements in a row, `Grid` for columns that align across rows, and `Container` for page width and margins. Set spacing with `gap` (`xs`, `sm`, `md`, `lg`, `xl`), never with raw values. Write CSS only for layouts these cannot express. `Stack` stretches its children to full width by default; wrap a control that should keep its own width, such as `SegmentedControl`, in `Inline`, or use `align="start"`. Keep forms and settings content within about 640 px; do not let fields span a wide screen.
 
 ## MonoSchemes geometry and layout
 
@@ -47,6 +54,7 @@ Use `Stack` for elements one below the other, `Inline` for elements in a row, `G
 
 ## Component selection
 
+- In `AppHeader` and other compact rows, use `Avatar size="sm"`; the default `lg` is for profile headers.
 - Use `Button` for actions and `Link` for navigation. Use `NavItem` or `SideNavItem` for navigation menus.
 - Use `FormInput`, `FormPassword`, `FormSelect`, `FormCombobox`, `FormCheckbox`, `FormToggle`, `FormRadio`, `FormDate`, `FormTime`, `FormNumber`, `FormMultiSelect`, and `FormSearch` for their matching input roles. Use `FormCombobox` for searchable single-choice lists and `FormMultiSelect` when several values are allowed. Keep labels visible and pass the available `name`, `id`, `required`, and `autoComplete` props where appropriate.
 - Use `Tabs` for switching between associated panels. Use `SegmentedControl` for a small mutually exclusive choice such as a theme setting.

@@ -1044,13 +1044,16 @@ Props:
 ### Form/Toggle
 
 - React: `FormToggle`
-- Use for: Settings that take effect immediately, such as notifications on or off; use Form/Checkbox in forms with a submit step.
+- Use for: Settings that take effect immediately, such as notifications on or off. Use the icon type when a row already shows the setting name. Use Form/Checkbox in forms with a submit step.
 - Docs: https://monoschemes.salgadosomoza.com/?path=/docs/forms-toggle--docs
 - Figma node: 444:3173
 
 Props:
-- type (variant: "label", "icon", default "label")
+- type (variant: "label", "icon", default "label"): Use `type="icon"` to hide the label text when the row already shows its title, for example in a ListItem action.
+- label (string): Accessible name, visible only with `type="label"`.
 - status (variant: "inactive", "active", default "inactive")
+- onChange (function): Receives the next active state as a boolean. Pair it with status for controlled behavior.
+- aria-describedby (string): ID of descriptive text associated with the toggle.
 - error (boolean, default false)
 - disabled (boolean, default false)
 

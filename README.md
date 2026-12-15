@@ -45,6 +45,20 @@ Set the theme on the root `<html>` element. The default is Light; set `data-them
 
 Supported values are `data-theme="light"`, `data-theme="dark"` and `data-theme="inverse"`. Inverse zones cannot be nested.
 
+Use `useTheme` with `SegmentedControl` for a Light/Dark setting, or `ThemeSwitcher` to also offer System. To apply the saved theme before the first paint, inline `themeScript` in the document head. In Vite, add this to `vite.config.ts`:
+
+```ts
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+import { themeScript } from '@monoschemes/ui';
+
+export default defineConfig({
+  plugins: [react(), { name: 'monoschemes-theme', transformIndexHtml: () => [{ tag: 'script', children: themeScript, injectTo: 'head-prepend' }] }],
+});
+```
+
+Set `MonoSchemesProvider locale="es"` around the app to render built-in component text in Spanish.
+
 ### Fonts
 
 The design system uses **Inter** for interface text and **JetBrains Mono** for code and keyboard shortcuts. Kbd uses `mono/caption` (12/16) or `mono/body 2` (14/20); CodeBlock uses `mono/body 2` (14/20). `mono/body 1` is 16/24 for larger code examples. Fonts are not bundled with the package; load them in your app, for example from Google Fonts:
